@@ -11241,7 +11241,7 @@ body.theme-dark .am-starter-mini .asm-info::before {
 .expd .expd-value{font-size:12.5px;line-height:1.55;word-break:normal;overflow-wrap:anywhere}
 /* Extras: bajo los datos, algo más alto, y sin competir con la biografía. */
 .expd .expd-main>.expd-card:nth-of-type(2){flex:1 1 auto;min-height:226px;min-width:0;max-width:none;padding:18px 22px;background:color-mix(in srgb,var(--bg-main) 68%,var(--bg-panel) 32%);border:1px solid var(--line)}
-.expd .expd-extra-list{height:auto!important;max-height:225px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:8px;color:var(--text-main);font:500 12px/1.65 var(--font-base)!important;overflow-wrap:anywhere;text-align:left}
+.expd .expd-extra-list{height:auto!important;max-height:225px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:8px;color:var(--text-main);font:500 12px/1.48 var(--font-base)!important;overflow-wrap:anywhere;text-align:left}
 .expd .expd-extra-item{display:block;margin:0 0 6px;font:inherit}
 .expd .expd-extra-item:last-child{margin-bottom:0}
 .expd .expd-extra-note{margin-top:10px}

@@ -11230,8 +11230,12 @@ body.theme-dark .am-starter-mini .asm-info::before {
 /* Sin círculos añadidos sobre las tarjetas. */
 .expd .expd-card::after{display:none!important;content:none!important}
 /* Datos del personaje: nota de papel ligera, sin estirar hasta la altura de la fotografía. */
-.expd .expd-main>.expd-card:first-of-type{position:relative;flex:0 0 auto;align-self:stretch;overflow:visible;padding:19px 22px 22px;background:color-mix(in srgb,var(--bg-soft) 72%,var(--bg-panel) 28%);border:1px solid var(--line);box-shadow:2px 4px 0 color-mix(in srgb,var(--line) 28%,transparent);transform:rotate(.6deg)}
+.expd .expd-main>.expd-card:first-of-type{position:relative;flex:0 0 auto;align-self:stretch;overflow:visible;padding:13px 18px 14px;background:color-mix(in srgb,var(--bg-soft) 72%,var(--bg-panel) 28%);border:1px solid var(--line);box-shadow:2px 4px 0 color-mix(in srgb,var(--line) 28%,transparent);transform:rotate(.6deg)}
 .expd .expd-main>.expd-card:first-of-type::before{content:"";position:absolute;z-index:3;left:50%;top:-10px;width:76px;height:18px;transform:translateX(-50%) rotate(-2deg);background:color-mix(in srgb,var(--bg-soft) 68%,transparent);border:1px solid color-mix(in srgb,var(--line) 45%,transparent);pointer-events:none}
+/* Datos agrupados sin huecos excesivos. */
+.expd .expd-main>.expd-card:first-of-type .expd-section-title{margin-bottom:9px;padding-bottom:8px}
+.expd .expd-main>.expd-card:first-of-type .expd-data-grid{gap:1px}
+.expd .expd-main>.expd-card:first-of-type .expd-data{min-height:29px}
 .expd .expd-data-grid,.expd .expd-data,.expd .expd-value{text-align:left!important;text-align-last:left!important}
 .expd .expd-data{grid-template-columns:100px minmax(0,1fr);gap:12px}
 .expd .expd-value{font-size:12.5px;line-height:1.55;word-break:normal;overflow-wrap:anywhere}
@@ -11241,9 +11245,9 @@ body.theme-dark .am-starter-mini .asm-info::before {
 .expd .expd-extra-item{display:block;margin:0 0 6px;font:inherit}
 .expd .expd-extra-item:last-child{margin-bottom:0}
 .expd .expd-extra-note{margin-top:10px}
-/* Biografía: lectura principal en ancho completo y sin scroll interior. */
+/* Biografía: ancho completo, pero altura limitada para no convertir la ficha en una página interminable. */
 .expd .expd-bio-card .expd-section-title{font-size:13px}
-.expd .expd-bio-text{height:auto!important;max-height:none!important;overflow:visible!important;padding-right:0!important;color:var(--text-main);font:500 13px/1.85 var(--font-base)!important;overflow-wrap:anywhere}
+.expd .expd-bio-text{height:auto!important;max-height:440px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:12px!important;color:var(--text-main);font:500 13px/1.85 var(--font-base)!important;overflow-wrap:anywhere}
 .expd .expd-bio-p{margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}
 .expd .expd-bio-p:last-child{margin-bottom:0}
 /* Organización narrativa: cuatro columnas originales, sin círculos ni letra manuscrita. */
@@ -11262,4 +11266,4 @@ body.theme-dark .am-starter-mini .asm-info::before {
 .expd .expd-admin-copy{display:block;margin-top:9px;color:var(--text-soft);font:600 10.5px/1.55 var(--font-base)}
 @media(max-width:740px){.expd .expd-character{grid-template-columns:minmax(0,1fr)!important;gap:18px}.expd .expd-character>.expd-photo-card{grid-column:1!important;grid-row:1!important;width:min(310px,90%);margin:10px auto 5px}.expd .expd-character>.expd-main{grid-column:1!important;grid-row:2!important}.expd .expd-character>.expd-bio-card{grid-column:1!important;grid-row:3!important}.expd .expd-main>.expd-card:nth-of-type(2){min-height:0}.expd .expd-extra-list{max-height:240px!important}}
 @media(max-width:860px){.expd .expd-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:520px){.expd .expd-admin-grid{grid-template-columns:1fr!important}.expd .expd-admin-item{padding:15px!important}.expd .expd-character>.expd-bio-card{padding:19px}.expd .expd-main>.expd-card:first-of-type,.expd .expd-main>.expd-card:nth-of-type(2){padding:17px}.expd .expd-photo-frame img{height:350px!important}}
+@media(max-width:520px){.expd .expd-admin-grid{grid-template-columns:1fr!important}.expd .expd-admin-item{padding:15px!important}.expd .expd-character>.expd-bio-card{padding:19px}.expd .expd-main>.expd-card:first-of-type,.expd .expd-main>.expd-card:nth-of-type(2){padding:17px}.expd .expd-photo-frame img{height:350px!important}.expd .expd-bio-text{max-height:360px!important}}

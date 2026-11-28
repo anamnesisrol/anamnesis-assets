@@ -11216,38 +11216,38 @@ body.theme-dark .am-starter-mini .asm-info::before {
   background-color:var(--am-phone-screen)!important;
 }
 
-/* ANAMNESIS · EXPEDIENTE · REDISEÑO LIGERO · MISMAS CLASES HTML */
-/* Sin hoja inclinada detrás; se conserva el papel y su decoración interna. */
-.expd::before{display:none;content:none}
-.expd::after{display:none;content:none}
-.expd-paper{padding:32px}
-.expd-character{grid-template-columns:235px minmax(0,1fr);column-gap:24px;row-gap:22px}
-.expd-photo-card{grid-column:1;grid-row:1;align-self:start}
-.expd-photo-frame img{height:310px}
-.expd-main{display:contents}
-.expd-main>.expd-card:first-child{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-.expd-main>.expd-card:nth-child(2){grid-column:1/-1;grid-row:2}
-.expd-character>.expd-bio-card{grid-column:1/-1;grid-row:3}
-.expd-card{padding:23px 25px}
-.expd-extra-list{max-height:360px;padding-right:10px;font-size:12.5px;line-height:1.75;overflow-wrap:anywhere}
-.expd-bio-text{max-height:520px;padding-right:10px;font-size:12.5px;line-height:1.85;overflow-wrap:anywhere}
-.expd-extra-item{display:block;margin:0;color:var(--text-main);font:500 12.5px/1.75 var(--font-base)}
-.expd-extra-item+.expd-extra-item{margin-top:6px}
-.expd-bio-p{margin:0 0 13px;white-space:pre-line;overflow-wrap:anywhere}
-.expd-bio-p:last-child{margin-bottom:0}
-/* Organización narrativa: dos columnas, tipografía legible y sin alturas fijas. */
-.expd-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.expd-admin-item{min-height:0;padding:18px 21px;text-align:left}
-.expd-admin-label{margin-bottom:8px;font-size:10px;line-height:1.45;letter-spacing:.09em}
-.expd-admin-value{display:block;height:auto;min-height:0;max-height:none;overflow:visible;color:var(--text-main);font:650 12px/1.65 var(--font-base);text-align:left;overflow-wrap:anywhere}
-.expd-admin-value.expd-rhythm{color:var(--accent-sage);font:600 13px/1.5 var(--font-title)}
-.expd-admin-value.expd-rhythm--bajo{color:#7e8b67}
-.expd-admin-value.expd-rhythm--medio{color:#698c98}
-.expd-admin-value.expd-rhythm--alto{color:#a67e4f}
-.expd-admin-value.expd-rhythm--muy-alto{color:#a4778d}
-.expd-admin-value.expd-interests{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
-.expd-interest{display:inline-block;padding:4px 8px;border:1px solid var(--line);background:var(--bg-panel);color:var(--text-main);font:650 10.5px/1.4 var(--font-base)}
-.expd-admin-copy{margin-top:8px;font-size:10px;line-height:1.5}
-/* Las fichas existentes siguen usando exactamente .expd, .expd-main, .expd-extra, etc. */
-@media(max-width:860px){.expd-character{grid-template-columns:minmax(0,1fr)}.expd-photo-card{grid-column:1;grid-row:1}.expd-main>.expd-card:first-child{grid-column:1;grid-row:2}.expd-main>.expd-card:nth-child(2){grid-column:1;grid-row:3}.expd-character>.expd-bio-card{grid-column:1;grid-row:4}}
-@media(max-width:560px){.expd-paper{padding:18px}.expd-card{padding:18px}.expd-admin-grid{grid-template-columns:1fr}.expd-admin-item{padding:16px}.expd-extra-list{max-height:330px}.expd-bio-text{max-height:440px}}
+/* ANAMNESIS · EXPEDIENTE · REDISEÑO LEGIBLE / SIN CAMBIAR HTML NI CLASES
+   Aplica a expedientes publicados y nuevos. Todo queda aislado en .expd. */
+.expd::before,.expd::after{display:none!important;content:none!important}
+.expd .expd-paper{padding:clamp(18px,3vw,34px)}
+/* Foto y datos primero; extras y biografía a todo el ancho después. */
+.expd .expd-character{display:grid!important;grid-template-columns:minmax(185px,245px) minmax(0,1fr)!important;grid-template-rows:auto auto auto;gap:22px 26px;align-items:start}
+.expd .expd-character>.expd-photo-card{grid-column:1!important;grid-row:1!important;width:100%;min-width:0;align-self:start}
+.expd .expd-photo-frame img{height:315px}
+.expd .expd-character>.expd-main{display:contents!important}
+.expd .expd-character>.expd-main>.expd-card:first-of-type{grid-column:2!important;grid-row:1!important;align-self:stretch;padding:23px 26px}
+.expd .expd-character>.expd-main>.expd-card:nth-of-type(2){grid-column:1 / -1!important;grid-row:2!important;width:100%;padding:23px 26px}
+.expd .expd-character>.expd-bio-card{grid-column:1 / -1!important;grid-row:3!important;width:100%;padding:23px 26px}
+/* Evita que saltos automáticos del editor pasen a ser elementos del grid. */
+.expd .expd-character>br,.expd .expd-character>.expd-main>br,.expd .expd-admin-grid>br{display:none!important}
+.expd .expd-extra-list{max-height:410px!important;height:auto!important;overflow:auto!important;overflow-x:hidden!important;padding-right:8px;color:var(--text-main);font:500 13px/1.85 var(--font-base)!important;overflow-wrap:anywhere;text-align:left}
+.expd .expd-bio-text{max-height:550px!important;height:auto!important;overflow:auto!important;overflow-x:hidden!important;padding-right:8px;color:var(--text-main);font:500 13px/1.85 var(--font-base)!important;overflow-wrap:anywhere}
+.expd .expd-extra-item{display:block;margin:0 0 6px;font:inherit}
+.expd .expd-extra-item:last-child{margin-bottom:0}
+.expd .expd-bio-p{margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}
+.expd .expd-bio-p:last-child{margin-bottom:0}
+/* Organización narrativa legible: dos columnas, valores sin letra manuscrita. */
+.expd .expd-admin-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1px}
+.expd .expd-admin-item{min-width:0;min-height:0!important;padding:18px 22px!important;text-align:left!important;overflow:visible}
+.expd .expd-admin-label{display:block;margin-bottom:8px;font-family:var(--font-title)!important;font-size:10px!important;line-height:1.5!important;letter-spacing:.10em}
+.expd .expd-admin .expd-admin-value{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;color:var(--text-main)!important;font-family:var(--font-base)!important;font-size:12.5px!important;font-style:normal!important;font-weight:650!important;line-height:1.65!important;letter-spacing:normal!important;text-align:left!important;overflow-wrap:anywhere;word-break:normal}
+.expd .expd-admin .expd-admin-value.expd-rhythm{color:var(--accent-sage)!important;font-family:var(--font-base)!important;font-weight:750!important}
+.expd .expd-admin .expd-admin-value.expd-rhythm--bajo{color:#7e8b67!important}
+.expd .expd-admin .expd-admin-value.expd-rhythm--medio{color:#698c98!important}
+.expd .expd-admin .expd-admin-value.expd-rhythm--alto{color:#a67e4f!important}
+.expd .expd-admin .expd-admin-value.expd-rhythm--muy-alto{color:#a4778d!important}
+.expd .expd-admin .expd-admin-value.expd-interests{display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.expd .expd-interest{display:inline-block;padding:4px 8px;border:1px solid var(--line);background:var(--bg-panel);color:var(--text-main);font:650 11px/1.45 var(--font-base);letter-spacing:normal}
+.expd .expd-admin-copy{display:block;margin-top:9px;color:var(--text-soft);font:600 10.5px/1.55 var(--font-base)}
+@media(max-width:720px){.expd .expd-character{grid-template-columns:minmax(0,1fr)!important;gap:16px}.expd .expd-character>.expd-photo-card{grid-column:1!important;grid-row:1!important;width:min(280px,100%);margin:0 auto}.expd .expd-character>.expd-main>.expd-card:first-of-type{grid-column:1!important;grid-row:2!important}.expd .expd-character>.expd-main>.expd-card:nth-of-type(2){grid-column:1!important;grid-row:3!important}.expd .expd-character>.expd-bio-card{grid-column:1!important;grid-row:4!important}}
+@media(max-width:520px){.expd .expd-admin-grid{grid-template-columns:1fr!important}.expd .expd-character>.expd-main>.expd-card:first-of-type,.expd .expd-character>.expd-main>.expd-card:nth-of-type(2),.expd .expd-character>.expd-bio-card{padding:18px}.expd .expd-admin-item{padding:15px!important}.expd .expd-extra-list,.expd .expd-bio-text{max-height:420px!important}}

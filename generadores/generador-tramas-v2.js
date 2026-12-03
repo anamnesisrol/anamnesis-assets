@@ -39,7 +39,7 @@
   "Leroy's": "https://i.servimg.com/u/f68/20/65/25/08/pexels15.jpg",
   "Marina": "https://i.servimg.com/u/f68/20/65/25/08/pexels20.jpg",
   "Mercado de la Lonja": "https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=1200&q=82",
-  "Mercado de las Flores": "https://images.pexels.com/photos/40821508/pexels-photo-40821508.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "Mercado de las Flores": "https://i68.servimg.com/u/f68/20/65/25/08/pexels30.jpg",
   "Mirador de Monte Kearney": "https://images.pexels.com/photos/33050274/pexels-photo-33050274.jpeg?auto=compress&cs=tinysrgb&w=1400",
   "Mirador del Istmo": "https://i.servimg.com/u/f68/20/65/25/08/pexels16.jpg",
   "Museo Marítimo y Oceanográfico": "https://images.pexels.com/photos/37302564/pexels-photo-37302564.jpeg?auto=compress&cs=tinysrgb&w=1400",

@@ -52,7 +52,7 @@
   "Papel de Invierno": "https://images.pexels.com/photos/30654939/pexels-photo-30654939.jpeg?auto=compress&cs=tinysrgb&w=1400",
   "Recinto Ferial de Eastbrook": "https://images.pexels.com/photos/5555853/pexels-photo-5555853.jpeg?auto=compress&cs=tinysrgb&w=1400",
   "Roselise House": "https://images.unsplash.com/photo-1544691560-fc2053d97726?auto=format&fit=crop&w=1400&q=82",
-  "Rostco": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1200&q=82",
+  "Rostco": "https://i68.servimg.com/u/f68/20/65/25/08/pexels41.jpg",
   "Scaredy Cat": "https://i68.servimg.com/u/f68/20/65/25/08/patric10.jpg",
   "Segunda Vida": "https://images.pexels.com/photos/40749408/pexels-photo-40749408.jpeg?auto=compress&cs=tinysrgb&w=1400",
   "Sendero de los Farallones": "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=82",

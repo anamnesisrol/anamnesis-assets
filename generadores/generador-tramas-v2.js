@@ -79,7 +79,13 @@
   "Maison Alder": "https://i68.servimg.com/u/f68/20/65/25/08/pexels36.jpg",
   "Taller mecánico de Daniel Hale": "https://i68.servimg.com/u/f68/20/65/25/08/mustaf10.jpg",
   "Clínica veterinaria de Alexander Harald": "https://i68.servimg.com/u/f68/20/65/25/08/sueda-10.jpg",
-  "Pub de barrio": "https://i68.servimg.com/u/f68/20/65/25/08/victor10.jpg"
+  "Pub de barrio": "https://i68.servimg.com/u/f68/20/65/25/08/victor10.jpg",
+  "Instituto o preparatoria": "https://i68.servimg.com/u/f68/20/65/25/08/vitaly10.jpg",
+  "Escuela básica": "https://i68.servimg.com/u/f68/20/65/25/08/pexels37.jpg",
+  "Cafetería representativa": "https://i68.servimg.com/u/f68/20/65/25/08/pexels38.jpg",
+  "Liquidaciones del Puerto": "https://i68.servimg.com/u/f68/20/65/25/08/pexels39.jpg",
+  "Supermercado": "https://i68.servimg.com/u/f68/20/65/25/08/tara-c10.jpg",
+  "Tienda de cómics": "https://i68.servimg.com/u/f68/20/65/25/08/pexels40.jpg"
 };
   const districtPhotos = {
   "Centro Histórico": "https://i.servimg.com/u/f68/20/65/25/08/_top_t10.jpg",

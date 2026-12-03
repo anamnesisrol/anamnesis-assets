@@ -24,6 +24,7 @@
   "FORGE": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=82",
   "Foto Estuario": "https://images.pexels.com/photos/32822405/pexels-photo-32822405.jpeg?auto=compress&cs=tinysrgb&w=1400",
   "Galería Entre Líneas": "https://images.pexels.com/photos/39007932/pexels-photo-39007932.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "Giddeon & Burke Law Firm": "https://images.unsplash.com/photo-1423592707957-3b212afa6733?auto=format&fit=crop&w=1400&q=82",
   "Greylock Technologies": "https://i68.servimg.com/u/f68/20/65/25/08/pexels31.jpg",
   "Hospital Universitario": "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&q=82",
   "Hotel Bruma": "https://images.pexels.com/photos/29702285/pexels-photo-29702285.jpeg?auto=compress&cs=tinysrgb&w=1400",

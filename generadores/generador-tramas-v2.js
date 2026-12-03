@@ -85,7 +85,10 @@
   "Cafetería representativa": "https://i68.servimg.com/u/f68/20/65/25/08/pexels38.jpg",
   "Liquidaciones del Puerto": "https://i68.servimg.com/u/f68/20/65/25/08/pexels39.jpg",
   "Supermercado": "https://i68.servimg.com/u/f68/20/65/25/08/tara-c10.jpg",
-  "Tienda de cómics": "https://i68.servimg.com/u/f68/20/65/25/08/pexels40.jpg"
+  "Tienda de cómics": "https://i68.servimg.com/u/f68/20/65/25/08/pexels40.jpg",
+  "Karaoke": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1400&q=82",
+  "Discoteca": "https://images.unsplash.com/photo-1574155376612-bfa4ed8aabfd?auto=format&fit=crop&w=1400&q=82",
+  "Teatro principal": "https://images.unsplash.com/photo-1785812945302-fc3d2b1ed15f?auto=format&fit=crop&w=1400&q=82"
 };
   const districtPhotos = {
   "Centro Histórico": "https://i.servimg.com/u/f68/20/65/25/08/_top_t10.jpg",

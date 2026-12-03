@@ -70,7 +70,16 @@
   "Carnaval de las Máscaras": "https://i86.servimg.com/u/f86/20/65/24/37/llanyd10.jpg",
   "Festival de Otoño": "https://i86.servimg.com/u/f86/20/65/24/37/adrien10.jpg",
   "Festival de la Marea": "https://i86.servimg.com/u/f86/20/65/24/37/richar10.jpg",
-  "Mercado de Invierno": "https://i86.servimg.com/u/f86/20/65/24/37/om-kam10.jpg"
+  "Mercado de Invierno": "https://i86.servimg.com/u/f86/20/65/24/37/om-kam10.jpg",
+  "Agencia de Priya": "https://i68.servimg.com/u/f68/20/65/25/08/renata10.jpg",
+  "Newsletter de Rosalie «Rosie» Harris": "https://i68.servimg.com/u/f68/20/65/25/08/pexels34.jpg",
+  "Laser tag": "https://i68.servimg.com/u/f68/20/65/25/08/pexels33.jpg",
+  "Consultora de Alistair": "https://i68.servimg.com/u/f68/20/65/25/08/pexels35.jpg",
+  "Atelier Moreau": "https://i68.servimg.com/u/f68/20/65/25/08/pexels35.jpg",
+  "Maison Alder": "https://i68.servimg.com/u/f68/20/65/25/08/pexels36.jpg",
+  "Taller mecánico de Daniel Hale": "https://i68.servimg.com/u/f68/20/65/25/08/mustaf10.jpg",
+  "Clínica veterinaria de Alexander Harald": "https://i68.servimg.com/u/f68/20/65/25/08/sueda-10.jpg",
+  "Pub de barrio": "https://i68.servimg.com/u/f68/20/65/25/08/victor10.jpg"
 };
   const districtPhotos = {
   "Centro Histórico": "https://i.servimg.com/u/f68/20/65/25/08/_top_t10.jpg",

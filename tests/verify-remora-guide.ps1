@@ -55,8 +55,16 @@ Assert-True -Condition (Test-Path -LiteralPath $indexPath) -Message 'Falta remor
 $content = if (Test-Path -LiteralPath $contentPath) { Get-Content -LiteralPath $contentPath -Raw } else { '' }
 $css = if (Test-Path -LiteralPath $cssPath) { Get-Content -LiteralPath $cssPath -Raw } else { '' }
 $js = if (Test-Path -LiteralPath $jsPath) { Get-Content -LiteralPath $jsPath -Raw } else { '' }
+$index = if (Test-Path -LiteralPath $indexPath) { Get-Content -LiteralPath $indexPath -Raw } else { '' }
 $plainContent = [System.Net.WebUtility]::HtmlDecode($content)
 $all = "$content`n$css`n$js"
+
+# La portada pública y el cargador deben compartir una versión para evitar servir una guía antigua desde caché.
+$versionMatch = [regex]::Match($index, 'remora-guia-2026\.css\?v=(?<version>[A-Za-z0-9._-]+)')
+Assert-True -Condition $versionMatch.Success -Message 'El CSS de la portada pública necesita una versión de caché.'
+$assetVersion = if ($versionMatch.Success) { $versionMatch.Groups['version'].Value } else { '' }
+Assert-Contains $index "remora-guia-cargador.js?v=$assetVersion" 'El cargador público no usa la misma versión que el CSS.'
+Assert-Contains $js "remora-guia-contenido.html?v=$assetVersion" 'El cargador no solicita el contenido con la versión pública actual.'
 
 # Cuatro pestañas principales y mejora progresiva.
 foreach ($id in @('descubre', 'mapas', 'territorio', 'directorio', 'personalidades')) {

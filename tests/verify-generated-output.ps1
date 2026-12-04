@@ -20,6 +20,8 @@ foreach ($marker in @('data-guide-tab="descubre"', 'data-guide-tab="territorio"'
 Check (-not $standalone.Contains('href="remora-guia-2026.css"')) 'La página completa no debe depender de un CSS local separado.'
 Check ($forum.Contains('anamnesisrol.github.io/anamnesis-assets/remora/remora-guia-2026.css')) 'El código para foro no enlaza el CSS publicado.'
 Check ($forum.Contains('anamnesisrol.github.io/anamnesis-assets/remora/remora-guia-cargador.js')) 'El código para foro no enlaza el cargador publicado.'
+Check ($forum -match 'remora-guia-2026\.css\?v=[A-Za-z0-9._-]+') 'El código para foro debe invalidar la caché del CSS.'
+Check ($forum -match 'remora-guia-cargador\.js\?v=[A-Za-z0-9._-]+') 'El código para foro debe invalidar la caché del cargador.'
 Check ($forum.Length -lt 30000) 'El código para foro supera los 30 000 caracteres.'
 
 if ($failures.Count) {

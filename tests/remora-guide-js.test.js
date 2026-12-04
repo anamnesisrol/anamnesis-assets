@@ -8,6 +8,31 @@ assert.equal(guide.resolveGuideTabId('#territorio', ['descubre', 'territorio']),
 assert.equal(guide.resolveGuideTabId('#desconocido', ['descubre', 'territorio']), 'descubre', 'un hash desconocido vuelve a descubre');
 assert.equal(guide.resolveGuideTabId('', ['descubre', 'territorio']), 'descubre', 'sin hash abre descubre');
 
+assert.equal(typeof guide.resolveDistrictTarget, 'function', 'expone el resolutor de destinos de distrito');
+assert.equal(
+  guide.resolveDistrictTarget('distrito-costero', ['distrito-centro', 'distrito-costero']),
+  'distrito-costero',
+  'acepta un destino de distrito conocido'
+);
+assert.equal(
+  guide.resolveDistrictTarget('distrito-desconocido', ['distrito-centro', 'distrito-costero']),
+  '',
+  'rechaza un destino de distrito inexistente'
+);
+
+assert.equal(typeof guide.resolveMapZoomSource, 'function', 'expone el resolutor del visor de mapas');
+assert.equal(
+  guide.resolveMapZoomSource('https://example.com/mapa-grande.jpg', 'https://example.com/mapa-mini.jpg'),
+  'https://example.com/mapa-grande.jpg',
+  'el visor prefiere el enlace a la imagen grande'
+);
+assert.equal(
+  guide.resolveMapZoomSource('', 'https://example.com/mapa-mini.jpg'),
+  'https://example.com/mapa-mini.jpg',
+  'el visor usa la imagen visible como respaldo'
+);
+assert.equal(guide.resolveMapZoomSource('', ''), '', 'sin fuente no intenta abrir el visor');
+
 const card = {
   category: 'gastronomia',
   district: 'centro',

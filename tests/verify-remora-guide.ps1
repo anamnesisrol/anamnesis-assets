@@ -211,11 +211,14 @@ Assert-True -Condition ($css -match '@media\s*\(max-width:\s*720px\)') -Message 
 Assert-True -Condition ($css -match '@media\s*\(max-width:\s*520px\)') -Message 'Falta el punto de quiebre de 520 px.'
 
 # Contrato JavaScript y seguridad de URL.
-foreach ($fn in @('normalizeText', 'activateGuideTab', 'applyDirectoryFilters', 'initRemoraGuide')) {
+foreach ($fn in @('normalizeText', 'resolveDistrictTarget', 'resolveMapZoomSource', 'activateGuideTab', 'openMapViewer', 'closeMapViewer', 'applyDirectoryFilters', 'initRemoraGuide')) {
     Assert-Contains $js "function $fn" "Falta la función JavaScript $fn."
 }
 foreach ($token in @('ArrowLeft', 'ArrowRight', 'Home', 'End', 'hashchange', 'localStorage')) {
     Assert-Contains $js $token "Falta comportamiento JavaScript: $token"
+}
+foreach ($token in @('[data-open-district]', '[data-map-zoom]', 'scrollIntoView', 'Escape', 'rmMapViewer', 'data-close-map-viewer')) {
+    Assert-Contains $js $token "Falta comportamiento de navegación visual: $token"
 }
 foreach ($forbiddenUrl in @('chatgpt', 'openai', 'utm_source=chatgpt.com')) {
     Assert-NotContains $all $forbiddenUrl "Hay una referencia prohibida en una URL: $forbiddenUrl"

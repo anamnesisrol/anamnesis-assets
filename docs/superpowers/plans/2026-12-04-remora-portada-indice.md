@@ -82,11 +82,11 @@ git commit -m "feat: añade portada e indice visual de Remora"
 - Consumes: `[data-open-district]` y los IDs `distrito-*` de Task 1.
 - Produces: `resolveDistrictTarget(id: string, validIds: string[]) -> string`, `resolveMapZoomSource(href: string, imageSrc: string) -> string`, el manejador de distritos y el visor de mapas.
 
-- [ ] **Step 1: Escribir las pruebas puras que todavía fallen**
+- [x] **Step 1: Escribir las pruebas puras que todavía fallen**
 
 En `tests/remora-guide-js.test.js`, afirmar que `resolveDistrictTarget('distrito-costero', validIds)` devuelve `distrito-costero` y que un valor desconocido devuelve `''`; afirmar también que `resolveMapZoomSource()` prefiere el `href`, usa el `src` como respaldo y devuelve `''` si faltan ambos. En PowerShell, exigir los manejadores de `[data-open-district]` y `[data-map-zoom]`, `scrollIntoView`, Escape y el cierre del visor.
 
-- [ ] **Step 2: Ejecutar ambas pruebas y verificar RED**
+- [x] **Step 2: Ejecutar ambas pruebas y verificar RED**
 
 Run: `node tests/remora-guide-js.test.js`
 
@@ -94,11 +94,11 @@ Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-gu
 
 Expected: FAIL porque `resolveDistrictTarget` y el manejador todavía no existen.
 
-- [ ] **Step 3: Implementar el resolutor y el manejador**
+- [x] **Step 3: Implementar el resolutor y el manejador**
 
 Definir `resolveDistrictTarget(id, validIds)` y `resolveMapZoomSource(href, imageSrc)` junto a `resolveGuideTabId`, exportarlos en la API y registrar los clics de `[data-open-district]` en `initRemoraGuide()`. El manejador activa `territorio`, actualiza el hash a `#territorio` y desplaza la tarjeta válida con `scrollIntoView({ behavior: 'smooth', block: 'start' })`; un destino inválido no desplaza nada. Registrar `[data-map-zoom]` para abrir `#rmMapViewer`, conservar el `href` como respaldo y cerrar el visor mediante botón, Escape o fondo exterior.
 
-- [ ] **Step 4: Ejecutar ambas pruebas y verificar GREEN**
+- [x] **Step 4: Ejecutar ambas pruebas y verificar GREEN**
 
 Run: `node tests/remora-guide-js.test.js`
 
@@ -106,7 +106,7 @@ Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-gu
 
 Expected: PASS para navegación principal, filtros y distritos.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/remora-guide-js.test.js tests/verify-remora-guide.ps1 remora/remora-guia-cargador.js

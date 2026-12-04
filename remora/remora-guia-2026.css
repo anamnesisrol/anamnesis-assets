@@ -205,7 +205,7 @@
 #rmGuide .rm-map-card figcaption p { color: var(--rm-text-soft); font-size: 9px; }
 
 #rmGuide .rm-district-grid { display: grid; gap: 12px; }
-#rmGuide .rm-district-card { display: grid; grid-template-columns: 39% 61%; min-height: 335px; border: 1px solid var(--rm-line); background: var(--rm-panel); overflow: hidden; }
+#rmGuide .rm-district-card { display: grid; grid-template-columns: 39% 61%; min-height: 0; border: 1px solid var(--rm-line); background: var(--rm-panel); overflow: hidden; }
 #rmGuide .rm-district-card:nth-child(even) { grid-template-columns: 61% 39%; }
 #rmGuide .rm-district-card:nth-child(even) > img { order: 2; }
 #rmGuide .rm-district-card > img { width: 100%; height: 100%; object-fit: cover; }
@@ -260,6 +260,7 @@
 #rmGuide .rm-npc-grid { padding-top: 58px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 #rmGuide .rm-npc-card { border: 1px solid var(--rm-line); background: var(--rm-panel); overflow: hidden; }
 #rmGuide .rm-npc-card > img { width: 100%; height: 275px; object-fit: cover; object-position: center top; filter: grayscale(100%) contrast(1.06); }
+#rmGuide .rm-npc-card > img.rm-npc-photo-henri { transform: scale(1.1); object-position: center 18%; }
 #rmGuide .rm-npc-card > div { min-height: 295px; padding: 23px; display: flex; flex-direction: column; }
 #rmGuide .rm-npc-card span { color: var(--rm-wine-soft); font-size: 7px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 #rmGuide .rm-npc-card h3 { margin: 18px 0 2px; color: var(--rm-title); font: 600 18px 'Cinzel', serif; }

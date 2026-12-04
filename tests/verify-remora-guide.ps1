@@ -100,20 +100,44 @@ foreach ($card in $cards) {
     Assert-True ($markup -match 'rm-place-description') "La tarjeta '$name' no tiene descripción."
 }
 
+foreach ($expected in @(
+    @{ Name = 'Flowers of Hope Foundation'; Category = 'empresas' },
+    @{ Name = 'Twenty Four'; Category = 'compras' }
+)) {
+    $matchingCard = $cards | Where-Object { $_.Value -match "(?is)<h3[^>]*>\s*$([regex]::Escape($expected.Name))\s*</h3>" } | Select-Object -First 1
+    Assert-True ($null -ne $matchingCard) "No se encontró la tarjeta '$($expected.Name)' para comprobar su categoría."
+    if ($null -ne $matchingCard) {
+        Assert-True ($matchingCard.Value -match "data-category=`"$($expected.Category)`"") "La tarjeta '$($expected.Name)' debe pertenecer a la categoría '$($expected.Category)'."
+    }
+}
+
 # Personalidades comunitarias.
 foreach ($npc in @('Malcolm Bellamy', 'Sophie Hart', 'Jerry Beaumont', 'Harold Ashcroft', 'Henri Cartwright', 'Helena March', 'Milo Granger', 'Elias Vane', 'Kevin')) {
     Assert-Contains $content $npc "Falta la personalidad $npc."
 }
 Assert-True -Condition (([regex]::Matches($content, 'class="[^"]*rm-npc-card\b')).Count -eq 9) -Message 'Debe haber exactamente nueve tarjetas de personalidades.'
+Assert-True -Condition ($content -match '(?is)<img[^>]+class="rm-npc-photo-henri"[^>]+alt="Henri Cartwright"') -Message 'El retrato de Henri debe tener su ajuste de encuadre propio.'
+Assert-Contains $css '.rm-npc-photo-henri { transform: scale(1.1); object-position: center 18%; }' 'Falta acercar y subir el retrato de Henri para ocultar el marco blanco.'
 
 # Mapas, archivos, paleta y retratos.
-foreach ($asset in @('mapa-remora-regional.png', 'elias-vane.jpg')) {
+foreach ($asset in @('elias-vane.jpg')) {
     Assert-Contains $content $asset "Falta la referencia al recurso $asset."
     Assert-True (Test-Path -LiteralPath (Join-Path $Root "assets\$asset")) "Falta el recurso local assets/$asset."
 }
+Assert-Contains $content 'https://i.servimg.com/u/f68/20/65/25/08/ubicac10.png' 'Falta el mapa regional original de Rémora en Europa.'
+Assert-NotContains $content 'mapa-remora-regional.png' 'La guía todavía referencia el mapa regional generado que sustituyó al original.'
 Assert-Contains $content 'https://i96.servimg.com/u/f96/20/26/52/08/mapa-r10.jpg' 'Falta el mapa territorial definitivo proporcionado por la administración.'
 Assert-NotContains $content 'mapa-remora-territorial-hires.png' 'La guía todavía referencia el mapa territorial local anterior.'
 Assert-NotContains $content 'mapa-remora-territorial-urbano-v3.png' 'La guía todavía referencia el nombre técnico del mapa urbano anterior.'
+Assert-Contains $content 'https://images.pexels.com/photos/37519550/pexels-photo-37519550.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600' 'El Distrito Costero no conserva su imagen original.'
+Assert-Contains $content 'https://images.pexels.com/photos/30433829/pexels-photo-30433829.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600' 'Eastbrooke no conserva su imagen original.'
+Assert-Contains $content 'https://images.pexels.com/photos/17792676/pexels-photo-17792676.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400' 'El Instituto Saint Maren no conserva su imagen original.'
+Assert-Contains $content 'https://images.pexels.com/photos/7429591/pexels-photo-7429591.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400' 'Bolos del Lago debe mostrar una bolera, no un arcade.'
+Assert-Contains $content 'https://images.pexels.com/photos/40749408/pexels-photo-40749408.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400' 'Segunda Vida no conserva su imagen original.'
+Assert-Contains $content 'https://images.pexels.com/photos/37435112/pexels-photo-37435112.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400' 'Ferretería del Puerto no conserva su imagen original.'
+Assert-Contains $content 'https://images.pexels.com/photos/40727399/pexels-photo-40727399.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400' 'Atelier Moreau debe mostrar una joyería y no una oficina.'
+Assert-Contains $content 'https://images.unsplash.com/photo-1517751243320-0cc45ec82da7?auto=format&amp;fit=crop&amp;w=1200&amp;q=82' 'El Mirador del Monte Kearney necesita una imagen costera del Atlántico norte.'
+Assert-NotContains $css 'min-height: 335px' 'Las tarjetas de distrito todavía fuerzan una altura excesiva.'
 foreach ($color in @('#EEE4DB', '#EEE8E1', '#651E39', '#A18550', '#71834D', '#1B1B1D', '#874054', '#C8AD7D', '#8B9B63')) {
     Assert-Contains $css $color "Falta el color aprobado $color."
 }

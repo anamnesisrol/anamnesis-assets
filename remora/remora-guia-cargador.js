@@ -18,6 +18,15 @@
     return validIds.indexOf(requested) !== -1 ? requested : (validIds[0] || 'descubre');
   }
 
+  function resolveDistrictTarget(id, validIds) {
+    var requested = String(id || '');
+    return validIds.indexOf(requested) !== -1 ? requested : '';
+  }
+
+  function resolveMapZoomSource(href, imageSrc) {
+    return String(href || imageSrc || '');
+  }
+
   function matchesDirectoryCard(card, query, category, district) {
     var textMatches = !query || normalizeText(card.text).indexOf(normalizeText(query)) !== -1;
     var categoryMatches = category === 'todos' || card.category === category;
@@ -27,6 +36,31 @@
 
   function getGuide() {
     return root && root.document ? root.document.getElementById('rmGuide') : null;
+  }
+
+  function openMapViewer(source, alt) {
+    var guide = getGuide();
+    if (!guide || !source) return false;
+    var viewer = guide.querySelector('#rmMapViewer');
+    var image = guide.querySelector('#rmMapViewerImage');
+    if (!viewer || !image) return false;
+    image.setAttribute('src', source);
+    image.setAttribute('alt', alt || 'Mapa ampliado de Rémora');
+    viewer.hidden = false;
+    guide.classList.add('rm-map-viewer-open');
+    var closeButton = viewer.querySelector('[data-close-map-viewer]');
+    if (closeButton) closeButton.focus();
+    return true;
+  }
+
+  function closeMapViewer() {
+    var guide = getGuide();
+    if (!guide) return false;
+    var viewer = guide.querySelector('#rmMapViewer');
+    if (!viewer || viewer.hidden) return false;
+    viewer.hidden = true;
+    guide.classList.remove('rm-map-viewer-open');
+    return true;
   }
 
   function setTheme(guide, theme) {
@@ -136,6 +170,44 @@
       });
     });
 
+    var districtIds = Array.prototype.slice.call(guide.querySelectorAll('.rm-district-card[id]')).map(function (card) {
+      return card.getAttribute('id');
+    });
+    Array.prototype.slice.call(guide.querySelectorAll('[data-open-district]')).forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var targetId = resolveDistrictTarget(link.getAttribute('data-open-district'), districtIds);
+        if (!targetId) return;
+        event.preventDefault();
+        activateGuideTab('territorio', true);
+        var target = guide.querySelector('#' + targetId);
+        if (!target) return;
+        var scrollToDistrict = function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        if (root.requestAnimationFrame) root.requestAnimationFrame(scrollToDistrict);
+        else root.setTimeout(scrollToDistrict, 0);
+      });
+    });
+
+    Array.prototype.slice.call(guide.querySelectorAll('[data-map-zoom]')).forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var preview = link.querySelector('img');
+        var source = resolveMapZoomSource(link.getAttribute('href'), preview ? preview.getAttribute('src') : '');
+        if (!source) return;
+        event.preventDefault();
+        openMapViewer(source, preview ? preview.getAttribute('alt') : 'Mapa ampliado de Rémora');
+      });
+    });
+    var mapViewer = guide.querySelector('#rmMapViewer');
+    var mapClose = guide.querySelector('[data-close-map-viewer]');
+    if (mapClose) mapClose.addEventListener('click', closeMapViewer);
+    if (mapViewer) mapViewer.addEventListener('click', function (event) {
+      if (event.target === mapViewer) closeMapViewer();
+    });
+    root.document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMapViewer();
+    });
+
     root.addEventListener('hashchange', function () {
       activateGuideTab(resolveGuideTabId(root.location.hash, ids), false);
     });
@@ -189,8 +261,12 @@
   return {
     normalizeText: normalizeText,
     resolveGuideTabId: resolveGuideTabId,
+    resolveDistrictTarget: resolveDistrictTarget,
+    resolveMapZoomSource: resolveMapZoomSource,
     matchesDirectoryCard: matchesDirectoryCard,
     activateGuideTab: activateGuideTab,
+    openMapViewer: openMapViewer,
+    closeMapViewer: closeMapViewer,
     applyDirectoryFilters: applyDirectoryFilters,
     initRemoraGuide: initRemoraGuide,
     bootstrap: bootstrap

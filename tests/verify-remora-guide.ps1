@@ -88,7 +88,7 @@ $requiredDirectory = @(
 foreach ($term in $requiredDirectory) { Assert-Contains $plainContent $term "Falta entrada de directorio: $term" }
 
 $cards = [regex]::Matches($content, '(?is)<article\b(?=[^>]*class="[^"]*\brm-place\b)[^>]*>.*?</article>')
-Assert-True -Condition ($cards.Count -ge 35) -Message "El directorio debe contener al menos 35 tarjetas; encontradas: $($cards.Count)."
+Assert-True -Condition ($cards.Count -eq 49) -Message "El directorio debe contener exactamente 49 tarjetas; encontradas: $($cards.Count)."
 foreach ($card in $cards) {
     $markup = $card.Value
     $nameMatch = [regex]::Match($markup, '(?is)<h3[^>]*>(.*?)</h3>')
@@ -98,6 +98,51 @@ foreach ($card in $cards) {
     Assert-True ($markup -match 'data-district="[^"]+"') "La tarjeta '$name' no tiene distrito."
     Assert-True ($markup -match 'data-search="[^"]+"') "La tarjeta '$name' no tiene texto de búsqueda."
     Assert-True ($markup -match 'rm-place-description') "La tarjeta '$name' no tiene descripción."
+}
+
+$expectedCredits = @(
+    @{ Place = 'The Open Door'; Role = 'owner'; Person = 'Gabriel Hughes' },
+    @{ Place = 'The Bluebell'; Role = 'owner'; Person = 'Louise H. Marlowe' },
+    @{ Place = 'The Bluebell'; Role = 'staff'; Person = 'Jerry Beaumont' },
+    @{ Place = 'Sweet Nothings'; Role = 'owner'; Person = 'Sophie Hart' },
+    @{ Place = "Leroy's"; Role = 'owner'; Person = 'Nathaniel Hatch' },
+    @{ Place = 'Tándem'; Role = 'owner'; Person = 'Thomas Huxley' },
+    @{ Place = 'Twenty Four'; Role = 'staff'; Person = 'Isaac Raine' },
+    @{ Place = 'Twenty Four'; Role = 'staff'; Person = 'Kevin' },
+    @{ Place = 'Greylock Technologies'; Role = 'owner'; Person = 'Laurence Black' },
+    @{ Place = 'Flowers of Hope Foundation'; Role = 'director'; Person = 'Cora Valcourt' },
+    @{ Place = 'Giddeon &amp; Burke Law Firm'; Role = 'owner'; Person = 'Elena Burke' },
+    @{ Place = 'Giddeon &amp; Burke Law Firm'; Role = 'owner'; Person = 'Arielle Martin' },
+    @{ Place = 'Northline Architecture'; Role = 'owner'; Person = 'Desmond y Gwen' },
+    @{ Place = 'Northline Architecture'; Role = 'staff'; Person = 'Vincent, Kabir y Laísa' },
+    @{ Place = 'Meridian Advisory'; Role = 'staff'; Person = 'Alistair' },
+    @{ Place = 'Chaudhary PR &amp; Events'; Role = 'owner'; Person = 'Priya Chaudhary' },
+    @{ Place = 'Finch &amp; Blooms'; Role = 'owner'; Person = 'August T. Finch' },
+    @{ Place = 'Roselise House'; Role = 'owner'; Person = 'Graham Whitlock' },
+    @{ Place = 'Roselise House'; Role = 'staff'; Person = 'Jonathan Whitlock' },
+    @{ Place = 'Clínica veterinaria de Alexander Harald'; Role = 'owner'; Person = 'Alexander Harald' },
+    @{ Place = 'Taller mecánico de Daniel Hale'; Role = 'owner'; Person = 'Daniel Hale' }
+)
+$placesWithCredits = @($expectedCredits | ForEach-Object { $_.Place } | Select-Object -Unique)
+
+foreach ($card in $cards) {
+    $markup = $card.Value
+    $nameMatch = [regex]::Match($markup, '(?is)<h3[^>]*>(.*?)</h3>')
+    $name = if ($nameMatch.Success) { ([regex]::Replace($nameMatch.Groups[1].Value, '<[^>]+>', '')).Trim() } else { 'sin nombre' }
+    Assert-True -Condition (([regex]::Matches($markup, 'class="rm-place-meta"')).Count -eq 1) -Message "La tarjeta '$name' debe tener un contenedor de metadatos."
+    Assert-True -Condition (([regex]::Matches($markup, 'class="rm-place-location"')).Count -eq 1) -Message "La tarjeta '$name' debe tener exactamente una ubicación independiente."
+    if ($name -notin $placesWithCredits) {
+        Assert-True -Condition ($markup -notmatch 'class="rm-place-credit"') -Message "La tarjeta '$name' muestra responsables no confirmados."
+    }
+}
+
+foreach ($expectedCredit in $expectedCredits) {
+    $matchingCard = $cards | Where-Object { $_.Value -match "(?is)<h3[^>]*>\s*$([regex]::Escape($expectedCredit.Place))\s*</h3>" } | Select-Object -First 1
+    Assert-True -Condition ($null -ne $matchingCard) -Message "No se encontró la tarjeta '$($expectedCredit.Place)' para comprobar sus responsables."
+    if ($null -ne $matchingCard) {
+        $creditPattern = '(?is)<span\s+class="rm-place-credit"\s+data-credit-role="' + [regex]::Escape($expectedCredit.Role) + '"[^>]*>.*?' + [regex]::Escape($expectedCredit.Person) + '.*?</span>'
+        Assert-True -Condition ($matchingCard.Value -match $creditPattern) -Message "La tarjeta '$($expectedCredit.Place)' debe mostrar a '$($expectedCredit.Person)' con función '$($expectedCredit.Role)'."
+    }
 }
 
 foreach ($expected in @(
@@ -138,6 +183,7 @@ Assert-Contains $content 'https://images.pexels.com/photos/37435112/pexels-photo
 Assert-Contains $content 'https://images.pexels.com/photos/40727399/pexels-photo-40727399.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400' 'Atelier Moreau debe mostrar una joyería y no una oficina.'
 Assert-Contains $content 'https://images.unsplash.com/photo-1517751243320-0cc45ec82da7?auto=format&amp;fit=crop&amp;w=1200&amp;q=82' 'El Mirador del Monte Kearney necesita una imagen costera del Atlántico norte.'
 Assert-NotContains $css 'min-height: 335px' 'Las tarjetas de distrito todavía fuerzan una altura excesiva.'
+Assert-Contains $css '.rm-place-location::before' 'Falta el icono de ubicación en los metadatos del directorio.'
 foreach ($color in @('#EEE4DB', '#EEE8E1', '#651E39', '#A18550', '#71834D', '#1B1B1D', '#874054', '#C8AD7D', '#8B9B63')) {
     Assert-Contains $css $color "Falta el color aprobado $color."
 }

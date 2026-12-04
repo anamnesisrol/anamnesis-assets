@@ -18,4 +18,12 @@ assert.equal(guide.matchesDirectoryCard(card, '', 'gastronomia', 'centro'), true
 assert.equal(guide.matchesDirectoryCard(card, '', 'ocio', 'centro'), false, 'rechaza una categoría distinta');
 assert.equal(guide.matchesDirectoryCard(card, 'thomas', 'gastronomia', 'portuario'), false, 'rechaza un distrito distinto aunque coincida el texto');
 
+const bluebellCard = {
+  category: 'gastronomia',
+  district: 'centro',
+  text: 'The Bluebell Louise H. Marlowe Jerry Beaumont restaurante familiar'
+};
+assert.equal(guide.matchesDirectoryCard(bluebellCard, 'louise', 'todos', 'todos'), true, 'encuentra al propietario desde los metadatos indexados');
+assert.equal(guide.matchesDirectoryCard(bluebellCard, 'jerry', 'todos', 'todos'), true, 'encuentra al personal desde los metadatos indexados');
+
 console.log('PASS: comportamiento puro de la guía de Rémora.');

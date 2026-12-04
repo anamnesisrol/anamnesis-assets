@@ -253,7 +253,12 @@
 #rmGuide .rm-tag-open { border-color: color-mix(in srgb, var(--rm-brass) 55%, transparent); color: var(--rm-brass); }
 #rmGuide .rm-place h3 { margin: 13px 0 8px; color: var(--rm-title); font: 600 14px/1.2 'Cinzel', serif; overflow-wrap: anywhere; }
 #rmGuide .rm-place-description { color: var(--rm-text-soft); font-size: 8.7px; }
-#rmGuide .rm-place small { margin-top: auto; padding-top: 14px; color: var(--rm-text-muted); font-size: 7.5px; font-weight: 600; text-transform: uppercase; }
+#rmGuide .rm-place-meta { margin-top: auto; padding-top: 14px; display: grid; gap: 5px; color: var(--rm-text-muted); }
+#rmGuide .rm-place-location, #rmGuide .rm-place-credit { min-width: 0; display: flex; align-items: flex-start; gap: 5px; overflow-wrap: anywhere; }
+#rmGuide .rm-place-location { font-size: 7.5px; font-weight: 600; letter-spacing: .025em; text-transform: uppercase; }
+#rmGuide .rm-place-location::before { content: ''; width: 9px; height: 11px; flex: 0 0 9px; margin-top: 1px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+#rmGuide .rm-place-credit { font-size: 7.5px; line-height: 1.45; }
+#rmGuide .rm-place-credit b { flex: 0 0 auto; color: var(--rm-green); font-size: 6.5px; letter-spacing: .07em; text-transform: uppercase; }
 #rmGuide .rm-place.rm-filtered-out { display: none; }
 #rmGuide .rm-directory-empty { padding: 35px 20px; text-align: center; color: var(--rm-text-muted); }
 

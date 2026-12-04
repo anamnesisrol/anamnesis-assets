@@ -39,27 +39,27 @@
 - Consumes: tarjetas `article.rm-place` existentes.
 - Produces: contrato HTML con `.rm-place-meta`, `.rm-place-location`, `.rm-place-credit` y `data-credit-role="owner|director|staff"`.
 
-- [ ] **Step 1: Añadir las comprobaciones que deben fallar**
+- [x] **Step 1: Añadir las comprobaciones que deben fallar**
 
 Comprobar que las 49 tarjetas tengan exactamente una `.rm-place-location`; que las tarjetas sin personas confirmadas no tengan `.rm-place-credit`; y que los casos confirmados usen funciones exactas. Incluir al menos estos casos literales: Louise H. Marlowe como `owner`, Jerry Beaumont como `staff`, Cora Valcourt como `director`, Laurence Black como `owner`, Gabriel Hughes como `owner`, August T. Finch como `owner`, Graham Whitlock como `owner`, Jonathan Whitlock como `staff`, Alexander Harald como `owner` y Daniel Hale como `owner`.
 
-- [ ] **Step 2: Ejecutar la prueba y verificar el fallo esperado**
+- [x] **Step 2: Ejecutar la prueba y verificar el fallo esperado**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
 Expected: FAIL por ausencia de `.rm-place-meta`, `.rm-place-location` y filas de crédito separadas.
 
-- [ ] **Step 3: Añadir una comprobación de búsqueda para metadatos separados**
+- [x] **Step 3: Añadir una comprobación de búsqueda para metadatos separados**
 
 Extender `tests/remora-guide-js.test.js` con un caso cuyo `data-search` contenga propietario y personal, y comprobar que `applyDirectoryFilters` mantenga visible la tarjeta al buscar cualquiera de esos nombres.
 
-- [ ] **Step 4: Ejecutar la prueba JavaScript y verificar el resultado**
+- [x] **Step 4: Ejecutar la prueba JavaScript y verificar el resultado**
 
 Run: `node tests/remora-guide-js.test.js`
 
 Expected: PASS si el contrato actual ya busca en `data-search`; si falla, el mensaje debe identificar el nombre que no se encuentra.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/verify-remora-guide.ps1 tests/remora-guide-js.test.js
@@ -77,25 +77,25 @@ git commit -m "test: define metadatos del directorio de Remora"
 - Consumes: contrato de clases y roles de Task 1.
 - Produces: ubicación con icono CSS y filas independientes de propiedad, dirección o personal.
 
-- [ ] **Step 1: Sustituir cada `<small>` combinado por `.rm-place-meta`**
+- [x] **Step 1: Sustituir cada `<small>` combinado por `.rm-place-meta`**
 
 Cada tarjeta tendrá una `.rm-place-location`. Añadir `.rm-place-credit` solamente para datos confirmados. The Bluebell debe mostrar `Centro Histórico`, `Propietaria · Louise H. Marlowe` y `Personal · Jerry Beaumont` en filas distintas.
 
-- [ ] **Step 2: Conservar los nombres en `data-search`**
+- [x] **Step 2: Conservar los nombres en `data-search`**
 
 Actualizar los 49 atributos `data-search` para incluir cualquier propietario, director o trabajador que se haya movido fuera de la descripción, sin quitar las palabras de búsqueda existentes.
 
-- [ ] **Step 3: Añadir el formato CSS**
+- [x] **Step 3: Añadir el formato CSS**
 
 Definir `.rm-place-meta`, `.rm-place-location`, `.rm-place-location::before`, `.rm-place-credit` y `.rm-place-credit b`. El icono de ubicación será un único recurso CSS, no un SVG repetido 49 veces. Las filas deben envolver texto y permanecer legibles en los tres puntos de quiebre existentes.
 
-- [ ] **Step 4: Ejecutar las comprobaciones estructurales**
+- [x] **Step 4: Ejecutar las comprobaciones estructurales**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
 Expected: PASS con 49 ubicaciones y los roles confirmados separados.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add remora/remora-guia-contenido.html remora/remora-guia-2026.css

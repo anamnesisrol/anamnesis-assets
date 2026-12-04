@@ -113,7 +113,7 @@
   position: relative;
   isolation: isolate;
   color: #fff;
-  background: url('assets/remora-peninsula-hero.png') center/cover no-repeat;
+  background: url('https://i68.servimg.com/u/f68/20/65/25/08/alex-v10.jpg') center/cover no-repeat;
 }
 #rmGuide .rm-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(18, 22, 20, .9), rgba(18, 22, 20, .18) 75%), linear-gradient(0deg, rgba(18, 22, 20, .64), transparent 68%); }
 #rmGuide .rm-hero::after { content: ''; position: absolute; inset: 20px; z-index: -1; border: 1px solid rgba(255, 255, 255, .34); pointer-events: none; }

@@ -47,6 +47,21 @@ foreach ($id in @('descubre', 'territorio', 'directorio', 'personalidades')) {
 Assert-True -Condition (([regex]::Matches($content, 'data-guide-tab="')).Count -eq 4) -Message 'Debe haber exactamente cuatro pestañas principales.'
 Assert-NotContains $content 'data-guide-panel="descubre" hidden' 'Los paneles no deben salir ocultos en el HTML sin JavaScript.'
 
+# Portada, índice visual y accesos rápidos.
+Assert-Contains $css 'https://i68.servimg.com/u/f68/20/65/25/08/alex-v10.jpg' 'La portada no usa la cabecera aprobada.'
+Assert-Contains $content 'https://i86.servimg.com/u/f86/20/65/24/37/image15.png' 'Henri no usa el nuevo retrato aprobado.'
+Assert-True -Condition ($content -match '(?is)<section\s+class="rm-home-map".*?https://i96\.servimg\.com/u/f96/20/26/52/08/mapa-r10\.jpg.*?</section>') -Message 'La pestaña principal no muestra el mapa territorial definitivo.'
+Assert-True -Condition ($content -match 'href="https://anamnesis\.foroactivo\.com/"[^>]*>\s*(?:<[^>]+>)*\s*Índice del foro') -Message 'Falta el botón directo al índice del foro.'
+Assert-True -Condition (([regex]::Matches($content, 'class="[^" ]*rm-index-link\b')).Count -eq 4) -Message 'El índice visual debe tener exactamente cuatro accesos principales.'
+Assert-True -Condition (([regex]::Matches($content, 'data-open-district="')).Count -eq 6) -Message 'El índice visual debe tener exactamente seis accesos de distrito.'
+Assert-True -Condition (([regex]::Matches($content, 'data-map-zoom')).Count -eq 3) -Message 'Los tres mapas deben poder ampliarse al pulsarlos.'
+Assert-True -Condition ($content -match 'id="rmMapViewer"[^>]+role="dialog"[^>]+aria-modal="true"') -Message 'Falta el visor accesible para ampliar los mapas.'
+Assert-Contains $content 'id="rmMapViewerImage"' 'Falta la imagen ampliada del visor de mapas.'
+Assert-Contains $content 'data-close-map-viewer' 'Falta el botón para cerrar el visor de mapas.'
+foreach ($districtId in @('distrito-centro', 'distrito-portuario', 'distrito-universitario', 'distrito-bellrose', 'distrito-costero', 'distrito-eastbrooke')) {
+    Assert-Contains $content "id=`"$districtId`"" "Falta el destino de navegación $districtId."
+}
+
 # Canon territorial, institucional y calendario.
 $requiredCanon = @(
     'república parlamentaria', 'primer ministro', 'Unión Europea', 'espacio Schengen',

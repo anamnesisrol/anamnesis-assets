@@ -19,6 +19,9 @@
 - No se añaden bibliotecas de iconos, dependencias ni cambios de canon.
 - Las cuatro pestañas principales siguen siendo las únicas con `role="tab"` y `data-guide-tab`.
 - Los botones y pestañas de texto no usan tamaños inferiores a `10px` en ningún punto de quiebre.
+- Las tarjetas NPC usan descripciones de al menos `12.5px`, notas inferiores de al menos `10.5px` y etiquetas de al menos `9px`.
+- Los mapas de portada y Territorio se muestran completos con `object-fit: contain` y sin altura fija que recorte la imagen.
+- Los tres mapas ampliables usan `[data-map-zoom]` y abren un visor accesible; sin JavaScript conservan su enlace directo a la imagen.
 
 ## Review Focus
 
@@ -39,29 +42,29 @@
 
 **Interfaces:**
 - Consumes: `data-open-guide-tab` ya gestionado por `initRemoraGuide()`.
-- Produces: `.rm-home-map`, `.rm-visual-index`, cuatro `.rm-index-link`, seis `[data-open-district]`, seis IDs `distrito-*` y el enlace directo al foro.
+- Produces: `.rm-home-map`, `.rm-visual-index`, cuatro `.rm-index-link`, seis `[data-open-district]`, seis IDs `distrito-*`, tres `[data-map-zoom]`, `#rmMapViewer` y el enlace directo al foro.
 
-- [ ] **Step 1: Escribir pruebas de contenido que todavía fallen**
+- [x] **Step 1: Escribir pruebas de contenido que todavía fallen**
 
-Añadir aserciones para las dos nuevas imágenes, el mapa dentro de `.rm-home-map`, el enlace exacto del foro, cuatro accesos `.rm-index-link`, seis accesos `data-open-district` y seis tarjetas con IDs de distrito. Confirmar de nuevo que `data-guide-tab` sigue apareciendo exactamente cuatro veces.
+Añadir aserciones para las dos nuevas imágenes, el mapa dentro de `.rm-home-map`, el enlace exacto del foro, cuatro accesos `.rm-index-link`, seis accesos `data-open-district`, seis tarjetas con IDs de distrito, tres enlaces `[data-map-zoom]` y el contenedor `#rmMapViewer`. Confirmar de nuevo que `data-guide-tab` sigue apareciendo exactamente cuatro veces.
 
-- [ ] **Step 2: Ejecutar la prueba y verificar RED**
+- [x] **Step 2: Ejecutar la prueba y verificar RED**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
 Expected: FAIL porque faltan la nueva cabecera, el retrato de Henri, el índice visual y los accesos de distrito.
 
-- [ ] **Step 3: Actualizar recursos y añadir el índice declarativo**
+- [x] **Step 3: Actualizar recursos y añadir el índice declarativo**
 
-Cambiar el `src` de Henri; usar la nueva URL en el fondo de `.rm-hero`; añadir el botón «Índice del foro» a `.rm-actions`; insertar el mapa territorial y el índice visual al comienzo de `#descubre .rm-panel-body`; añadir iconos SVG decorativos con `aria-hidden="true"`; dar IDs únicos `distrito-centro`, `distrito-portuario`, `distrito-universitario`, `distrito-bellrose`, `distrito-costero` y `distrito-eastbrooke` a las seis tarjetas.
+Cambiar el `src` de Henri; usar la nueva URL en el fondo de `.rm-hero`; añadir el botón «Índice del foro» a `.rm-actions`; insertar el mapa territorial y el índice visual al comienzo de `#descubre .rm-panel-body`; añadir iconos SVG decorativos con `aria-hidden="true"`; dar IDs únicos `distrito-centro`, `distrito-portuario`, `distrito-universitario`, `distrito-bellrose`, `distrito-costero` y `distrito-eastbrooke` a las seis tarjetas; marcar los tres enlaces de mapa con `data-map-zoom` y añadir `#rmMapViewer` oculto con imagen y botón de cierre.
 
-- [ ] **Step 4: Ejecutar la prueba y verificar GREEN**
+- [x] **Step 4: Ejecutar la prueba y verificar GREEN**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
 Expected: PASS con exactamente cuatro pestañas principales, cuatro accesos visuales y seis accesos de distrito.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/verify-remora-guide.ps1 remora/remora-guia-contenido.html
@@ -77,11 +80,11 @@ git commit -m "feat: añade portada e indice visual de Remora"
 
 **Interfaces:**
 - Consumes: `[data-open-district]` y los IDs `distrito-*` de Task 1.
-- Produces: `resolveDistrictTarget(id: string, validIds: string[]) -> string` y el manejador que activa `territorio` antes de desplazar la tarjeta.
+- Produces: `resolveDistrictTarget(id: string, validIds: string[]) -> string`, `resolveMapZoomSource(href: string, imageSrc: string) -> string`, el manejador de distritos y el visor de mapas.
 
 - [ ] **Step 1: Escribir las pruebas puras que todavía fallen**
 
-En `tests/remora-guide-js.test.js`, afirmar que `resolveDistrictTarget('distrito-costero', validIds)` devuelve `distrito-costero` y que un valor desconocido devuelve `''`. En PowerShell, exigir la función, el selector `[data-open-district]` y el desplazamiento mediante `scrollIntoView`.
+En `tests/remora-guide-js.test.js`, afirmar que `resolveDistrictTarget('distrito-costero', validIds)` devuelve `distrito-costero` y que un valor desconocido devuelve `''`; afirmar también que `resolveMapZoomSource()` prefiere el `href`, usa el `src` como respaldo y devuelve `''` si faltan ambos. En PowerShell, exigir los manejadores de `[data-open-district]` y `[data-map-zoom]`, `scrollIntoView`, Escape y el cierre del visor.
 
 - [ ] **Step 2: Ejecutar ambas pruebas y verificar RED**
 
@@ -93,7 +96,7 @@ Expected: FAIL porque `resolveDistrictTarget` y el manejador todavía no existen
 
 - [ ] **Step 3: Implementar el resolutor y el manejador**
 
-Definir `resolveDistrictTarget(id, validIds)` junto a `resolveGuideTabId`, exportarlo en la API y registrar los clics de `[data-open-district]` en `initRemoraGuide()`. El manejador activa `territorio`, actualiza el hash a `#territorio` y desplaza la tarjeta válida con `scrollIntoView({ behavior: 'smooth', block: 'start' })`; un destino inválido no desplaza nada.
+Definir `resolveDistrictTarget(id, validIds)` y `resolveMapZoomSource(href, imageSrc)` junto a `resolveGuideTabId`, exportarlos en la API y registrar los clics de `[data-open-district]` en `initRemoraGuide()`. El manejador activa `territorio`, actualiza el hash a `#territorio` y desplaza la tarjeta válida con `scrollIntoView({ behavior: 'smooth', block: 'start' })`; un destino inválido no desplaza nada. Registrar `[data-map-zoom]` para abrir `#rmMapViewer`, conservar el `href` como respaldo y cerrar el visor mediante botón, Escape o fondo exterior.
 
 - [ ] **Step 4: Ejecutar ambas pruebas y verificar GREEN**
 
@@ -123,7 +126,7 @@ git commit -m "feat: enlaza el indice con los distritos"
 
 - [ ] **Step 1: Escribir pruebas CSS que todavía fallen**
 
-Exigir reglas para `.rm-home-map`, `.rm-visual-index`, `.rm-index-link` y `.rm-district-jump`; comprobar que `.rm-guide-tab`, `.rm-button` y `.rm-filter-group button` declaran `font-size` de al menos `10px`, incluida la regla móvil de `.rm-guide-tab`.
+Exigir reglas para `.rm-home-map`, `.rm-visual-index`, `.rm-index-link`, `.rm-district-jump` y `.rm-map-viewer`; comprobar que `.rm-guide-tab`, `.rm-button` y `.rm-filter-group button` declaran `font-size` de al menos `10px`, incluida la regla móvil de `.rm-guide-tab`. Comprobar que `.rm-home-map img` y `.rm-map-card img` usan `object-fit: contain` y altura automática para conservar el mapa completo. Exigir tamaños mínimos de `12.5px` para `.rm-npc-card p`, `10.5px` para `.rm-npc-card small` y `9px` para `.rm-npc-card span`.
 
 - [ ] **Step 2: Ejecutar la prueba y verificar RED**
 
@@ -133,7 +136,7 @@ Expected: FAIL por estilos ausentes y tamaños actuales de `7.5px`, `7px`, `6.5p
 
 - [ ] **Step 3: Implementar los estilos de escritorio y móvil**
 
-Usar la nueva cabecera como `background` de `.rm-hero`; diseñar el mapa de portada con un límite de altura legible; mostrar los cuatro accesos en una cuadrícula y los distritos como pestañas compactas; aumentar `.rm-guide-tab` a `11px`, `.rm-button` a `10px`, filtros a `10px` y la variante móvil de pestañas a `10px`. Mantener estados `hover`, `focus-visible`, tema oscuro y los puntos de quiebre de 980, 720 y 520 px.
+Usar la nueva cabecera como `background` de `.rm-hero`; mostrar completos los mapas de portada y Territorio con `object-fit: contain` y altura automática; diseñar `.rm-map-viewer` como una capa fija con la imagen limitada al viewport; mostrar los cuatro accesos en una cuadrícula y los distritos como pestañas compactas; aumentar `.rm-guide-tab` a `11px`, `.rm-button` a `10px`, filtros a `10px` y la variante móvil de pestañas a `10px`; llevar las descripciones NPC a `13px`, sus notas a `11px` y sus etiquetas a `9px`. Mantener estados `hover`, `focus-visible`, tema oscuro y los puntos de quiebre de 980, 720 y 520 px.
 
 - [ ] **Step 4: Ejecutar toda la suite y verificar GREEN**
 

@@ -153,19 +153,19 @@ git commit -m "copy: humaniza ciudad y territorio de Remora"
 - Consumes: estructura de metadatos de Task 2 y canon protegido por las pruebas existentes.
 - Produces: 49 descripciones de lugares y nueve perfiles NPC revisados con la voz aprobada.
 
-- [ ] **Step 1: Reescribir las 49 descripciones del directorio**
+- [x] **Step 1: Reescribir las 49 descripciones del directorio**
 
 Dar a cada lugar un detalle reconocible y una utilidad para escena. No repetir en la descripción los datos que ya aparecen como ubicación, propietario o personal. The Bluebell seguirá el ejemplo literal del diseño.
 
-- [ ] **Step 2: Revisar las nueve personalidades**
+- [x] **Step 2: Revisar las nueve personalidades**
 
 Conservar sus hechos y funciones. Quitar frases de ficha enciclopédica y favorecer detalles que permitan mencionarlos, encontrarlos o hacerlos aparecer en una trama.
 
-- [ ] **Step 3: Comprobar extensión y duplicación manualmente**
+- [x] **Step 3: Comprobar extensión y duplicación manualmente**
 
 Confirmar que cada descripción del directorio tenga una o dos frases, normalmente entre 25 y 45 palabras, y que ninguna pueda trasladarse a otra tarjeta sin perder sentido.
 
-- [ ] **Step 4: Ejecutar las comprobaciones de contenido y comportamiento**
+- [x] **Step 4: Ejecutar las comprobaciones de contenido y comportamiento**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
@@ -175,7 +175,7 @@ Run: `node tests/remora-guide-js.test.js`
 
 Expected: PASS para pestañas, filtros, búsqueda y estado.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add remora/remora-guia-contenido.html

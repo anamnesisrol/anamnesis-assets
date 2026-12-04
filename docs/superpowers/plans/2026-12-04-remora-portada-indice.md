@@ -165,13 +165,13 @@ git commit -m "style: mejora indice y botones de Remora"
 - Consumes: HTML, CSS y JavaScript terminados de Tasks 1–3.
 - Produces: archivos finales para copiar en Foroactivo y versión sincronizada en GitHub Pages.
 
-- [ ] **Step 1: Regenerar los tres entregables**
+- [x] **Step 1: Regenerar los tres entregables**
 
 Run from workspace root: `powershell -NoProfile -ExecutionPolicy Bypass -File work/build-remora-integral.ps1`
 
 Expected: se imprimen las rutas de la versión completa y la versión para Foroactivo sin errores.
 
-- [ ] **Step 2: Ejecutar toda la verificación**
+- [x] **Step 2: Ejecutar toda la verificación**
 
 Run from repository: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
@@ -181,19 +181,19 @@ Run from repository: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/
 
 Expected: PASS en los tres comandos.
 
-- [ ] **Step 3: Revisar la salida a 980, 720 y 520 px**
+- [x] **Step 3: Revisar la salida a 980, 720 y 520 px**
 
 Comprobar que los mapas no se deforman en su pestaña propia, el índice no desborda, los seis distritos siguen accesibles, el enlace al foro abre la URL directa y ningún botón vuelve a usar texto inferior a `10px`. Si la infraestructura de vista previa no está disponible, registrar el límite y conservar la verificación automatizada.
 
-- [ ] **Step 4: Sincronizar solo los archivos de producción**
+- [x] **Step 4: Sincronizar solo los archivos de producción**
 
-Publicar `remora/remora-guia-contenido.html`, `remora/remora-guia-2026.css`, `remora/remora-guia-cargador.js` y `remora/index.html` en `anamnesisrol/anamnesis-assets`, sin añadir archivos de planificación ni URLs con parámetros.
+Publicar `remora/remora-guia-contenido.html`, `remora/remora-guia-2026.css`, `remora/remora-guia-cargador.js` y `remora/index.html` en `anamnesisrol/anamnesis-assets`, sin añadir archivos de planificación. La portada, el código para Foroactivo y el cargador comparten un parámetro de versión estable para impedir que GitHub Pages conserve una guía anterior en caché.
 
-- [ ] **Step 5: Verificar la versión publicada**
+- [x] **Step 5: Verificar la versión publicada**
 
 Confirmar en `https://anamnesisrol.github.io/anamnesis-assets/remora/` la nueva cabecera, el retrato de Henri, la pestaña de mapas, el botón del foro y el patrón `data-open-district`.
 
-- [ ] **Step 6: Commit final**
+- [x] **Step 6: Commit final**
 
 ```bash
 git add docs tests remora

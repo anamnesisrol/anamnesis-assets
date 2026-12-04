@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Incorporar la nueva cabecera y el retrato de Henri, mostrar el mapa desde la portada y convertir el índice en una navegación visual, legible y con acceso directo al foro y a los seis distritos.
+**Goal:** Incorporar la nueva cabecera y el retrato de Henri, crear una pestaña amplia para los mapas y convertir la entrada de la ciudad en una navegación visual, legible y con acceso directo al foro y a los seis distritos.
 
-**Architecture:** La guía conserva sus cuatro paneles y el cargador actual. El HTML añade un mapa y accesos declarativos mediante `data-open-guide-tab` y `data-open-district`; el JavaScript amplía el comportamiento existente para abrir Territorio y desplazar la tarjeta seleccionada. El CSS mantiene la paleta y el diseño editorial, pero aumenta la tipografía de todos los botones y crea un índice responsive sin dependencias externas.
+**Architecture:** La guía amplía su navegación a cinco paneles y conserva el cargador actual. El HTML añade una pestaña exclusiva para los dos mapas y accesos declarativos mediante `data-open-guide-tab` y `data-open-district`; el JavaScript abre Territorio y desplaza la tarjeta seleccionada. El CSS mantiene la paleta y el diseño editorial, pero aumenta la tipografía de todos los botones y crea un índice responsive sin dependencias externas.
 
 **Tech Stack:** HTML, CSS, JavaScript ES5 compatible con Foroactivo, PowerShell para comprobaciones de contenido y Node.js `assert` para comportamiento puro.
 
@@ -14,22 +14,22 @@
 
 - La cabecera usa exactamente `https://i68.servimg.com/u/f68/20/65/25/08/alex-v10.jpg`.
 - Henri usa exactamente `https://i86.servimg.com/u/f86/20/65/24/37/image15.png`.
-- El mapa territorial continúa siendo `https://i96.servimg.com/u/f96/20/26/52/08/mapa-r10.jpg` y aparece también en la portada.
+- El mapa territorial continúa siendo `https://i96.servimg.com/u/f96/20/26/52/08/mapa-r10.jpg` y vive junto al mapa regional en el panel `mapas`.
 - El botón «Índice del foro» apunta directamente a `https://anamnesis.foroactivo.com/`, sin parámetros.
 - No se añaden bibliotecas de iconos, dependencias ni cambios de canon.
-- Las cuatro pestañas principales siguen siendo las únicas con `role="tab"` y `data-guide-tab`.
+- Las cinco pestañas principales —`descubre`, `mapas`, `territorio`, `directorio` y `personalidades`— son las únicas con `role="tab"` y `data-guide-tab`.
 - Los botones y pestañas de texto no usan tamaños inferiores a `10px` en ningún punto de quiebre.
 - Las tarjetas NPC usan descripciones de al menos `12.5px`, notas inferiores de al menos `10.5px` y etiquetas de al menos `9px`.
-- Los mapas de portada y Territorio se muestran completos con `object-fit: contain` y sin altura fija que recorte la imagen.
-- Los tres mapas ampliables usan `[data-map-zoom]` y abren un visor accesible; sin JavaScript conservan su enlace directo a la imagen.
+- Los mapas regional y territorial viven en el panel `mapas`, se muestran completos con `object-fit: contain` y no usan una altura fija que recorte la imagen.
+- Los dos mapas ampliables usan `[data-map-zoom]` y abren un visor accesible; sin JavaScript conservan su enlace directo a la imagen.
 
 ## Review Focus
 
-- JavaScript desactivado: el mapa, el enlace del foro y los destinos del índice siguen siendo visibles y los paneles no salen ocultos en el HTML.
+- JavaScript desactivado: los mapas, el enlace del foro y los destinos del índice siguen siendo visibles y los paneles no salen ocultos en el HTML.
 - Distrito desconocido: el resolutor devuelve una cadena vacía y no intenta desplazar un elemento inexistente.
 - Anchos de 980, 720 y 520 px: el índice se reorganiza sin desbordar la página y los textos de los controles siguen en `10px` o más.
 - URL externa: el enlace al foro no contiene `chatgpt`, `openai`, `utm_*` ni otros parámetros.
-- Compatibilidad de navegación: los accesos visuales no aumentan el conteo de cuatro pestañas ARIA ni rompen las flechas de teclado de la barra superior.
+- Compatibilidad de navegación: los accesos visuales no aumentan el conteo de cinco pestañas ARIA ni rompen las flechas de teclado de la barra superior.
 
 ---
 
@@ -42,11 +42,11 @@
 
 **Interfaces:**
 - Consumes: `data-open-guide-tab` ya gestionado por `initRemoraGuide()`.
-- Produces: `.rm-home-map`, `.rm-visual-index`, cuatro `.rm-index-link`, seis `[data-open-district]`, seis IDs `distrito-*`, tres `[data-map-zoom]`, `#rmMapViewer` y el enlace directo al foro.
+- Produces: el panel `mapas`, `.rm-map-panel-grid`, `.rm-visual-index`, cinco `.rm-index-link`, seis `[data-open-district]`, seis IDs `distrito-*`, dos `[data-map-zoom]`, `#rmMapViewer` y el enlace directo al foro.
 
 - [x] **Step 1: Escribir pruebas de contenido que todavía fallen**
 
-Añadir aserciones para las dos nuevas imágenes, el mapa dentro de `.rm-home-map`, el enlace exacto del foro, cuatro accesos `.rm-index-link`, seis accesos `data-open-district`, seis tarjetas con IDs de distrito, tres enlaces `[data-map-zoom]` y el contenedor `#rmMapViewer`. Confirmar de nuevo que `data-guide-tab` sigue apareciendo exactamente cuatro veces.
+Añadir aserciones para las dos nuevas imágenes, el panel `mapas` con los dos mapas, el enlace exacto del foro, cinco accesos `.rm-index-link`, seis accesos `data-open-district`, seis tarjetas con IDs de distrito, dos enlaces `[data-map-zoom]` y el contenedor `#rmMapViewer`. Confirmar que `data-guide-tab` aparece exactamente cinco veces.
 
 - [x] **Step 2: Ejecutar la prueba y verificar RED**
 
@@ -56,13 +56,13 @@ Expected: FAIL porque faltan la nueva cabecera, el retrato de Henri, el índice 
 
 - [x] **Step 3: Actualizar recursos y añadir el índice declarativo**
 
-Cambiar el `src` de Henri; usar la nueva URL en el fondo de `.rm-hero`; añadir el botón «Índice del foro» a `.rm-actions`; insertar el mapa territorial y el índice visual al comienzo de `#descubre .rm-panel-body`; añadir iconos SVG decorativos con `aria-hidden="true"`; dar IDs únicos `distrito-centro`, `distrito-portuario`, `distrito-universitario`, `distrito-bellrose`, `distrito-costero` y `distrito-eastbrooke` a las seis tarjetas; marcar los tres enlaces de mapa con `data-map-zoom` y añadir `#rmMapViewer` oculto con imagen y botón de cierre.
+Cambiar el `src` de Henri; usar la nueva URL en el fondo de `.rm-hero`; añadir el botón «Índice del foro» a `.rm-actions`; insertar el índice visual al comienzo de `#descubre .rm-panel-body`; añadir iconos SVG decorativos con `aria-hidden="true"`; crear el panel `mapas` con el mapa regional y territorial; dar IDs únicos `distrito-centro`, `distrito-portuario`, `distrito-universitario`, `distrito-bellrose`, `distrito-costero` y `distrito-eastbrooke` a las seis tarjetas; marcar los dos enlaces de mapa con `data-map-zoom` y añadir `#rmMapViewer` oculto con imagen y botón de cierre.
 
 - [x] **Step 4: Ejecutar la prueba y verificar GREEN**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
-Expected: PASS con exactamente cuatro pestañas principales, cuatro accesos visuales y seis accesos de distrito.
+Expected: PASS con exactamente cinco pestañas principales, cinco accesos visuales y seis accesos de distrito.
 
 - [x] **Step 5: Commit**
 
@@ -121,24 +121,24 @@ git commit -m "feat: enlaza el indice con los distritos"
 - Modify: `remora/remora-guia-2026.css:196-320`
 
 **Interfaces:**
-- Consumes: clases `.rm-home-map`, `.rm-visual-index`, `.rm-index-link` y `[data-open-district]` de Task 1.
+- Consumes: clases `.rm-map-panel-grid`, `.rm-visual-index`, `.rm-index-link` y `[data-open-district]` de Task 1.
 - Produces: cuadrícula visual responsive, iconografía consistente y tamaños mínimos de `10px` para pestañas y botones.
 
-- [ ] **Step 1: Escribir pruebas CSS que todavía fallen**
+- [x] **Step 1: Escribir pruebas CSS que todavía fallen**
 
-Exigir reglas para `.rm-home-map`, `.rm-visual-index`, `.rm-index-link`, `.rm-district-jump` y `.rm-map-viewer`; comprobar que `.rm-guide-tab`, `.rm-button` y `.rm-filter-group button` declaran `font-size` de al menos `10px`, incluida la regla móvil de `.rm-guide-tab`. Comprobar que `.rm-home-map img` y `.rm-map-card img` usan `object-fit: contain` y altura automática para conservar el mapa completo. Exigir tamaños mínimos de `12.5px` para `.rm-npc-card p`, `10.5px` para `.rm-npc-card small` y `9px` para `.rm-npc-card span`.
+Exigir reglas para `.rm-map-panel-grid`, `.rm-visual-index`, `.rm-index-link`, `.rm-district-jump` y `.rm-map-viewer`; comprobar que `.rm-guide-tab`, `.rm-button` y `.rm-filter-group button` declaran `font-size` de al menos `10px`, incluida la regla móvil de `.rm-guide-tab`. Comprobar que `.rm-map-card img` usa `object-fit: contain` y altura automática para conservar los mapas completos. Exigir tamaños mínimos de `12.5px` para `.rm-npc-card p`, `10.5px` para `.rm-npc-card small` y `9px` para `.rm-npc-card span`.
 
-- [ ] **Step 2: Ejecutar la prueba y verificar RED**
+- [x] **Step 2: Ejecutar la prueba y verificar RED**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
 Expected: FAIL por estilos ausentes y tamaños actuales de `7.5px`, `7px`, `6.5px` y `6.5px` en móvil.
 
-- [ ] **Step 3: Implementar los estilos de escritorio y móvil**
+- [x] **Step 3: Implementar los estilos de escritorio y móvil**
 
-Usar la nueva cabecera como `background` de `.rm-hero`; mostrar completos los mapas de portada y Territorio con `object-fit: contain` y altura automática; diseñar `.rm-map-viewer` como una capa fija con la imagen limitada al viewport; mostrar los cuatro accesos en una cuadrícula y los distritos como pestañas compactas; aumentar `.rm-guide-tab` a `11px`, `.rm-button` a `10px`, filtros a `10px` y la variante móvil de pestañas a `10px`; llevar las descripciones NPC a `13px`, sus notas a `11px` y sus etiquetas a `9px`. Mantener estados `hover`, `focus-visible`, tema oscuro y los puntos de quiebre de 980, 720 y 520 px.
+Usar la nueva cabecera como `background` de `.rm-hero`; mostrar completos los dos mapas del panel `mapas` con `object-fit: contain` y altura automática; diseñar `.rm-map-viewer` como una capa fija con la imagen limitada al viewport; mostrar los cinco accesos en una cuadrícula y los distritos como pestañas compactas; aumentar `.rm-guide-tab` a `11px`, `.rm-button` a `10px`, filtros a `10px` y la variante móvil de pestañas a `10px`; llevar las descripciones NPC a `13px`, sus notas a `11px` y sus etiquetas a `9px`. Mantener estados `hover`, `focus-visible`, tema oscuro y los puntos de quiebre de 980, 720 y 520 px.
 
-- [ ] **Step 4: Ejecutar toda la suite y verificar GREEN**
+- [x] **Step 4: Ejecutar toda la suite y verificar GREEN**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
@@ -146,7 +146,7 @@ Run: `node tests/remora-guide-js.test.js`
 
 Expected: PASS sin pérdida de canon, imágenes, pestañas, filtros ni navegación.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/verify-remora-guide.ps1 remora/remora-guia-2026.css
@@ -183,7 +183,7 @@ Expected: PASS en los tres comandos.
 
 - [ ] **Step 3: Revisar la salida a 980, 720 y 520 px**
 
-Comprobar que el mapa no se deforma, el índice no desborda, los seis distritos siguen accesibles, el enlace al foro abre la URL directa y ningún botón vuelve a usar texto inferior a `10px`. Si la infraestructura de vista previa no está disponible, registrar el límite y conservar la verificación automatizada.
+Comprobar que los mapas no se deforman en su pestaña propia, el índice no desborda, los seis distritos siguen accesibles, el enlace al foro abre la URL directa y ningún botón vuelve a usar texto inferior a `10px`. Si la infraestructura de vista previa no está disponible, registrar el límite y conservar la verificación automatizada.
 
 - [ ] **Step 4: Sincronizar solo los archivos de producción**
 
@@ -191,7 +191,7 @@ Publicar `remora/remora-guia-contenido.html`, `remora/remora-guia-2026.css`, `re
 
 - [ ] **Step 5: Verificar la versión publicada**
 
-Confirmar en `https://anamnesisrol.github.io/anamnesis-assets/remora/` la nueva cabecera, el retrato de Henri, el mapa de portada, el botón del foro y el patrón `data-open-district`.
+Confirmar en `https://anamnesisrol.github.io/anamnesis-assets/remora/` la nueva cabecera, el retrato de Henri, la pestaña de mapas, el botón del foro y el patrón `data-open-district`.
 
 - [ ] **Step 6: Commit final**
 

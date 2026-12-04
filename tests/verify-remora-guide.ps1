@@ -22,6 +22,26 @@ function Assert-NotContains {
     Assert-True -Condition ($Text.IndexOf($Needle, [StringComparison]::OrdinalIgnoreCase) -lt 0) -Message $Message
 }
 
+function Assert-CssFontAtLeast {
+    param([string]$Css, [string]$Selector, [double]$Minimum, [string]$Message)
+    $pattern = [regex]::Escape($Selector) + '\s*\{(?<body>[^}]*)\}'
+    $rules = [regex]::Matches($Css, $pattern, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    $sizes = [System.Collections.Generic.List[double]]::new()
+    foreach ($rule in $rules) {
+        $sizeMatch = [regex]::Match($rule.Groups['body'].Value, 'font-size\s*:\s*(?<size>[0-9.]+)px', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+        if ($sizeMatch.Success) { $sizes.Add([double]::Parse($sizeMatch.Groups['size'].Value, [Globalization.CultureInfo]::InvariantCulture)) }
+    }
+    Assert-True -Condition ($sizes.Count -gt 0 -and @($sizes | Where-Object { $_ -lt $Minimum }).Count -eq 0) -Message $Message
+}
+
+function Assert-CssRuleContains {
+    param([string]$Css, [string]$Selector, [string]$Needle, [string]$Message)
+    $pattern = [regex]::Escape($Selector) + '\s*\{(?<body>[^}]*)\}'
+    $rules = [regex]::Matches($Css, $pattern, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    $matches = @($rules | Where-Object { $_.Groups['body'].Value.IndexOf($Needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 })
+    Assert-True -Condition ($matches.Count -gt 0) -Message $Message
+}
+
 $contentPath = Join-Path $Root 'remora-guia-contenido.html'
 $cssPath = Join-Path $Root 'remora-guia-2026.css'
 $jsPath = Join-Path $Root 'remora-guia-cargador.js'
@@ -39,22 +59,22 @@ $plainContent = [System.Net.WebUtility]::HtmlDecode($content)
 $all = "$content`n$css`n$js"
 
 # Cuatro pestañas principales y mejora progresiva.
-foreach ($id in @('descubre', 'territorio', 'directorio', 'personalidades')) {
+foreach ($id in @('descubre', 'mapas', 'territorio', 'directorio', 'personalidades')) {
     Assert-Contains $content "data-guide-tab=`"$id`"" "Falta el botón principal $id."
     Assert-Contains $content "data-guide-panel=`"$id`"" "Falta el panel principal $id."
     Assert-Contains $content "href=`"#$id`"" "Falta el enlace directo #$id."
 }
-Assert-True -Condition (([regex]::Matches($content, 'data-guide-tab="')).Count -eq 4) -Message 'Debe haber exactamente cuatro pestañas principales.'
+Assert-True -Condition (([regex]::Matches($content, 'data-guide-tab="')).Count -eq 5) -Message 'Debe haber exactamente cinco pestañas principales.'
 Assert-NotContains $content 'data-guide-panel="descubre" hidden' 'Los paneles no deben salir ocultos en el HTML sin JavaScript.'
 
 # Portada, índice visual y accesos rápidos.
 Assert-Contains $css 'https://i68.servimg.com/u/f68/20/65/25/08/alex-v10.jpg' 'La portada no usa la cabecera aprobada.'
 Assert-Contains $content 'https://i86.servimg.com/u/f86/20/65/24/37/image15.png' 'Henri no usa el nuevo retrato aprobado.'
-Assert-True -Condition ($content -match '(?is)<section\s+class="rm-home-map".*?https://i96\.servimg\.com/u/f96/20/26/52/08/mapa-r10\.jpg.*?</section>') -Message 'La pestaña principal no muestra el mapa territorial definitivo.'
+Assert-True -Condition ($content -match '(?is)<section[^>]+data-guide-panel="mapas".*?https://i\.servimg\.com/u/f68/20/65/25/08/ubicac10\.png.*?https://i96\.servimg\.com/u/f96/20/26/52/08/mapa-r10\.jpg.*?</section>') -Message 'La pestaña Mapas debe reunir el mapa regional y el territorial.'
 Assert-True -Condition ($content -match 'href="https://anamnesis\.foroactivo\.com/"[^>]*>\s*(?:<[^>]+>)*\s*Índice del foro') -Message 'Falta el botón directo al índice del foro.'
-Assert-True -Condition (([regex]::Matches($content, 'class="[^" ]*rm-index-link\b')).Count -eq 4) -Message 'El índice visual debe tener exactamente cuatro accesos principales.'
+Assert-True -Condition (([regex]::Matches($content, 'class="[^" ]*rm-index-link\b')).Count -eq 5) -Message 'El índice visual debe tener exactamente cinco accesos principales.'
 Assert-True -Condition (([regex]::Matches($content, 'data-open-district="')).Count -eq 6) -Message 'El índice visual debe tener exactamente seis accesos de distrito.'
-Assert-True -Condition (([regex]::Matches($content, 'data-map-zoom')).Count -eq 3) -Message 'Los tres mapas deben poder ampliarse al pulsarlos.'
+Assert-True -Condition (([regex]::Matches($content, 'data-map-zoom')).Count -eq 2) -Message 'Los dos mapas deben poder ampliarse al pulsarlos.'
 Assert-True -Condition ($content -match 'id="rmMapViewer"[^>]+role="dialog"[^>]+aria-modal="true"') -Message 'Falta el visor accesible para ampliar los mapas.'
 Assert-Contains $content 'id="rmMapViewerImage"' 'Falta la imagen ampliada del visor de mapas.'
 Assert-Contains $content 'data-close-map-viewer' 'Falta el botón para cerrar el visor de mapas.'
@@ -199,6 +219,17 @@ Assert-Contains $content 'https://images.pexels.com/photos/40727399/pexels-photo
 Assert-Contains $content 'https://images.unsplash.com/photo-1517751243320-0cc45ec82da7?auto=format&amp;fit=crop&amp;w=1200&amp;q=82' 'El Mirador del Monte Kearney necesita una imagen costera del Atlántico norte.'
 Assert-NotContains $css 'min-height: 335px' 'Las tarjetas de distrito todavía fuerzan una altura excesiva.'
 Assert-Contains $css '.rm-place-location::before' 'Falta el icono de ubicación en los metadatos del directorio.'
+foreach ($selector in @('#rmGuide .rm-map-panel-grid', '#rmGuide .rm-visual-index', '#rmGuide .rm-index-link', '#rmGuide .rm-district-jump', '#rmGuide .rm-map-viewer')) {
+    Assert-Contains $css $selector "Falta el estilo visual para $selector."
+}
+Assert-CssFontAtLeast $css '#rmGuide .rm-guide-tab' 10 'Las pestañas principales deben usar al menos 10px en todos los puntos de quiebre.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-button' 10 'Los botones principales deben usar al menos 10px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-filter-group button' 10 'Los filtros del directorio deben usar al menos 10px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card span' 9 'Las etiquetas de personalidades deben usar al menos 9px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card p' 12.5 'Las descripciones de personalidades deben usar al menos 12.5px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card small' 10.5 'Las notas de personalidades deben usar al menos 10.5px.'
+Assert-CssRuleContains $css '#rmGuide .rm-map-card a' 'height: auto' 'Los mapas de Territorio no deben usar una altura fija que los recorte.'
+Assert-CssRuleContains $css '#rmGuide .rm-map-card img' 'object-fit: contain' 'Los mapas de Territorio deben mostrarse completos.'
 foreach ($color in @('#EEE4DB', '#EEE8E1', '#651E39', '#A18550', '#71834D', '#1B1B1D', '#874054', '#C8AD7D', '#8B9B63')) {
     Assert-Contains $css $color "Falta el color aprobado $color."
 }

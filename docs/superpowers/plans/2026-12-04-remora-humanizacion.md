@@ -112,31 +112,31 @@ git commit -m "feat: separa ubicacion y responsables del directorio"
 - Consumes: canon protegido por `$requiredCanon` y `$removedCanon`.
 - Produces: textos reescritos de introducción, historia, gobierno, economía, transporte, educación, calendario, distritos, comunidades y lugares distintivos.
 
-- [ ] **Step 1: Ejecutar la prueba canónica antes de editar**
+- [x] **Step 1: Ejecutar la prueba canónica antes de editar**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
 Expected: PASS; esta salida es la línea base para detectar pérdida de canon.
 
-- [ ] **Step 2: Reescribir la pestaña Descubre Rémora**
+- [x] **Step 2: Reescribir la pestaña Descubre Rémora**
 
 Conservar todos los hechos y enlaces. Sustituir abstracciones por consecuencias visibles para una escena: horarios, traslados, vivienda, clientela, temporadas, sonidos y costumbres. No convertir economía, gobierno o educación en ensayos más largos.
 
-- [ ] **Step 3: Reescribir la pestaña Territorio**
+- [x] **Step 3: Reescribir la pestaña Territorio**
 
 Mantener los seis distritos y siete comunidades. Cada descripción debe distinguir cómo se vive o qué se puede rolear allí; evitar que todas sigan la misma plantilla sintáctica.
 
-- [ ] **Step 4: Revisar manualmente contra las restricciones de voz**
+- [x] **Step 4: Revisar manualmente contra las restricciones de voz**
 
 Buscar las fórmulas prohibidas del diseño y leer cada bloque preguntando si podría intercambiarse con otra ciudad. Si puede, sustituirlo por un detalle propio de Rémora sin inventar canon nuevo.
 
-- [ ] **Step 5: Ejecutar la prueba canónica después de editar**
+- [x] **Step 5: Ejecutar la prueba canónica después de editar**
 
 Run: `powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-remora-guide.ps1 -Root remora`
 
 Expected: PASS sin pérdida de términos, enlaces, fechas ni mapas.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add remora/remora-guia-contenido.html

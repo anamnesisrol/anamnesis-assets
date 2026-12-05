@@ -63,7 +63,7 @@ $all = "$content`n$css`n$js"
 $versionMatch = [regex]::Match($index, 'remora-guia-2026\.css\?v=(?<version>[A-Za-z0-9._-]+)')
 Assert-True -Condition $versionMatch.Success -Message 'El CSS de la portada pública necesita una versión de caché.'
 $assetVersion = if ($versionMatch.Success) { $versionMatch.Groups['version'].Value } else { '' }
-Assert-True -Condition ($assetVersion -eq '20261204-2') -Message 'La publicación debe usar la versión de caché 20261204-2.'
+Assert-True -Condition ($assetVersion -match '^\d{8}-\d+$') -Message 'La versión de caché debe seguir el formato AAAAMMDD-revisión.'
 Assert-Contains $index "remora-guia-cargador.js?v=$assetVersion" 'El cargador público no usa la misma versión que el CSS.'
 Assert-Contains $js "remora-guia-contenido.html?v=$assetVersion" 'El cargador no solicita el contenido con la versión pública actual.'
 
@@ -306,9 +306,13 @@ foreach ($fontRule in @(
 )) {
     Assert-CssFontAtLeast $css $fontRule.Selector $fontRule.Minimum $fontRule.Message
 }
-Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card span' 9 'Las etiquetas de personalidades deben usar al menos 9px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card span' 11 'Las etiquetas de personalidades deben usar al menos 11px.'
 Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card p' 12.5 'Las descripciones de personalidades deben usar al menos 12.5px.'
-Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card small' 10.5 'Las notas de personalidades deben usar al menos 10.5px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card small' 11 'Las notas de personalidades deben usar al menos 11px.'
+$declaredFontSizes = @([regex]::Matches($css, 'font-size\s*:\s*(?<size>[0-9.]+)px', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase) | ForEach-Object {
+    [double]::Parse($_.Groups['size'].Value, [Globalization.CultureInfo]::InvariantCulture)
+})
+Assert-True -Condition ($declaredFontSizes.Count -gt 0 -and @($declaredFontSizes | Where-Object { $_ -lt 11 }).Count -eq 0) -Message 'Ningún texto de la guía debe declarar un tamaño menor de 11px.'
 Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'min-height: 0' 'Las imágenes verticales de los distritos deben poder recortarse sin imponer su altura natural.'
 Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'object-fit: cover' 'Las imágenes de distrito deben llenar su marco sin deformarse.'
 Assert-CssRuleContains $css '#rmGuide .rm-calendar img' 'object-fit: cover' 'Las imágenes del calendario deben tener recorte uniforme.'

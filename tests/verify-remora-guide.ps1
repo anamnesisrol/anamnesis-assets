@@ -63,6 +63,7 @@ $all = "$content`n$css`n$js"
 $versionMatch = [regex]::Match($index, 'remora-guia-2026\.css\?v=(?<version>[A-Za-z0-9._-]+)')
 Assert-True -Condition $versionMatch.Success -Message 'El CSS de la portada pública necesita una versión de caché.'
 $assetVersion = if ($versionMatch.Success) { $versionMatch.Groups['version'].Value } else { '' }
+Assert-True -Condition ($assetVersion -eq '20261204-2') -Message 'La publicación debe usar la versión de caché 20261204-2.'
 Assert-Contains $index "remora-guia-cargador.js?v=$assetVersion" 'El cargador público no usa la misma versión que el CSS.'
 Assert-Contains $js "remora-guia-contenido.html?v=$assetVersion" 'El cargador no solicita el contenido con la versión pública actual.'
 

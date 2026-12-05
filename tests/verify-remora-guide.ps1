@@ -42,6 +42,16 @@ function Assert-CssRuleContains {
     Assert-True -Condition ($matches.Count -gt 0) -Message $Message
 }
 
+function Get-DeclaredFontPixelSizes {
+    param([string]$Css)
+    $declarations = [regex]::Matches($Css, '(?<![-\w])font(?:-size)?\s*:\s*(?<value>[^;}]+)', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    foreach ($declaration in $declarations) {
+        foreach ($size in [regex]::Matches($declaration.Groups['value'].Value, '(?<size>[0-9]+(?:\.[0-9]+)?)px', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
+            [double]::Parse($size.Groups['size'].Value, [Globalization.CultureInfo]::InvariantCulture)
+        }
+    }
+}
+
 $contentPath = Join-Path $Root 'remora-guia-contenido.html'
 $cssPath = Join-Path $Root 'remora-guia-2026.css'
 $jsPath = Join-Path $Root 'remora-guia-cargador.js'
@@ -309,10 +319,10 @@ foreach ($fontRule in @(
 Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card span' 11 'Las etiquetas de personalidades deben usar al menos 11px.'
 Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card p' 12.5 'Las descripciones de personalidades deben usar al menos 12.5px.'
 Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card small' 11 'Las notas de personalidades deben usar al menos 11px.'
-$declaredFontSizes = @([regex]::Matches($css, 'font-size\s*:\s*(?<size>[0-9.]+)px', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase) | ForEach-Object {
-    [double]::Parse($_.Groups['size'].Value, [Globalization.CultureInfo]::InvariantCulture)
-})
+$declaredFontSizes = @(Get-DeclaredFontPixelSizes $css)
 Assert-True -Condition ($declaredFontSizes.Count -gt 0 -and @($declaredFontSizes | Where-Object { $_ -lt 11 }).Count -eq 0) -Message 'Ningún texto de la guía debe declarar un tamaño menor de 11px.'
+$fontParserFixture = @(Get-DeclaredFontPixelSizes '#a { font: 600 10px/1.4 Cinzel, serif; } #b { font-size: clamp(9px, 2vw, 14px); }')
+Assert-True -Condition (@($fontParserFixture | Where-Object { $_ -lt 11 }).Count -eq 2) -Message 'La prueba tipográfica debe detectar tamaños menores de 11px tanto en font shorthand como en clamp().'
 Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'min-height: 0' 'Las imágenes verticales de los distritos deben poder recortarse sin imponer su altura natural.'
 Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'object-fit: cover' 'Las imágenes de distrito deben llenar su marco sin deformarse.'
 Assert-CssRuleContains $css '#rmGuide .rm-calendar img' 'object-fit: cover' 'Las imágenes del calendario deben tener recorte uniforme.'

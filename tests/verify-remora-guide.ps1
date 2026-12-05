@@ -158,15 +158,16 @@ if ($communityMatch.Success) {
     $communityMarkup = $communityMatch.Groups['body'].Value
     Assert-True -Condition (([regex]::Matches($communityMarkup, '<article\b')).Count -eq 7) -Message 'Deben permanecer exactamente siete comunidades.'
     Assert-True -Condition (([regex]::Matches($communityMarkup, '<img\b[^>]+loading="lazy"')).Count -eq 7) -Message 'Cada comunidad debe llevar una imagen con carga diferida.'
+    Assert-True -Condition (([regex]::Matches($communityMarkup, '(?i)<img\b[^>]+alt="[^"]*(pueblo|aldea|comunidad|puerto)[^"]*"')).Count -eq 7) -Message 'Cada imagen comunitaria debe describir un pueblo, aldea, comunidad o puerto reconocible.'
 }
 foreach ($communityImage in @(
-    'https://i86.servimg.com/u/f86/20/65/24/37/adrien10.jpg',
-    'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=1200&amp;q=82',
-    'https://images.pexels.com/photos/32822405/pexels-photo-32822405.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
-    'https://images.pexels.com/photos/9323301/pexels-photo-9323301.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
-    'https://i86.servimg.com/u/f86/20/65/24/37/3nzyns10.jpg',
-    'https://i86.servimg.com/u/f86/20/65/24/37/josh-h10.jpg',
-    'https://images.pexels.com/photos/40608182/pexels-photo-40608182.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400'
+    'https://images.pexels.com/photos/24536586/pexels-photo-24536586.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://images.pexels.com/photos/26655391/pexels-photo-26655391.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://images.pexels.com/photos/36325239/pexels-photo-36325239.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://images.pexels.com/photos/33468272/pexels-photo-33468272.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://images.pexels.com/photos/14280800/pexels-photo-14280800.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://images.pexels.com/photos/33894429/pexels-photo-33894429.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://images.pexels.com/photos/33157599/pexels-photo-33157599.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400'
 )) {
     Assert-Contains $content $communityImage "Falta la imagen comunitaria aprobada: $communityImage"
 }

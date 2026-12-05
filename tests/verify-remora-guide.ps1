@@ -110,6 +110,56 @@ foreach ($guideUrl in @(
     Assert-Contains $content $guideUrl "Falta el enlace complementario $guideUrl"
 }
 
+# El calendario debe ser visual y conservar las seis fechas canónicas.
+$calendarMatch = [regex]::Match($content, '(?is)<div class="rm-calendar">(?<body>.*?)</div></section>')
+Assert-True -Condition $calendarMatch.Success -Message 'No se encontró el calendario de Rémora.'
+if ($calendarMatch.Success) {
+    $calendarMarkup = $calendarMatch.Groups['body'].Value
+    Assert-True -Condition (([regex]::Matches($calendarMarkup, '<article\b')).Count -eq 6) -Message 'El calendario debe conservar exactamente seis celebraciones.'
+    Assert-True -Condition (([regex]::Matches($calendarMarkup, '<img\b[^>]+loading="lazy"')).Count -eq 6) -Message 'Cada celebración debe llevar una imagen con carga diferida.'
+}
+foreach ($calendarImage in @(
+    'https://i86.servimg.com/u/f86/20/65/24/37/josh-h10.jpg',
+    'https://i86.servimg.com/u/f86/20/65/24/37/pexels12.jpg',
+    'https://i86.servimg.com/u/f86/20/65/24/37/pexels11.jpg',
+    'https://i86.servimg.com/u/f86/20/65/24/37/richar10.jpg',
+    'https://images.pexels.com/photos/5555853/pexels-photo-5555853.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://i86.servimg.com/u/f86/20/65/24/37/adrien10.jpg'
+)) {
+    Assert-Contains $content $calendarImage "Falta la imagen de calendario aprobada: $calendarImage"
+}
+
+# Los seis distritos recuperan la explicación extensa de la guía anterior.
+foreach ($districtId in @('distrito-centro', 'distrito-portuario', 'distrito-universitario', 'distrito-bellrose', 'distrito-costero', 'distrito-eastbrooke')) {
+    $districtCardMatch = [regex]::Match($content, '(?is)<article\s+id="' + [regex]::Escape($districtId) + '"\s+class="rm-district-card">(?<body>.*?)</article>')
+    Assert-True -Condition $districtCardMatch.Success -Message "No se encontró la tarjeta extensa $districtId."
+    if ($districtCardMatch.Success) {
+        foreach ($heading in @('Zonas', 'Vivienda', 'Negocios', 'Vida diaria', 'Seguridad', 'Para rolear')) {
+            Assert-True -Condition ($districtCardMatch.Groups['body'].Value -match '<dt>\s*' + [regex]::Escape($heading) + '\s*</dt>') -Message "El distrito $districtId no explica '$heading'."
+        }
+    }
+}
+
+# Todas las comunidades deben tener una imagen horizontal identificable.
+$communityMatch = [regex]::Match($content, '(?is)<div class="rm-community-grid">(?<body>.*?)</div></section>')
+Assert-True -Condition $communityMatch.Success -Message 'No se encontró el directorio de comunidades.'
+if ($communityMatch.Success) {
+    $communityMarkup = $communityMatch.Groups['body'].Value
+    Assert-True -Condition (([regex]::Matches($communityMarkup, '<article\b')).Count -eq 7) -Message 'Deben permanecer exactamente siete comunidades.'
+    Assert-True -Condition (([regex]::Matches($communityMarkup, '<img\b[^>]+loading="lazy"')).Count -eq 7) -Message 'Cada comunidad debe llevar una imagen con carga diferida.'
+}
+foreach ($communityImage in @(
+    'https://i86.servimg.com/u/f86/20/65/24/37/adrien10.jpg',
+    'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=1200&amp;q=82',
+    'https://images.pexels.com/photos/32822405/pexels-photo-32822405.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://images.pexels.com/photos/9323301/pexels-photo-9323301.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400',
+    'https://i86.servimg.com/u/f86/20/65/24/37/3nzyns10.jpg',
+    'https://i86.servimg.com/u/f86/20/65/24/37/josh-h10.jpg',
+    'https://images.pexels.com/photos/40608182/pexels-photo-40608182.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400'
+)) {
+    Assert-Contains $content $communityImage "Falta la imagen comunitaria aprobada: $communityImage"
+}
+
 $removedCanon = @(
     'Tratado de Saint Orla', 'The Rémora Ledger', 'Daymark PR & Events',
     '>El Cormorán<', 'Harold Pike', 'Celeste Armand', 'Mara Venn',
@@ -230,12 +280,42 @@ Assert-Contains $css '.rm-place-location::before' 'Falta el icono de ubicación 
 foreach ($selector in @('#rmGuide .rm-map-panel-grid', '#rmGuide .rm-visual-index', '#rmGuide .rm-index-link', '#rmGuide .rm-district-jump', '#rmGuide .rm-map-viewer')) {
     Assert-Contains $css $selector "Falta el estilo visual para $selector."
 }
-Assert-CssFontAtLeast $css '#rmGuide .rm-guide-tab' 10 'Las pestañas principales deben usar al menos 10px en todos los puntos de quiebre.'
-Assert-CssFontAtLeast $css '#rmGuide .rm-button' 10 'Los botones principales deben usar al menos 10px.'
-Assert-CssFontAtLeast $css '#rmGuide .rm-filter-group button' 10 'Los filtros del directorio deben usar al menos 10px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-guide-tab' 11 'Las pestañas principales deben usar al menos 11px en todos los puntos de quiebre.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-button' 11 'Los botones principales deben usar al menos 11px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-filter-group button' 11 'Los filtros del directorio deben usar al menos 11px.'
+foreach ($fontRule in @(
+    @{ Selector = '#rmGuide .rm-fact-grid span'; Minimum = 11; Message = 'Los datos de idioma, moneda, gobierno y conexiones deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-calendar time'; Minimum = 11; Message = 'Las fechas del calendario deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-calendar p'; Minimum = 11; Message = 'Las descripciones del calendario deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-map-card figcaption span'; Minimum = 11; Message = 'Las etiquetas de los mapas deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-map-card figcaption p'; Minimum = 11; Message = 'Las descripciones de los mapas deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-district-card > div > span'; Minimum = 11; Message = 'Las etiquetas económicas de los distritos deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-district-card p'; Minimum = 11; Message = 'Las descripciones de distritos deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-district-card dt'; Minimum = 11; Message = 'Los encabezados de detalle distrital deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-district-card dd'; Minimum = 11; Message = 'Los detalles distritales deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-community-grid span'; Minimum = 11; Message = 'Las etiquetas de comunidades deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-community-grid p'; Minimum = 11; Message = 'Las descripciones de comunidades deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-directory-notice b'; Minimum = 11; Message = 'El título del aviso colaborativo debe usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-directory-notice p'; Minimum = 11; Message = 'El aviso colaborativo debe usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-tag'; Minimum = 11; Message = 'Las etiquetas del directorio deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-place-description'; Minimum = 11; Message = 'Las descripciones del directorio deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-place-location'; Minimum = 11; Message = 'Las ubicaciones del directorio deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-place-credit'; Minimum = 11; Message = 'Los responsables del directorio deben usar al menos 11px.' },
+    @{ Selector = '#rmGuide .rm-place-credit b'; Minimum = 11; Message = 'Las funciones de los responsables deben usar al menos 11px.' }
+)) {
+    Assert-CssFontAtLeast $css $fontRule.Selector $fontRule.Minimum $fontRule.Message
+}
 Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card span' 9 'Las etiquetas de personalidades deben usar al menos 9px.'
 Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card p' 12.5 'Las descripciones de personalidades deben usar al menos 12.5px.'
 Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card small' 10.5 'Las notas de personalidades deben usar al menos 10.5px.'
+Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'min-height: 0' 'Las imágenes verticales de los distritos deben poder recortarse sin imponer su altura natural.'
+Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'object-fit: cover' 'Las imágenes de distrito deben llenar su marco sin deformarse.'
+Assert-CssRuleContains $css '#rmGuide .rm-calendar img' 'object-fit: cover' 'Las imágenes del calendario deben tener recorte uniforme.'
+Assert-CssRuleContains $css '#rmGuide .rm-community-grid img' 'object-fit: cover' 'Las imágenes de comunidades deben tener recorte uniforme.'
+Assert-CssRuleContains $css '#rmGuide .rm-directory-notice' '#F1F3EA' 'El aviso colaborativo necesita un fondo salvia claro.'
+Assert-CssRuleContains $css '#rmGuide .rm-npc-card p' 'text-align: justify' 'Las descripciones de personalidades deben estar justificadas.'
+Assert-CssRuleContains $css '#rmGuide .rm-npc-card p' 'line-height: 1.58' 'Las descripciones de personalidades necesitan un interlineado más compacto.'
+Assert-CssRuleContains $css '#rmGuide .rm-npc-card small' 'text-align: justify' 'Las notas de personalidades deben estar justificadas.'
 Assert-CssRuleContains $css '#rmGuide .rm-map-card a' 'height: auto' 'Los mapas de Territorio no deben usar una altura fija que los recorte.'
 Assert-CssRuleContains $css '#rmGuide .rm-map-card img' 'object-fit: contain' 'Los mapas de Territorio deben mostrarse completos.'
 foreach ($color in @('#EEE4DB', '#EEE8E1', '#651E39', '#A18550', '#71834D', '#1B1B1D', '#874054', '#C8AD7D', '#8B9B63')) {

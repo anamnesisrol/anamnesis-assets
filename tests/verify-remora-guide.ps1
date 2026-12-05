@@ -308,38 +308,43 @@ Assert-Contains $css '.rm-place-location::before' 'Falta el icono de ubicación 
 foreach ($selector in @('#rmGuide .rm-map-panel-grid', '#rmGuide .rm-visual-index', '#rmGuide .rm-index-link', '#rmGuide .rm-district-jump', '#rmGuide .rm-map-viewer')) {
     Assert-Contains $css $selector "Falta el estilo visual para $selector."
 }
-Assert-CssFontAtLeast $css '#rmGuide .rm-guide-tab' 11 'Las pestañas principales deben usar al menos 11px en todos los puntos de quiebre.'
-Assert-CssFontAtLeast $css '#rmGuide .rm-button' 11 'Los botones principales deben usar al menos 11px.'
-Assert-CssFontAtLeast $css '#rmGuide .rm-filter-group button' 11 'Los filtros del directorio deben usar al menos 11px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-guide-tab' 12 'Las pestañas principales deben usar al menos 12px en todos los puntos de quiebre.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-button' 12 'Los botones principales deben usar al menos 12px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-filter-group button' 12 'Los filtros del directorio deben usar al menos 12px.'
 foreach ($fontRule in @(
-    @{ Selector = '#rmGuide .rm-fact-grid span'; Minimum = 11; Message = 'Los datos de idioma, moneda, gobierno y conexiones deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-calendar time'; Minimum = 11; Message = 'Las fechas del calendario deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-calendar p'; Minimum = 11; Message = 'Las descripciones del calendario deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-map-card figcaption span'; Minimum = 11; Message = 'Las etiquetas de los mapas deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-map-card figcaption p'; Minimum = 11; Message = 'Las descripciones de los mapas deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-district-card > div > span'; Minimum = 11; Message = 'Las etiquetas económicas de los distritos deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-district-card p'; Minimum = 11; Message = 'Las descripciones de distritos deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-district-card dt'; Minimum = 11; Message = 'Los encabezados de detalle distrital deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-district-card dd'; Minimum = 11; Message = 'Los detalles distritales deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-community-grid span'; Minimum = 11; Message = 'Las etiquetas de comunidades deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-community-grid p'; Minimum = 11; Message = 'Las descripciones de comunidades deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-directory-notice b'; Minimum = 11; Message = 'El título del aviso colaborativo debe usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-directory-notice p'; Minimum = 11; Message = 'El aviso colaborativo debe usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-tag'; Minimum = 11; Message = 'Las etiquetas del directorio deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-place-description'; Minimum = 11; Message = 'Las descripciones del directorio deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-place-location'; Minimum = 11; Message = 'Las ubicaciones del directorio deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-place-credit'; Minimum = 11; Message = 'Los responsables del directorio deben usar al menos 11px.' },
-    @{ Selector = '#rmGuide .rm-place-credit b'; Minimum = 11; Message = 'Las funciones de los responsables deben usar al menos 11px.' }
+    @{ Selector = '#rmGuide .rm-fact-grid span'; Minimum = 12; Message = 'Los datos de idioma, moneda, gobierno y conexiones deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-intro-grid > div:first-child > p:not(.rm-eyebrow)'; Minimum = 13; Message = 'La introducción debe usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-section-head > p'; Minimum = 13; Message = 'Las introducciones de sección deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-history-grid p, #rmGuide .rm-card p, #rmGuide .rm-sector-grid p, #rmGuide .rm-transit-grid p'; Minimum = 13; Message = 'La historia y los textos informativos de Rémora deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-note p'; Minimum = 13; Message = 'Las notas destacadas deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-calendar time'; Minimum = 12; Message = 'Las fechas del calendario deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-calendar p'; Minimum = 13; Message = 'Las descripciones del calendario deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-map-card figcaption span'; Minimum = 12; Message = 'Las etiquetas de los mapas deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-map-card figcaption p'; Minimum = 13; Message = 'Las descripciones de los mapas deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-district-card > div > span'; Minimum = 12; Message = 'Las etiquetas económicas de los distritos deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-district-card p'; Minimum = 13; Message = 'Las descripciones de distritos deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-district-card dt'; Minimum = 12; Message = 'Los encabezados de detalle distrital deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-district-card dd'; Minimum = 12; Message = 'Los detalles distritales deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-community-grid span'; Minimum = 12; Message = 'Las etiquetas de comunidades deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-community-grid p'; Minimum = 13; Message = 'Las descripciones de comunidades deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-landmark-grid p'; Minimum = 13; Message = 'Las descripciones de lugares distintivos deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-directory-notice b'; Minimum = 12; Message = 'El título del aviso colaborativo debe usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-directory-notice p'; Minimum = 13; Message = 'El aviso colaborativo debe usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-tag'; Minimum = 12; Message = 'Las etiquetas del directorio deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-place-description'; Minimum = 13; Message = 'Las descripciones del directorio deben usar al menos 13px.' },
+    @{ Selector = '#rmGuide .rm-place-location'; Minimum = 12; Message = 'Las ubicaciones del directorio deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-place-credit'; Minimum = 12; Message = 'Los responsables del directorio deben usar al menos 12px.' },
+    @{ Selector = '#rmGuide .rm-place-credit b'; Minimum = 12; Message = 'Las funciones de los responsables deben usar al menos 12px.' }
 )) {
     Assert-CssFontAtLeast $css $fontRule.Selector $fontRule.Minimum $fontRule.Message
 }
-Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card span' 11 'Las etiquetas de personalidades deben usar al menos 11px.'
-Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card p' 12.5 'Las descripciones de personalidades deben usar al menos 12.5px.'
-Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card small' 11 'Las notas de personalidades deben usar al menos 11px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card span' 12 'Las etiquetas de personalidades deben usar al menos 12px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card p' 13 'Las descripciones de personalidades deben usar al menos 13px.'
+Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card small' 12 'Las notas de personalidades deben usar al menos 12px.'
 $declaredFontSizes = @(Get-DeclaredFontPixelSizes $css)
-Assert-True -Condition ($declaredFontSizes.Count -gt 0 -and @($declaredFontSizes | Where-Object { $_ -lt 11 }).Count -eq 0) -Message 'Ningún texto de la guía debe declarar un tamaño menor de 11px.'
-$fontParserFixture = @(Get-DeclaredFontPixelSizes '#a { font: 600 10px/1.4 Cinzel, serif; } #b { font-size: clamp(9px, 2vw, 14px); }')
-Assert-True -Condition (@($fontParserFixture | Where-Object { $_ -lt 11 }).Count -eq 2) -Message 'La prueba tipográfica debe detectar tamaños menores de 11px tanto en font shorthand como en clamp().'
+Assert-True -Condition ($declaredFontSizes.Count -gt 0 -and @($declaredFontSizes | Where-Object { $_ -lt 12 }).Count -eq 0) -Message 'Ningún texto de la guía debe declarar un tamaño menor de 12px.'
+$fontParserFixture = @(Get-DeclaredFontPixelSizes '#a { font: 600 11px/1.4 Cinzel, serif; } #b { font-size: clamp(10px, 2vw, 14px); }')
+Assert-True -Condition (@($fontParserFixture | Where-Object { $_ -lt 12 }).Count -eq 2) -Message 'La prueba tipográfica debe detectar tamaños menores de 12px tanto en font shorthand como en clamp().' 
 Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'min-height: 0' 'Las imágenes verticales de los distritos deben poder recortarse sin imponer su altura natural.'
 Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'object-fit: cover' 'Las imágenes de distrito deben llenar su marco sin deformarse.'
 Assert-CssRuleContains $css '#rmGuide .rm-calendar img' 'object-fit: cover' 'Las imágenes del calendario deben tener recorte uniforme.'

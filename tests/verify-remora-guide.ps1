@@ -172,8 +172,8 @@ foreach ($communityImage in @(
 }
 
 $removedCanon = @(
-    'Tratado de Saint Orla', 'The Rémora Ledger', 'Daymark PR & Events',
-    '>El Cormorán<', 'Harold Pike', 'Celeste Armand', 'Mara Venn',
+    'Tratado de Saint Orla', 'Daymark PR & Events',
+    'Harold Pike', 'Celeste Armand', 'Mara Venn',
     'Dr. Ilyas Ward', 'Nell Brier', '>Paul<', '>Tiffany<'
 )
 foreach ($term in $removedCanon) { Assert-NotContains $content $term "Permanece contenido retirado: $term" }
@@ -187,12 +187,20 @@ $requiredDirectory = @(
     'The Open Door', 'Greylock Technologies', 'Flowers of Hope Foundation',
     'Giddeon & Burke Law Firm', 'The Bluebell', 'Tándem', "Leroy's",
     'Finch & Blooms', 'Roselise House', 'Northline Architecture',
-    'Meridian Advisory', 'Scaredy Cat', 'Sweet Nothings', 'Hotel Rêverie'
+    'Meridian Advisory', 'Scaredy Cat', 'Sweet Nothings', 'Hotel Rêverie',
+    'Arcilla & Sal', 'Bastión Viejo', 'Botica del Istmo', 'Casa Oliva',
+    'Costa Norte', 'Dulce de Barrio', 'El Dedal', 'Foto Estuario',
+    'Galería Entre Líneas', 'June & Co.', 'La Bicicletería', 'La Espiga',
+    'La Rosa de los Vientos', 'La Última Llave', 'Lavandería El Faro',
+    'Mirador de Monte Kearney', 'Needle & Groove', 'Papel de Invierno',
+    'Recinto Ferial de Eastbrooke', 'Tinta y Matriz', 'Vivero Bellrose',
+    'Mercado de la Lonja', 'Mirador del Istmo', 'The Rémora Ledger',
+    'El Cormorán'
 )
 foreach ($term in $requiredDirectory) { Assert-Contains $plainContent $term "Falta entrada de directorio: $term" }
 
 $cards = [regex]::Matches($content, '(?is)<article\b(?=[^>]*class="[^"]*\brm-place\b)[^>]*>.*?</article>')
-Assert-True -Condition ($cards.Count -eq 49) -Message "El directorio debe contener exactamente 49 tarjetas; encontradas: $($cards.Count)."
+Assert-True -Condition ($cards.Count -eq 74) -Message "El directorio debe contener exactamente 74 tarjetas; encontradas: $($cards.Count)."
 foreach ($card in $cards) {
     $markup = $card.Value
     $nameMatch = [regex]::Match($markup, '(?is)<h3[^>]*>(.*?)</h3>')
@@ -203,6 +211,14 @@ foreach ($card in $cards) {
     Assert-True ($markup -match 'data-search="[^"]+"') "La tarjeta '$name' no tiene texto de búsqueda."
     Assert-True ($markup -match 'rm-place-description') "La tarjeta '$name' no tiene descripción."
 }
+
+foreach ($name in $requiredDirectory) {
+    $escapedName = [regex]::Escape($name.Replace('&', '&amp;'))
+    $matches = @($cards | Where-Object { $_.Value -match "(?is)<h3[^>]*>\s*$escapedName\s*</h3>" })
+    Assert-True -Condition ($matches.Count -eq 1) -Message "El directorio debe contener una sola tarjeta para '$name'; encontradas: $($matches.Count)."
+}
+Assert-True -Condition ($content -match '(?is)<h3>El Astillero</h3>.*?pista de hielo') -Message 'El Astillero debe ser la pista de hielo permanente, no el pub.'
+Assert-True -Condition ($content -match '(?is)<h3>El Cormorán</h3>.*?pub') -Message 'El Cormorán debe conservarse como pub de Eastbrooke.'
 
 $expectedCredits = @(
     @{ Place = 'The Open Door'; Role = 'owner'; Person = 'Gabriel Hughes' },

@@ -344,7 +344,7 @@ Assert-CssFontAtLeast $css '#rmGuide .rm-npc-card small' 12 'Las notas de person
 $declaredFontSizes = @(Get-DeclaredFontPixelSizes $css)
 Assert-True -Condition ($declaredFontSizes.Count -gt 0 -and @($declaredFontSizes | Where-Object { $_ -lt 12 }).Count -eq 0) -Message 'Ningún texto de la guía debe declarar un tamaño menor de 12px.'
 $fontParserFixture = @(Get-DeclaredFontPixelSizes '#a { font: 600 11px/1.4 Cinzel, serif; } #b { font-size: clamp(10px, 2vw, 14px); }')
-Assert-True -Condition (@($fontParserFixture | Where-Object { $_ -lt 12 }).Count -eq 2) -Message 'La prueba tipográfica debe detectar tamaños menores de 12px tanto en font shorthand como en clamp().' 
+Assert-True -Condition (@($fontParserFixture | Where-Object { $_ -lt 12 }).Count -eq 2) -Message 'La prueba tipográfica debe detectar tamaños menores de 12px tanto en font shorthand como en clamp().'
 Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'min-height: 0' 'Las imágenes verticales de los distritos deben poder recortarse sin imponer su altura natural.'
 Assert-CssRuleContains $css '#rmGuide .rm-district-card > img' 'object-fit: cover' 'Las imágenes de distrito deben llenar su marco sin deformarse.'
 Assert-CssRuleContains $css '#rmGuide .rm-calendar img' 'object-fit: cover' 'Las imágenes del calendario deben tener recorte uniforme.'

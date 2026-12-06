@@ -112,6 +112,7 @@ $requiredCanon = @(
     'Paseo marítimo', 'playa privada', 'sin puente'
 )
 foreach ($term in $requiredCanon) { Assert-Contains $content $term "Falta canon obligatorio: $term" }
+Assert-True -Condition ($content -match '(?is)<h3>Eastbrooke</h3>.*?alrededor del lago.*?departamentos modernos y exclusivos.*?más buscadas') -Message 'Eastbrooke debe conservar su crecimiento residencial exclusivo alrededor del lago.'
 
 foreach ($guideUrl in @(
     'https://anamnesis.foroactivo.com/t809-vida-cotidiana-y-cultura-de-remora',
@@ -282,15 +283,16 @@ foreach ($npc in @('Malcolm Bellamy', 'Sophie Hart', 'Jerry Beaumont', 'Harold A
     Assert-Contains $content $npc "Falta la personalidad $npc."
 }
 Assert-True -Condition (([regex]::Matches($content, 'class="[^"]*rm-npc-card\b')).Count -eq 9) -Message 'Debe haber exactamente nueve tarjetas de personalidades.'
+Assert-CssRuleContains $css '#rmGuide .rm-npc-card > img' 'height: 330px' 'Todos los retratos de personalidades deben compartir una altura de 330px.'
 Assert-True -Condition ($content -match '(?is)<img[^>]+class="rm-npc-photo-henri"[^>]+alt="Henri Cartwright"') -Message 'El retrato de Henri debe tener su ajuste de encuadre propio.'
 Assert-Contains $css '.rm-npc-photo-henri { transform: scale(1.1); object-position: center 18%; }' 'Falta acercar y subir el retrato de Henri para ocultar el marco blanco.'
 foreach ($portrait in @(
-    @{ Class = 'rm-npc-photo-jerry'; Alt = 'Jerry Beaumont'; Scale = '1.35'; Origin = 'center 45%' },
-    @{ Class = 'rm-npc-photo-kevin'; Alt = 'Kevin'; Scale = '1.25'; Origin = 'center 45%' },
-    @{ Class = 'rm-npc-photo-milo'; Alt = 'Milo Granger'; Scale = '1.55'; Origin = 'center 35%' }
+    @{ Class = 'rm-npc-photo-jerry'; Alt = 'Jerry Beaumont'; Position = 'center 42%' },
+    @{ Class = 'rm-npc-photo-kevin'; Alt = 'Kevin'; Position = 'center 32%' },
+    @{ Class = 'rm-npc-photo-milo'; Alt = 'Milo Granger'; Position = 'center 18%' }
 )) {
     Assert-True -Condition ($content -match "(?is)<img[^>]+class=`"$($portrait.Class)`"[^>]+alt=`"$([regex]::Escape($portrait.Alt))`"") -Message "El retrato de $($portrait.Alt) debe tener su ajuste de encuadre propio."
-    Assert-Contains $css ".$($portrait.Class) { object-fit: contain; object-position: center; transform: scale($($portrait.Scale)); transform-origin: $($portrait.Origin);" "Falta reducir el acercamiento del retrato de $($portrait.Alt)."
+    Assert-Contains $css ".$($portrait.Class) { height: 330px; object-fit: cover; object-position: $($portrait.Position); transform: none; }" "Falta estabilizar el encuadre del retrato de $($portrait.Alt)."
 }
 
 # Mapas, archivos, paleta y retratos.

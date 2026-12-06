@@ -285,12 +285,12 @@ Assert-True -Condition (([regex]::Matches($content, 'class="[^"]*rm-npc-card\b')
 Assert-True -Condition ($content -match '(?is)<img[^>]+class="rm-npc-photo-henri"[^>]+alt="Henri Cartwright"') -Message 'El retrato de Henri debe tener su ajuste de encuadre propio.'
 Assert-Contains $css '.rm-npc-photo-henri { transform: scale(1.1); object-position: center 18%; }' 'Falta acercar y subir el retrato de Henri para ocultar el marco blanco.'
 foreach ($portrait in @(
-    @{ Class = 'rm-npc-photo-jerry'; Alt = 'Jerry Beaumont'; Position = 'center 42%' },
-    @{ Class = 'rm-npc-photo-kevin'; Alt = 'Kevin'; Position = 'center 34%' },
-    @{ Class = 'rm-npc-photo-milo'; Alt = 'Milo Granger'; Position = 'center 12%' }
+    @{ Class = 'rm-npc-photo-jerry'; Alt = 'Jerry Beaumont'; Scale = '1.35'; Origin = 'center 45%' },
+    @{ Class = 'rm-npc-photo-kevin'; Alt = 'Kevin'; Scale = '1.25'; Origin = 'center 45%' },
+    @{ Class = 'rm-npc-photo-milo'; Alt = 'Milo Granger'; Scale = '1.55'; Origin = 'center 35%' }
 )) {
     Assert-True -Condition ($content -match "(?is)<img[^>]+class=`"$($portrait.Class)`"[^>]+alt=`"$([regex]::Escape($portrait.Alt))`"") -Message "El retrato de $($portrait.Alt) debe tener su ajuste de encuadre propio."
-    Assert-Contains $css ".$($portrait.Class) { object-position: $($portrait.Position); }" "Falta ajustar el encuadre del retrato de $($portrait.Alt)."
+    Assert-Contains $css ".$($portrait.Class) { object-fit: contain; object-position: center; transform: scale($($portrait.Scale)); transform-origin: $($portrait.Origin);" "Falta reducir el acercamiento del retrato de $($portrait.Alt)."
 }
 
 # Mapas, archivos, paleta y retratos.

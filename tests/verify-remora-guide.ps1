@@ -221,6 +221,7 @@ foreach ($name in $requiredDirectory) {
 }
 Assert-True -Condition ($content -match '(?is)<h3>El Astillero</h3>.*?pista de hielo') -Message 'El Astillero debe ser la pista de hielo permanente, no el pub.'
 Assert-True -Condition ($content -match '(?is)<h3>El Cormorán</h3>.*?pub') -Message 'El Cormorán debe conservarse como pub de Eastbrooke.'
+Assert-True -Condition ($content -match '(?is)<article(?=[^>]*data-district="centro")[^>]*>(?:(?!</article>).)*?<h3>Finch &amp; Blooms</h3>(?:(?!</article>).)*?<span class="rm-place-location">Centro Histórico</span>') -Message 'Finch & Blooms debe ubicarse y filtrarse en el Centro Histórico.'
 
 $expectedCredits = @(
     @{ Place = 'The Open Door'; Role = 'owner'; Person = 'Gabriel Hughes' },

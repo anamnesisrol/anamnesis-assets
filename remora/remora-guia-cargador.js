@@ -239,7 +239,7 @@
   }
 
   function loadGuide(target) {
-    var url = 'https://anamnesisrol.github.io/anamnesis-assets/remora/remora-guia-contenido.html?v=20261204-1';
+    var url = 'https://anamnesisrol.github.io/anamnesis-assets/remora/remora-guia-contenido.html?v=20261205-4';
     return root.fetch(url, { mode: 'cors' }).then(function (response) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.text();
@@ -272,4 +272,3 @@
     bootstrap: bootstrap
   };
 });
-

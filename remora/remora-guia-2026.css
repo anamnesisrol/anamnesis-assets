@@ -288,6 +288,9 @@
 #rmGuide .rm-npc-card { border: 1px solid var(--rm-line); background: var(--rm-panel); overflow: hidden; }
 #rmGuide .rm-npc-card > img { width: 100%; height: 275px; object-fit: cover; object-position: center top; filter: grayscale(100%) contrast(1.06); }
 #rmGuide .rm-npc-card > img.rm-npc-photo-henri { transform: scale(1.1); object-position: center 18%; }
+#rmGuide .rm-npc-card > img.rm-npc-photo-jerry { object-position: center 42%; }
+#rmGuide .rm-npc-card > img.rm-npc-photo-kevin { object-position: center 34%; }
+#rmGuide .rm-npc-card > img.rm-npc-photo-milo { object-position: center 12%; }
 #rmGuide .rm-npc-card > div { min-height: 295px; padding: 23px; display: flex; flex-direction: column; }
 #rmGuide .rm-npc-card span { color: var(--rm-wine-soft); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 #rmGuide .rm-npc-card h3 { margin: 18px 0 4px; color: var(--rm-title); font: 600 20px 'Cinzel', serif; }

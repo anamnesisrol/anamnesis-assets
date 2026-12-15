@@ -2174,37 +2174,44 @@ body .ana-post-content dl.codebox.spoiler>dt::after{content:"visibility_off"!imp
   border-radius: 0 !important;
 }
 .ana-quick-reply-inner .sceditor-toolbar {
-  padding: 10px 12px !important;
-  background: var(--bg-soft) !important;
+  padding: 7px 10px !important;
+  background: var(--bg-panel-alt) !important;
   border-bottom: 1px solid var(--line) !important;
 }
 .ana-quick-reply-inner .sceditor-group {
-  margin: 0 6px 6px 0 !important;
-  background: var(--bg-panel) !important;
-  border: 1px solid var(--line-soft) !important;
-  border-radius: 0 !important;
-}
-.ana-quick-reply-inner .sceditor-button {
+  margin: 2px 4px 2px 0 !important;
+  padding: 0 4px 0 0 !important;
   background: transparent !important;
+  border: 0 !important;
+  border-right: 1px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
-.ana-quick-reply-inner .sceditor-button div {
-  opacity: 0.96;
+.ana-quick-reply-inner .sceditor-group:last-child {
+  border-right: 0 !important;
 }
 .sceditor-button {
-  -moz-background-clip: padding;
-  -moz-border-radius: 3px;
-  -webkit-background-clip: padding-box;
-  -webkit-border-radius: 3px;
-  background-clip: padding-box;
-  border-radius: 3px;
-  cursor: pointer;
   cursor: pointer;
   float: left;
-  height: 30px !important;
-  padding: 3px 5px;
+  height: 26px !important;
+  width: 26px !important;
+  padding: 3px;
   text-indent: -9999px;
-  width: 30px !important;
-  border: solid 1px var(--line-soft);
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.sceditor-container .sceditor-toolbar .sceditor-button:hover,
+.sceditor-container .sceditor-toolbar .sceditor-button.active {
+  background: var(--bg-soft) !important;
+  box-shadow: inset 0 -2px var(--accent-rose) !important;
+}
+.sceditor-container .sceditor-toolbar .sceditor-button div {
+  opacity: .96;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 .ana-quick-reply-inner iframe,
 .ana-quick-reply-inner textarea {
@@ -2286,7 +2293,7 @@ body.theme-dark .ana-quick-reply-inner textarea {
   background: var(--bg-panel-alt) !important;
 }
 body.theme-dark .ana-quick-reply-inner .sceditor-toolbar {
-  background: var(--bg-soft) !important;
+  background: var(--bg-panel-alt) !important;
   border-bottom-color: var(--line) !important;
 }
 body.theme-dark .ana-topic-end-tools::before {

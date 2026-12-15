@@ -583,20 +583,8 @@ body.theme-dark .subforo-layout.escena-img::after {
 .ana-awards-raw {
   display: none !important;
 }
-.ana-post {
-  position: relative;
-  margin: 0 0 26px;
-  padding: 0;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-.ana-post-anchor {
-  position: relative;
-  top: -30px;
-  width: 1px;
-  height: 1px;
-}
+
+
 .ana-post-paper {
   position: relative;
   padding: 18px;
@@ -618,69 +606,15 @@ body.theme-dark .subforo-layout.escena-img::after {
 .ana-post-paper::after {
   display: none;
 }
-.ana-post-hidden {
-  margin: 0 0 18px;
-  background: var(--bg-panel);
-  border: 1px solid var(--line);
-}
-.ana-post-hidden-inner {
-  padding: 24px;
-  text-align: center;
-}
-.ana-post-head {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px;
-  min-height: 90px;
-  margin: 0;
-  padding: 20px 18px 18px 82px;
-  align-items: center;
-  border: 1px solid var(--line-soft);
-  background: var(--accent-sage);
-  overflow: hidden;
-}
-.ana-post-head::before {
-  content: "";
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  width: 46px;
-  height: 86px;
-  background: var(--ana-img-textura) center/contain no-repeat;
-  opacity: 0.95;
-  pointer-events: none;
-  transform: translateY(-50%);
-}
-.ana-post-head::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid color-mix(in srgb, var(--bg-main) 34%, transparent);
-  pointer-events: none;
-}
-.ana-post-head-main {
-  position: relative;
-  z-index: 2;
-  min-width: 0;
-}
-.ana-post-subject {
-  margin: 0 0 6px;
-  color: #fff;
-  font-family: var(--font-title);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.ana-post-subject a {
-  color: inherit;
-}
-.ana-post-subject a:hover {
-  color: rgba(255, 255, 255, 0.78);
-}
+
+
+
+
+
+
+
+
+
 .ana-post-authorline {
   display: flex;
   flex-wrap: wrap;
@@ -692,32 +626,10 @@ body.theme-dark .subforo-layout.escena-img::after {
   font-weight: 700;
   letter-spacing: 0.07em;
 }
-.ana-post-authorline strong,
-.ana-post-authorline strong a,
-.ana-post-authorline strong span {
-  color: #fff !important;
-  font-family: var(--font-title);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-}
-.ana-post-mini img {
-  display: block;
-  width: 10px;
-  height: 10px;
-  opacity: 0.9;
-  filter: brightness(0) invert(1);
-}
-.ana-post-head-side {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-}
-.ana-post-number {
-  display: none !important;
-}
+
+
+
+
 .ana-post-actions {
   display: flex;
   flex-wrap: wrap;
@@ -778,12 +690,7 @@ body.theme-dark .subforo-layout.escena-img::after {
   align-items: stretch;
   background: color-mix(in srgb, var(--bg-main) 88%, var(--bg-panel) 12%);
 }
-.ana-post-main {
-  min-width: 0;
-  padding: 30px 38px 36px 28px;
-  background: transparent;
-  color: var(--text-main);
-}
+
 .ana-post-bottomnav {
   position: relative;
   z-index: 3;
@@ -827,10 +734,7 @@ body.theme-dark .subforo-layout.escena-img::after {
 .ana-post-content p {
   margin: 0 0 1.4em;
 }
-.ana-post-content img {
-  max-width: 100%;
-  height: auto;
-}
+
 .ana-post-content blockquote,
 .ana-post-content .quote,
 .ana-post-content .spoiler,
@@ -1450,9 +1354,7 @@ body.theme-dark .ana-post-content dl.codebox {
   .ana-post-grid {
     grid-template-columns: 1fr;
   }
-  .ana-post-main {
-    padding: 28px 24px;
-  }
+
   .ana-post-side {
     padding: 28px 24px;
     border-left: 0 !important;
@@ -1488,9 +1390,7 @@ body.theme-dark .ana-post-content dl.codebox {
     padding-left: 18px;
     padding-right: 18px;
   }
-  .ana-post-head-side {
-    justify-content: flex-end;
-  }
+
   .ana-author-avatar {
     height: 360px;
   }

@@ -2231,7 +2231,7 @@ body.theme-dark .sceditor-toolbar :is(.sceditor-button-bold,.sceditor-button-ita
 .ana-qr-actions {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 16px;
   width: 100%;
   margin-top: 2px;
 }

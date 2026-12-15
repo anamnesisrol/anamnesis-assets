@@ -2213,10 +2213,20 @@ body .ana-post-content dl.codebox.spoiler>dt::after{content:"visibility_off"!imp
   border: 0 !important;
   box-shadow: none !important;
 }
+/* Contraste de iconos monocromos en modo oscuro */
+body.theme-dark .sceditor-toolbar :is(.sceditor-button-bold,.sceditor-button-italic,.sceditor-button-underline,.sceditor-button-strike,.sceditor-button-left,.sceditor-button-center,.sceditor-button-right,.sceditor-button-justify,.sceditor-button-code,.sceditor-button-headers,.sceditor-button-mention) div {
+  filter: brightness(0) invert(.88) drop-shadow(0 0 1px rgba(255,255,255,.35));
+}
+.sceditor-toolbar .am-codes-wrap > button {
+  background: transparent !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 .ana-quick-reply-inner iframe,
 .ana-quick-reply-inner textarea {
   width: 100% !important;
-  min-height: 205px !important;
+  min-height: 265px !important;
   background: var(--bg-panel) !important;
   color: var(--text-main) !important;
   font-family: 'Brawler Signos', 'Brawler', serif !important;

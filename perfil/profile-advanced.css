@@ -714,9 +714,9 @@ body.theme-dark .prf-wrap .prf-correspondence .prf-messages .avatar{background:#
   transform:rotate(-2deg);
 }
 .prf-main-v27 #prf-character-sheet .prf-rpg-piece--particularities::after{
-  content:"";position:absolute;right:38px;top:-38px;width:125px;height:185px;
-  background:var(--ana-img-campanilla) center/contain no-repeat;
-  opacity:.75;transform:rotate(-110deg);pointer-events:none;
+  content:"";position:absolute;right:8px;top:8px;width:125px;height:185px;
+  background:var(--ana-img-campanilla) right top/contain no-repeat;
+  opacity:.75;transform:scaleX(-1);pointer-events:none;
 }
 .prf-main-v27 #prf-character-sheet .prf-rpg-piece--curiosities{
   flex:1 1 auto;min-height:165px;padding:26px 26px 29px;
@@ -780,7 +780,7 @@ body.theme-dark .prf-main-v27 #prf-character-sheet .prf-rpg-piece{
 @media(max-width:760px){
  .prf-main-v27 #prf-character-sheet .prf-rpg-columns{grid-template-columns:1fr;gap:16px}
  .prf-main-v27 #prf-character-sheet .prf-rpg-stack{gap:16px}
- .prf-main-v27 #prf-character-sheet .prf-rpg-piece--particularities::after{width:64px;height:94px;right:22px;top:-15px;opacity:.50;}
+ .prf-main-v27 #prf-character-sheet .prf-rpg-piece--particularities::after{width:64px;height:94px;right:8px;top:8px;opacity:.50;}
  .prf-main-v27 #prf-character-sheet .prf-rpg-scrapbook{gap:16px!important}
  .prf-main-v27 #prf-character-sheet .prf-rpg-piece,
  .prf-main-v27 #prf-character-sheet .prf-rpg-piece--secret{

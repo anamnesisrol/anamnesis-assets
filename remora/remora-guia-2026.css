@@ -397,7 +397,7 @@
 #rmGuide .rm-guide-tab{background:transparent;border:0;border-bottom:2px solid transparent;letter-spacing:.04em;font-size:11px}
 #rmGuide .rm-guide-tab[aria-selected="true"]{background:transparent;color:var(--rm-title);border-bottom-color:var(--rm-wine)}
 #rmGuide .rm-intro-grid,#rmGuide .rm-lore-quote{background:var(--rm-panel-alt)}
-#rmGuide .rm-guide-link-grid a{background:var(--rm-panel)}
+
 #rmGuide .rm-place figure{background:var(--rm-soft)}
 #rmGuide :is(.rm-history-grid article,.rm-card,.rm-fact-grid article,.rm-sector-grid article,.rm-transit-grid article,.rm-calendar article,.rm-guide-link-grid a,.rm-index-link,.rm-map-card,.rm-district-card,.rm-community-grid article,.rm-landmark-grid article,.rm-place,.rm-npc-card,.rm-collaborative){box-shadow:var(--rm-paper-shadow)}
 #rmGuide .rm-directory-notice,#rmGuide[data-theme="dark"] .rm-directory-notice,#rmGuide .rm-note{background:color-mix(in srgb,var(--rm-wine) 8%,var(--rm-panel));border:1px solid var(--rm-line);outline:1px dotted var(--rm-line-strong);outline-offset:-5px;box-shadow:var(--rm-paper-shadow)}
@@ -437,7 +437,7 @@
 #rmGuide .rm-history-grid article:nth-child(even){background:linear-gradient(145deg,color-mix(in srgb,var(--rm-wine) 10%,var(--rm-panel)),var(--rm-panel) 80%)}
 #rmGuide .rm-history-grid article>span{font:600 22px/1.2 'Cinzel',serif;display:block;padding-bottom:10px;border-bottom:1px solid var(--rm-line)}
 #rmGuide .rm-history-grid h3{margin:12px 0 8px;font-size:14px}
-#rmGuide .rm-sector-grid article{padding:17px;min-height:0;background:var(--rm-panel)}
+#rmGuide .rm-sector-grid article{padding:17px;min-height:0}
 #rmGuide .rm-sector-grid h3{font-size:14px;margin:12px 0 8px}
 #rmGuide .rm-sector-grid article>span{font-size:10px}
 #rmGuide .rm-directory-tools{grid-template-columns:minmax(180px,1fr) minmax(0,2.5fr) minmax(150px,1fr);gap:12px;align-items:center}
@@ -457,3 +457,11 @@
 #rmGuide :is(.rm-guide-tab,.rm-filter-group button,.rm-district-jump)::before{content:none!important;display:none!important}
 #rmGuide .rm-nav-svg{display:block;width:16px;height:16px;flex:0 0 16px;fill:none;stroke:var(--rm-brass);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #rmGuide :is(.rm-guide-tab,.rm-filter-group button,.rm-district-jump){display:inline-flex;align-items:center;justify-content:center;gap:6px}
+
+/* Papel tintado · economía y lecturas complementarias */
+#rmGuide :is(.rm-sector-grid article,.rm-guide-link-grid a){background:color-mix(in srgb,var(--rm-brass) 8%,var(--rm-panel));outline:1px dotted var(--rm-line-strong);outline-offset:-5px}
+#rmGuide :is(.rm-sector-grid article,.rm-guide-link-grid a):nth-child(even){background:color-mix(in srgb,var(--rm-wine) 12%,var(--rm-panel))}
+#rmGuide[data-theme="dark"] :is(.rm-sector-grid article,.rm-guide-link-grid a):nth-child(even){background:color-mix(in srgb,var(--rm-green) 8%,var(--rm-panel))}
+#rmGuide .rm-guide-link-grid a{min-height:0;padding:20px}
+#rmGuide .rm-guide-link-grid h3{font-size:15px;margin:12px 0 8px}
+#rmGuide .rm-guide-link-grid span{font-size:10px}

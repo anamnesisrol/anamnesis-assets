@@ -789,3 +789,9 @@
   .tgen-modal-body { max-height: none; }
   .tgen-modal-actions { flex-direction: column; }
 }
+
+
+/* ANAMNESIS · Modo oscuro: papel mate, sin brillos degradados */
+body.theme-dark .tgen-hero{background:repeating-linear-gradient(0deg,transparent 0 34px,color-mix(in srgb,var(--line) 26%,transparent) 35px), var(--bg-panel)!important;}
+body.theme-dark .tgen-section{background:var(--bg-panel)!important;}
+body.theme-dark .tgen-preview{background:color-mix(in srgb,var(--accent-sage) 10%,var(--bg-panel) 90%)!important;}

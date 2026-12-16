@@ -33,7 +33,7 @@ div.award{width:80px !important; height:80px !important;}.prf-awards-grid,#prf-a
 .prf-biography .prf-info-value {font-size:12px;overflow-wrap:anywhere;}
 .prf-sheet-placeholder {position:relative;min-height:290px;padding:28px 32px 32px;background:var(--bg-panel-alt);border:1px dashed var(--line-strong);overflow:hidden;}
 .prf-sheet-placeholder::before {content:"";position:absolute;inset:10px;border:1px solid var(--line-soft);pointer-events:none;}
-.prf-sheet-placeholder::after {content:"";position:absolute;right:12%;top:13px;width:270px;height:230px;background:var(--ana-img-amapola) center/contain no-repeat;opacity:.58;transform:rotate(24deg);pointer-events:none;z-index:0;}
+.prf-sheet-placeholder::after {content:"";position:absolute;right:12%;top:-12px;width:270px;height:230px;background:var(--ana-img-amapola) center/contain no-repeat;opacity:.58;transform:rotate(24deg);pointer-events:none;z-index:0;}
 .prf-sheet-header {display:flex;align-items:center;justify-content:space-between;color:var(--accent-warm);font-size:9px;font-weight:800;letter-spacing:.15em;}
 .prf-sheet-placeholder h2 {margin:15px 0 10px;color:var(--title-color);font:500 21px/1.2 var(--font-title);letter-spacing:.09em;text-transform:uppercase;}
 .prf-sheet-placeholder>p {max-width:64%;margin:0;color:var(--text-soft);font-size:12px;line-height:1.6;}

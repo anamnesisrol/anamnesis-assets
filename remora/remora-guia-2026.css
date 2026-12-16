@@ -13,15 +13,15 @@
   --rm-text-soft: #6C665F;
   --rm-text-muted: #756D65;
   --rm-title: #302E2B;
-  --rm-wine: #651E39;
-  --rm-brass: #A18550;
-  --rm-green: #71834D;
-  --rm-wine-soft: #85394F;
+  --rm-wine: #173E52;
+  --rm-brass: #C15A2B;
+  --rm-green: #3A666E;
+  --rm-wine-soft: #A32D32;
   --rm-shadow: 0 24px 65px rgba(48, 46, 43, .14);
   box-sizing: border-box;
   padding: 1px;
   color: var(--rm-text);
-  background: radial-gradient(circle at 7% 2%, rgba(113, 131, 77, .12), transparent 27%), radial-gradient(circle at 95% 35%, rgba(101, 30, 57, .08), transparent 28%), var(--rm-body);
+  background: var(--rm-body);
   font: 14px/1.72 'Quicksand', Arial, sans-serif;
   scroll-behavior: smooth;
 }
@@ -39,10 +39,10 @@
   --rm-text-soft: #C9BFB6;
   --rm-text-muted: #B7AAA0;
   --rm-title: #F5ECE4;
-  --rm-wine: #874054;
-  --rm-brass: #C8AD7D;
-  --rm-green: #8B9B63;
-  --rm-wine-soft: #A64C58;
+  --rm-wine: #467D96;
+  --rm-brass: #DE8C5C;
+  --rm-green: #76A3A6;
+  --rm-wine-soft: #D36A70;
   --rm-shadow: 0 24px 65px rgba(0, 0, 0, .34);
 }
 
@@ -386,3 +386,22 @@
 @media (prefers-reduced-motion: reduce) {
   #rmGuide, #rmGuide * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Atlas editorial · enero–mayo 2027 */
+#rmGuide{--rm-paper-shadow:4px 4px 0 var(--rm-line),5px 5px 7px color-mix(in srgb,var(--rm-line) 20%,transparent)}
+#rmGuide .rm-page{box-shadow:var(--rm-paper-shadow)}
+#rmGuide .rm-panel-header{position:relative;padding:32px 6.5%;background-color:var(--rm-wine);background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:18px 18px;color:#fff}
+#rmGuide .rm-panel-header::after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.24);pointer-events:none}
+#rmGuide .rm-panel-header :is(h2,.rm-eyebrow,.rm-kicker,p){color:#fff!important;-webkit-text-fill-color:#fff!important}
+#rmGuide .rm-panel-header h2{font-size:clamp(24px,3.5vw,36px)}
+#rmGuide .rm-guide-tab{background:transparent;border:0;border-bottom:2px solid transparent;letter-spacing:.04em;font-size:11px}
+#rmGuide .rm-guide-tab[aria-selected="true"]{background:transparent;color:var(--rm-title);border-bottom-color:var(--rm-wine)}
+#rmGuide .rm-intro-grid,#rmGuide .rm-lore-quote{background:var(--rm-panel-alt)}
+#rmGuide .rm-guide-link-grid a{background:var(--rm-panel)}
+#rmGuide .rm-place figure{background:var(--rm-soft)}
+#rmGuide :is(.rm-history-grid article,.rm-card,.rm-fact-grid article,.rm-sector-grid article,.rm-transit-grid article,.rm-calendar article,.rm-guide-link-grid a,.rm-index-link,.rm-map-card,.rm-district-card,.rm-community-grid article,.rm-landmark-grid article,.rm-place,.rm-npc-card,.rm-collaborative){box-shadow:var(--rm-paper-shadow)}
+#rmGuide .rm-directory-notice,#rmGuide[data-theme="dark"] .rm-directory-notice,#rmGuide .rm-note{background:color-mix(in srgb,var(--rm-wine) 8%,var(--rm-panel));border:1px solid var(--rm-line);outline:1px dotted var(--rm-line-strong);outline-offset:-5px;box-shadow:var(--rm-paper-shadow)}
+#rmGuide .rm-filter-group button.is-active{background:var(--rm-wine);border-color:var(--rm-wine);color:#fff}
+#rmGuide[data-theme="dark"] :is(.rm-button,.rm-filter-group button.is-active){background:#173E52;border-color:#467D96;color:#fff!important}
+#rmGuide .rm-footer{background:var(--rm-soft);color:var(--rm-title)}
+#rmGuide .rm-footer :is(p,nav){color:var(--rm-text-soft)}

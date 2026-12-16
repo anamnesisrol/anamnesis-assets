@@ -348,3 +348,12 @@
 .ana-gen[data-generator] .ag-section h2{background:var(--ag-paper);font-size:15px}
 .ana-gen[data-generator] .ag-number{color:var(--ag-title);background:var(--ag-soft)}
 .ana-gen[data-generator] :is(.ag-secondary,.ag-result-actions button){background:var(--ag-alt)!important;border-color:var(--ag-line)!important;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important}
+
+/* Cabecera breve e instrucciones independientes */
+.ana-gen[data-generator] .ag-header{padding-top:24px;padding-bottom:24px;min-height:96px}
+.ana-gen .ag-header::before{height:66px;width:clamp(32px,6vw,58px)}
+.ana-gen[data-generator] .ag-instructions{display:flex;align-items:flex-start;gap:12px;margin:18px 0 0;padding:17px 20px;background:color-mix(in srgb,var(--ag-wine) 8%,var(--ag-paper));border:1px solid var(--ag-line);outline:1px dotted var(--ag-strong);outline-offset:-5px;box-shadow:4px 4px 0 var(--ag-line),5px 5px 7px var(--ag-fine);color:var(--ag-text)}
+.ana-gen .ag-instructions>.material-symbols-outlined{font-size:22px;color:var(--ag-euca);flex:none}
+.ana-gen .ag-instructions strong{font:500 14px/1.4 var(--font-title);color:var(--ag-title)}
+.ana-gen[data-generator] .ag-instructions .ag-intro{max-width:none;margin-top:4px;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important;opacity:1}
+@media(max-width:480px){.ana-gen .ag-header::before{width:32px;left:12px}.ana-gen[data-generator] .ag-instructions{padding:14px}}

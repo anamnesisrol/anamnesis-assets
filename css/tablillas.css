@@ -1266,8 +1266,8 @@
   z-index: 2;
   right: 18px;
   top: -10px;
-  width: 180px;
-  height: 130px;
+  width: 200px;
+  height: 168px;
   margin: 0;
   opacity: .32;
   overflow: visible;
@@ -1277,9 +1277,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--ana-img-nomeolvides) center / 126px auto no-repeat;
-  transform: rotate(-90deg);
-  transform-origin: center;
+  background: var(--ana-img-nomeolvides) center / contain no-repeat;
+  transform: none;
 }
 .expd-note {
   position: relative;
@@ -1361,10 +1360,10 @@
 }
 .expd-seal {
   position: absolute;
-  right: -30px;
-  bottom: -35px;
-  width: 156px;
-  height: 156px;
+  right: -20px;
+  bottom: -22px;
+  width: 110px;
+  height: 110px;
   background: var(--ana-img-sello) center / contain no-repeat;
   opacity: .78;
   transform: rotate(-8deg);
@@ -11238,17 +11237,17 @@ body.theme-dark .am-starter-mini .asm-info::before {
 .expd .expd-main>.expd-card:first-of-type .expd-data{min-height:29px}
 .expd .expd-data-grid,.expd .expd-data,.expd .expd-value{text-align:left!important;text-align-last:left!important}
 .expd .expd-data{grid-template-columns:100px minmax(0,1fr);gap:12px}
-.expd .expd-value{font-size:12.5px;line-height:1.55;word-break:normal;overflow-wrap:anywhere}
+.expd .expd-value{font-size:12px;line-height:1.55;word-break:normal;overflow-wrap:anywhere}
 /* Extras: bajo los datos, algo más alto, y sin competir con la biografía. */
 .expd .expd-main>.expd-card:nth-of-type(2){flex:1 1 auto;min-height:226px;min-width:0;max-width:none;padding:18px 22px;background:color-mix(in srgb,var(--bg-main) 68%,var(--bg-panel) 32%);border:1px solid var(--line)}
-.expd .expd-extra-list{height:auto!important;max-height:225px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:8px;color:var(--text-main);font:500 12px/1.48 var(--font-base)!important;overflow-wrap:anywhere;text-align:left}
+.expd .expd-extra-list{height:auto!important;max-height:225px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:8px;color:var(--text-main);font:500 11.5px/1.55 var(--font-base)!important;overflow-wrap:anywhere;text-align:left}
 .expd .expd-extra-item{display:block;margin:0 0 6px;font:inherit}
 .expd .expd-extra-item:last-child{margin-bottom:0}
 .expd .expd-extra-note{margin-top:10px}
 /* Biografía: ancho completo, pero altura limitada para no convertir la ficha en una página interminable. */
 .expd .expd-bio-card .expd-section-title{font-size:13px}
-.expd .expd-bio-text{height:auto!important;max-height:440px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:12px!important;color:var(--text-main);font:500 13px/1.85 var(--font-base)!important;overflow-wrap:anywhere}
-.expd .expd-bio-p{margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}
+.expd .expd-bio-text{height:auto!important;max-height:440px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:12px!important;color:var(--text-main);font:500 11.5px/1.65 var(--font-base)!important;overflow-wrap:anywhere}
+.expd .expd-bio-p{margin:0 0 14px;font-size:inherit!important;line-height:inherit!important;white-space:pre-line;overflow-wrap:anywhere}
 .expd .expd-bio-p:last-child{margin-bottom:0}
 /* Organización narrativa: cuatro columnas originales, sin círculos ni letra manuscrita. */
 .expd .expd-admin-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1px}

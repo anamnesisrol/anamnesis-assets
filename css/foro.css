@@ -1899,13 +1899,13 @@ body .ana-post-content dl.codebox.spoiler>dt::after{content:"visibility_off"!imp
 .ana-topic-end-tools::before {
   content: "";
   position: absolute;
-  left: 12px;
-  bottom: 8px;
-  width: 105px;
-  height: 105px;
-  background: var(--ana-img-flor) center/contain no-repeat;
-  transform: rotate(-18deg);
-  opacity: .22;
+  left: 50%;
+  bottom: 12px;
+  width: 190px;
+  height: 180px;
+  background: var(--ana-img-margaritas) center/contain no-repeat;
+  transform: translateX(-50%) rotate(-12deg);
+  opacity: .28;
   pointer-events: none;
 }
 .ana-topic-end-tools .ana-topic-end-card-body {
@@ -2205,7 +2205,7 @@ body.theme-dark .ana-topic-end-permissions {
   background: var(--bg-panel-alt);
 }
 body.theme-dark .ana-topic-end-tools::before {
-  opacity: 0.2;
+  opacity: .28;
 }
 @media (max-width: 900px) {
   .ana-topic-end-grid {

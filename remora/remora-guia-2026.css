@@ -465,3 +465,17 @@
 #rmGuide .rm-guide-link-grid a{min-height:0;padding:20px}
 #rmGuide .rm-guide-link-grid h3{font-size:15px;margin:12px 0 8px}
 #rmGuide .rm-guide-link-grid span{font-size:10px}
+
+#rmGuide #directorio .rm-panel-body{padding-top:20px}
+#rmGuide #directorio .rm-directory-unified{display:block;padding:16px 22px;margin:0 0 18px}
+#rmGuide #directorio .rm-directory-unified b{display:block;margin-bottom:6px}
+#rmGuide #directorio .rm-directory-unified p+p{margin-top:6px}
+#rmGuide #directorio .rm-directory-tools{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px 18px;margin-bottom:16px;background:var(--rm-panel);box-shadow:var(--rm-paper-shadow)}
+#rmGuide .rm-directory-fields{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+#rmGuide .rm-directory-fields :is(input,select){width:100%;min-width:0}
+#rmGuide #directorio .rm-filter-group{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;border-top:1px solid var(--rm-line);padding-top:8px}
+#rmGuide #directorio .rm-filter-group button{flex-direction:column;gap:5px;padding:8px 2px;white-space:normal;line-height:1.3;font-size:10px}
+#rmGuide #directorio .rm-filter-group button::before{content:none!important;display:none!important}
+#rmGuide #directorio .rm-filter-group .rm-nav-svg{width:19px;height:19px;flex:none}
+@media(max-width:800px){#rmGuide #directorio .rm-filter-group{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){#rmGuide .rm-directory-fields{grid-template-columns:1fr}}

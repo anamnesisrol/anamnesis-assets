@@ -335,3 +335,16 @@
 @media(max-width:480px){
   .ana-gen[data-generator] .ag-bonds{grid-template-columns:minmax(0,1fr);gap:0}
 }
+
+/* Integración editorial ANAMNESIS · cabecera cartográfica */
+.ana-gen[data-generator]{background:var(--ag-paper);box-shadow:4px 4px 0 var(--ag-line),5px 5px 7px var(--ag-fine)}
+.ana-gen[data-generator] .ag-header{min-height:0;padding-top:24px;padding-bottom:24px;background-color:var(--ag-wine);background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:18px 18px;box-shadow:4px 4px 0 var(--ag-line)}
+.ana-gen[data-generator] .ag-header h1{font-size:clamp(20px,3vw,24px)}
+.ana-gen[data-generator] .ag-mode{width:100%;margin:16px 0 30px;gap:12px;border-bottom:1px solid var(--ag-line)}
+.ana-gen[data-generator] .ag-mode button{flex:1;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;box-shadow:none!important;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important}
+.ana-gen[data-generator] .ag-mode button[aria-pressed=true]{background:transparent!important;border-bottom-color:var(--ag-wine)!important;color:var(--ag-title)!important;-webkit-text-fill-color:var(--ag-title)!important}
+.ana-gen[data-generator] .ag-section{box-shadow:4px 4px 0 var(--ag-line),5px 5px 7px var(--ag-fine)}
+.ana-gen[data-generator] .ag-section:nth-child(2){background:color-mix(in srgb,var(--ag-wine) 8%,var(--ag-paper));outline:1px dotted var(--ag-strong);outline-offset:-5px}
+.ana-gen[data-generator] .ag-section h2{background:var(--ag-paper);font-size:15px}
+.ana-gen[data-generator] .ag-number{color:var(--ag-title);background:var(--ag-soft)}
+.ana-gen[data-generator] :is(.ag-secondary,.ag-result-actions button){background:var(--ag-alt)!important;border-color:var(--ag-line)!important;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important}

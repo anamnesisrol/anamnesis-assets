@@ -1277,8 +1277,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--ana-img-ramita) center / 126px auto no-repeat;
-  transform: rotate(-145deg);
+  background: var(--ana-img-nomeolvides) center / 126px auto no-repeat;
+  transform: rotate(-90deg);
   transform-origin: center;
 }
 .expd-note {

@@ -23,13 +23,10 @@
 .ana-gen[data-generator] button:disabled{opacity:.42!important;cursor:not-allowed;filter:none!important}
 .ana-gen[data-generator] .ag-header{
  position:relative;isolation:isolate;overflow:hidden;
- padding:26px clamp(25px,5vw,50px) 28px clamp(75px,12vw,118px);min-height:174px;
+ padding:26px clamp(25px,5vw,50px) 28px;min-height:174px;
  border:1px solid var(--ag-fine);background:var(--ag-wine);text-align:left
 }
-.ana-gen .ag-header::before{
- content:"";position:absolute;left:18px;top:50%;width:clamp(38px,7vw,72px);height:125px;
- transform:translateY(-50%);background:var(--ana-img-textura) center/contain no-repeat;pointer-events:none;opacity:.9;z-index:-1
-}
+.ana-gen .ag-header::before{display:none}
 .ana-gen .ag-header::after{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--ag-base) 34%,transparent);pointer-events:none}
 .ana-gen[data-generator] .ag-kicker{
  font:700 10px/1.5 var(--font-base);letter-spacing:.18em;text-transform:uppercase;
@@ -136,10 +133,12 @@
 .ana-gen .ag-bottom>.ag-hint{margin:0 0 9px}
 .ana-gen .ag-actions{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
 .ana-gen[data-generator] .ag-primary{
- flex:1;min-height:46px;padding:12px 23px;border:1px solid var(--ag-wine)!important;background:var(--ag-wine)!important;
- color:var(--ag-on)!important;-webkit-text-fill-color:var(--ag-on)!important;font:500 13px/1.4 var(--font-title)!important;letter-spacing:.09em
+ flex:1;min-height:46px;padding:12px 23px;
+ border:1px solid color-mix(in srgb,var(--ag-wine) 48%,var(--ag-line))!important;
+ background-color:color-mix(in srgb,var(--ag-wine) 13%,var(--ag-paper))!important;
+ color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important;font:500 13px/1.4 var(--font-title)!important;letter-spacing:.09em
 }
-.ana-gen[data-generator] .ag-primary:not(:disabled):hover{background:var(--ag-ink)!important}
+.ana-gen[data-generator] .ag-primary:not(:disabled):hover{background-color:color-mix(in srgb,var(--ag-wine) 25%,var(--ag-paper))!important;border-color:var(--ag-wine)!important}
 .ana-gen .ag-status{margin-top:10px;min-height:18px}
 .ana-gen .ag-result{
  position:relative;isolation:isolate;margin:34px 9px 12px;padding:15px 22px 23px;
@@ -191,8 +190,7 @@
 }
 @media(max-width:480px){
  .ana-gen[data-generator]{margin:12px auto;padding:11px}
- .ana-gen[data-generator] .ag-header{padding:22px 15px 22px 58px}
- .ana-gen .ag-header::before{left:12px;width:32px;height:88px}
+ .ana-gen[data-generator] .ag-header{padding:22px 18px}
  .ana-gen .ag-mode{margin-left:0}
  .ana-gen .ag-mode button{flex:1;padding:8px!important}
  .ana-gen .ag-bonds{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -279,8 +277,9 @@
   color:var(--ag-title)!important;-webkit-text-fill-color:var(--ag-title)!important
 }
 .ana-gen[data-generator] .ag-chip[aria-pressed=true]{
-  background:var(--ag-wine)!important;border-color:var(--ag-wine)!important;
-  color:var(--ag-on)!important;-webkit-text-fill-color:var(--ag-on)!important
+  background:color-mix(in srgb,var(--ag-wine) 25%,var(--ag-paper))!important;border-color:var(--ag-wine)!important;
+  color:var(--ag-title)!important;-webkit-text-fill-color:var(--ag-title)!important;
+  box-shadow:inset 0 -2px 0 var(--ag-wine)!important
 }
 .ana-gen[data-generator] .ag-any{
   background:transparent!important;border-color:transparent!important;
@@ -338,7 +337,7 @@
 
 /* Integración editorial ANAMNESIS · cabecera cartográfica */
 .ana-gen[data-generator]{background:var(--ag-paper);box-shadow:4px 4px 0 var(--ag-line),5px 5px 7px var(--ag-fine)}
-.ana-gen[data-generator] .ag-header{min-height:0;padding-top:24px;padding-bottom:24px;background-color:var(--ag-wine);background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:18px 18px;box-shadow:4px 4px 0 var(--ag-line)}
+.ana-gen[data-generator] .ag-header{min-height:0;padding-top:24px;padding-bottom:24px;background-color:var(--ag-wine);background-image:linear-gradient(to right,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.09) 1px,transparent 1px);background-size:25px 25px;box-shadow:4px 4px 0 var(--ag-line)}
 .ana-gen[data-generator] .ag-header h1{font-size:clamp(20px,3vw,24px)}
 .ana-gen[data-generator] .ag-mode{width:100%;margin:16px 0 30px;gap:12px;border-bottom:1px solid var(--ag-line)}
 .ana-gen[data-generator] .ag-mode button{flex:1;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;box-shadow:none!important;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important}
@@ -347,16 +346,16 @@
 .ana-gen[data-generator] .ag-section:nth-child(2){background:color-mix(in srgb,var(--ag-wine) 8%,var(--ag-paper));outline:1px dotted var(--ag-strong);outline-offset:-5px}
 .ana-gen[data-generator] .ag-section h2{background:var(--ag-paper);font-size:15px}
 .ana-gen[data-generator] .ag-number{color:var(--ag-title);background:var(--ag-soft)}
-.ana-gen[data-generator] :is(.ag-secondary,.ag-result-actions button){background:var(--ag-alt)!important;border-color:var(--ag-line)!important;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important}
+.ana-gen[data-generator] :is(.ag-secondary,.ag-result-actions button){background:var(--ag-paper)!important;border-color:var(--ag-strong)!important;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important}
+.ana-gen[data-generator] :is(.ag-secondary,.ag-result-actions button):not(:disabled):hover{background-color:color-mix(in srgb,var(--ag-wine) 25%,var(--ag-paper))!important;border-color:var(--ag-wine)!important;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important}
 
 /* Cabecera breve e instrucciones independientes */
 .ana-gen[data-generator] .ag-header{padding-top:24px;padding-bottom:24px;min-height:96px}
-.ana-gen .ag-header::before{height:66px;width:clamp(32px,6vw,58px)}
 .ana-gen[data-generator] .ag-instructions{display:flex;align-items:flex-start;gap:12px;margin:18px 0 0;padding:17px 20px;background:color-mix(in srgb,var(--ag-wine) 8%,var(--ag-paper));border:1px solid var(--ag-line);outline:1px dotted var(--ag-strong);outline-offset:-5px;box-shadow:4px 4px 0 var(--ag-line),5px 5px 7px var(--ag-fine);color:var(--ag-text)}
 .ana-gen .ag-instructions>.material-symbols-outlined{font-size:22px;color:var(--ag-euca);flex:none}
 .ana-gen .ag-instructions strong{font:500 14px/1.4 var(--font-title);color:var(--ag-title)}
 .ana-gen[data-generator] .ag-instructions .ag-intro{max-width:none;margin-top:4px;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important;opacity:1}
-@media(max-width:480px){.ana-gen .ag-header::before{width:32px;left:12px}.ana-gen[data-generator] .ag-instructions{padding:14px}}
+@media(max-width:480px){.ana-gen[data-generator] .ag-instructions{padding:14px}}
 
 /* Botones e iconografía editorial */
 .ana-gen[data-generator] :is(.ag-primary,.ag-secondary,.ag-result-actions button,.ag-mode button){display:inline-flex;align-items:center;justify-content:center;gap:7px;font:700 11px/1.4 var(--font-base)!important;letter-spacing:.04em}
@@ -366,7 +365,8 @@
 .ana-gen [data-action="generate"]::before{content:"auto_awesome"}
 .ana-gen [data-action="reset"]::before{content:"restart_alt"}
 .ana-gen [data-action="copy"]::before{content:"content_copy"}
-.ana-gen[data-generator] .ag-result-actions [data-action="generate"]{background:var(--ag-wine)!important;border-color:var(--ag-wine)!important;color:var(--ag-on)!important;-webkit-text-fill-color:var(--ag-on)!important}
+.ana-gen[data-generator] .ag-result-actions [data-action="generate"]{background-color:color-mix(in srgb,var(--ag-wine) 13%,var(--ag-paper))!important;border-color:color-mix(in srgb,var(--ag-wine) 48%,var(--ag-line))!important;color:var(--ag-text)!important;-webkit-text-fill-color:var(--ag-text)!important}
+.ana-gen[data-generator] .ag-result-actions [data-action="generate"]:not(:disabled):hover{background-color:color-mix(in srgb,var(--ag-wine) 25%,var(--ag-paper))!important;border-color:var(--ag-wine)!important}
 .ana-gen[data-generator] .ag-result h3{font-size:clamp(19px,2.5vw,24px);line-height:1.3}
 .ana-gen[data-generator] .ag-story{font:400 14.3px/1.6 "Brawler Signos","Brawler",serif;text-align:justify}
 .ana-gen .ag-postmark .ag-eyebrow::before{content:"mail";font:400 18px/1 "Material Symbols Outlined";vertical-align:middle;margin-right:7px;color:var(--ag-euca);letter-spacing:normal}

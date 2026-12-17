@@ -735,95 +735,6 @@ body.theme-dark .subforo-layout.escena-img::after {
   margin: 0 0 1.4em;
 }
 
-.ana-post-content blockquote,
-.ana-post-content .quote,
-.ana-post-content .spoiler,
-.ana-post-content dl.codebox {
-  position: relative;
-  margin: 1.6em 0;
-  padding: 22px 24px;
-  border: 1px solid var(--line);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0)),
-    var(--bg-panel);
-  color: var(--text-main);
-  overflow: hidden;
-  isolation: isolate;
-}
-.ana-post-content blockquote::before,
-.ana-post-content .quote::before,
-.ana-post-content .spoiler::before,
-.ana-post-content dl.codebox::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid var(--line-soft);
-  pointer-events: none;
-  z-index: -1;
-}
-.ana-post-content blockquote::after,
-.ana-post-content .quote::after,
-.ana-post-content .spoiler::after,
-.ana-post-content dl.codebox::after {
-  content: "";
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-  width: 74px;
-  height: 74px;
-  background: var(--ana-img-sello) center/contain no-repeat;
-  opacity: 0.16;
-  pointer-events: none;
-  z-index: -1;
-}
-.ana-post-content blockquote cite,
-.ana-post-content .quote cite,
-.ana-post-content .spoiler dt,
-.ana-post-content dl.codebox dt {
-  display: block;
-  margin: 0 0 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line-soft);
-  color: var(--title-color);
-  font-family: var(--font-title);
-  font-size: 10px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.ana-post-content .spoiler_content,
-.ana-post-content dl.codebox dd {
-  margin: 0;
-  padding: 0;
-  color: var(--text-main);
-  font-family: var(--font-base);
-  font-size: 0.95em;
-  line-height: 1.75;
-}
-.ana-post-content code,
-.ana-post-content pre,
-.ana-post-content dl.codebox code {
-  background: color-mix(in srgb, var(--bg-soft) 42%, transparent);
-  color: var(--text-main);
-  font-family: Consolas, Monaco, "Courier New", monospace;
-  font-size: 0.92em;
-}
-.ana-post-content pre,
-.ana-post-content dl.codebox code {
-  display: block;
-  max-height: 360px;
-  padding: 14px;
-  border: 1px solid var(--line-soft);
-  overflow: auto;
-  white-space: pre-wrap;
-}
-.ana-post-content blockquote blockquote,
-.ana-post-content .quote .quote {
-  margin: 1em 0 0;
-  background: color-mix(in srgb, var(--bg-soft) 28%, var(--bg-panel) 72%);
-}
 .ana-edited-message {
   margin-top: 16px;
   color: var(--text-soft);
@@ -1326,14 +1237,6 @@ body.theme-dark .ana-post-foot {
     ),
     var(--bg-panel);
 }
-body.theme-dark .ana-post-content blockquote,
-body.theme-dark .ana-post-content .quote,
-body.theme-dark .ana-post-content .spoiler,
-body.theme-dark .ana-post-content dl.codebox {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0)),
-    var(--bg-panel);
-}
 @media (max-width: 1180px) {
   .ana-post-grid {
     grid-template-columns: minmax(0, 1fr) 340px;
@@ -1689,91 +1592,113 @@ body.theme-dark .ana-topic-button:hover {
 }
 /* =========================================================
    ANAMNESIS · BBCODE EDITORIAL
-   Una sola definición para quote, code y spoiler.
-   Colores y fondos se adaptan con variables del tema.
+   Quote, code, spoiler y hide independientes.
+   No cambiar el HTML ni el comportamiento nativo de Foroactivo.
    ========================================================= */
 .ana-post-content :is(blockquote,.quote,dl.codebox.quote){
-  position:relative;margin:1.6em 0;padding:18px 22px 18px 62px;background:var(--bg-panel-alt);
-  background-image:none;border:1px solid var(--line);border-left:4px solid var(--accent-ink);
-  border-radius:4px;box-shadow:none;color:var(--text-main);font:inherit;line-height:1.7;text-align:left;
+  position:relative;min-width:0;max-width:100%;box-sizing:border-box;
+  margin:1.4em 0;padding:17px 20px 17px 52px;
+  background:var(--bg-panel-alt,var(--bg-panel));background-image:none;
+  border:1px solid var(--line);border-left:3px solid var(--accent-ink);
+  border-radius:2px;box-shadow:none;color:var(--text-main);font:inherit;line-height:1.7;text-align:left;overflow-wrap:anywhere;
 }
-.ana-post-content :is(blockquote,.quote,dl.codebox.quote)::before{content:"“"!important;display:block!important;position:absolute;inset:auto;top:13px;left:18px;right:auto;bottom:auto;width:auto;height:auto;border:0!important;background:none!important;box-shadow:none!important;z-index:1;color:var(--accent-ink);font:400 37px/1 Georgia,serif;pointer-events:none}
+.ana-post-content :is(blockquote,.quote,dl.codebox.quote)::before{content:"“"!important;display:block!important;position:absolute;inset:auto;top:11px;left:15px;width:auto;height:auto;border:0!important;background:none!important;box-shadow:none!important;z-index:1;color:var(--accent-ink);font:400 34px/1 Georgia,serif;pointer-events:none}
 .ana-post-content :is(blockquote,.quote,dl.codebox.quote)::after{content:none;display:none}
-.ana-post-content :is(blockquote,.quote,dl.codebox.quote) :is(cite,.quote-title,dt){
-  display:block;margin:0 0 12px;padding:0 0 10px;border:0;border-bottom:1px solid var(--line);
+.ana-post-content :is(blockquote,.quote,dl.codebox.quote)>:is(cite,.quote-title,dt){
+  display:block;margin:0 0 11px;padding:0 0 9px;border:0;border-bottom:1px solid var(--line);
   background:none;color:var(--accent-ink);font:600 12px/1.5 var(--font-title);
   letter-spacing:.06em;text-transform:none;
 }
 .ana-post-content dl.codebox.quote>dd{margin:0;padding:0;overflow:visible;color:var(--text-main);font:inherit}
 .ana-post-content :is(blockquote,.quote,dl.codebox.quote) p:last-child{margin-bottom:0}
+.ana-post-content :is(blockquote,.quote,dl.codebox.quote) :is(blockquote,.quote,dl.codebox.quote){margin:12px 0 0;background:var(--bg-panel)}
 
-/* Código: un solo contenedor, encabezado y superficie legible. */
-.ana-post-content dl.codebox:not(.quote):not(.spoiler){
-  position:relative;margin:1.6em 0;padding:0;border:1px solid var(--line);
-  border-radius:4px;background:var(--bg-panel-alt);background-image:none;
-  box-shadow:none;overflow:hidden;isolation:isolate;
+/* Código: no alcanzar citas, spoilers ni cajas de acceso restringido. */
+.ana-post-content :not(pre)>code{font-family:Consolas,Monaco,"Courier New",monospace;font-size:.92em;color:var(--text-main)}
+.ana-post-content pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-main);font:12px/1.65 Consolas,Monaco,"Courier New",monospace}
+.ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode){
+  position:relative;min-width:0;max-width:100%;box-sizing:border-box;margin:1.4em 0;padding:0;border:1px solid var(--line);
+  border-radius:2px;background:var(--bg-panel-alt,var(--bg-panel));background-image:none;
+  box-shadow:none;overflow:hidden;
 }
-.ana-post-content dl.codebox:not(.quote):not(.spoiler)::before,
-.ana-post-content dl.codebox:not(.quote):not(.spoiler)::after{content:none;display:none}
-.ana-post-content dl.codebox:not(.quote):not(.spoiler)>dt{
-  position:relative;display:flex;align-items:center;min-height:46px;margin:0;padding:12px 48px 12px 16px;border:0;border-bottom:1px solid var(--line);
+.ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode)::before,
+.ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode)::after{content:none;display:none}
+.ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode)>dt{
+  position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:40px;box-sizing:border-box;margin:0;padding:9px 42px 9px 15px;border:0;border-bottom:1px solid var(--line);
   background:var(--bg-soft);color:var(--accent-ink);font:600 12px/1.5 var(--font-title);
   letter-spacing:.06em;text-transform:none;
 }
-.ana-post-content dl.codebox:not(.quote):not(.spoiler)>dt::after{content:"code";position:absolute;right:15px;top:50%;transform:translateY(-50%);font:400 20px/1 "Material Symbols Outlined";letter-spacing:normal;color:var(--accent-ink);opacity:.85;pointer-events:none}
-.ana-post-content dl.codebox:not(.quote):not(.spoiler)>dd{
-  margin:0;padding:16px 18px;background:transparent;border:0;overflow-x:auto;
-  color:var(--text-main);font:12px/1.65 Consolas,Monaco,monospace;text-align:left;
+.ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode)>dt::after{content:"code";position:absolute;right:13px;top:50%;transform:translateY(-50%);font:400 19px/1 "Material Symbols Outlined";letter-spacing:normal;color:var(--accent-ink);opacity:.85;pointer-events:none}
+.ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode)>dd{
+  margin:0;padding:0;background:transparent;border:0;overflow-x:auto;
+  color:var(--text-main);font:12px/1.65 Consolas,Monaco,"Courier New",monospace;text-align:left;
 }
-.ana-post-content dl.codebox:not(.quote):not(.spoiler) :is(code,pre){
-  color:inherit;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;
+.ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode) :is(code,pre){
+  display:block;box-sizing:border-box;min-width:0;max-width:100%;max-height:360px;margin:0;padding:14px 16px;border:0;background:none;box-shadow:none;color:inherit;font:inherit;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;text-align:left;
 }
+.ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode) pre code{padding:0;max-height:none;overflow:visible}
 
-/* Spoiler: respetar el texto y el comportamiento nativo del encabezado. */
-.ana-post-content dl.codebox.spoiler{
-  display:block;position:relative;width:100%;margin:1.4em 0;padding:0;
-  border:1px solid var(--line)!important;border-radius:4px;
-  background:var(--bg-panel-alt)!important;background-image:none!important;
+/* Spoiler: el texto real del dt permanece visible, sin etiquetas artificiales. */
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler{
+  display:block;position:relative;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:1.4em 0;padding:0!important;
+  border:1px solid var(--line)!important;border-radius:2px;
+  background:var(--bg-panel-alt,var(--bg-panel))!important;background-image:none!important;
   box-shadow:none!important;overflow:hidden;color:var(--text-main);
 }
-.ana-post-content dl.codebox.spoiler::before,
-.ana-post-content dl.codebox.spoiler::after{content:none!important;display:none!important}
-.ana-post-content dl.codebox.spoiler>dt{
-  position:relative;display:flex;align-items:center;min-height:48px;margin:0;padding:10px 48px 10px 42px;
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler::before,
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler::after{content:none!important;display:none!important}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt,
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt.spoiler_title{
+  position:relative;display:block!important;box-sizing:border-box;width:100%;min-height:42px;height:auto;margin:0!important;padding:10px 42px 10px 36px!important;
   border:0!important;background:transparent!important;color:var(--accent-ink)!important;
-  font:600 12px/1.5 var(--font-title)!important;letter-spacing:.06em;
-  text-align:left;text-transform:none;cursor:pointer;box-shadow:none!important;
+  font:600 12px/1.6 var(--font-title)!important;letter-spacing:.06em!important;
+  text-align:left!important;text-transform:none!important;cursor:pointer;box-shadow:none!important;overflow-wrap:anywhere;
 }
-.ana-post-content dl.codebox.spoiler>dt>*{
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt :is(span,strong,b,a){
   display:inline!important;visibility:visible!important;color:inherit!important;font:inherit!important;
 }
-.ana-post-content dl.codebox.spoiler>dt::before{
-  content:"›"!important;position:absolute;top:calc(50% - 2px);left:17px;display:block!important;
-  transform:translateY(-50%);color:var(--accent-ink)!important;
-  font:400 24px/1 Georgia,serif;letter-spacing:0;pointer-events:none;
+/* Neutralizar el contenido generado por la regla antigua con data-spoiler-label. */
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt::before,
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt.spoiler_title::before{
+  content:"›"!important;position:absolute!important;inset:auto!important;top:50%!important;left:13px!important;display:block!important;
+  width:auto!important;height:auto!important;transform:translateY(-50%)!important;color:var(--accent-ink)!important;
+  background:none!important;border:0!important;box-shadow:none!important;font:400 23px/1 Georgia,serif!important;letter-spacing:0!important;pointer-events:none;
 }
-body .postbody .content dl.codebox.spoiler>dt::after,
-body .ana-post-content dl.codebox.spoiler>dt::after{content:"visibility_off"!important;position:absolute!important;right:15px!important;top:50%!important;display:block!important;visibility:visible!important;width:auto!important;height:auto!important;transform:translateY(-50%)!important;font:400 19px/1 "Material Symbols Outlined"!important;letter-spacing:normal!important;color:var(--accent-ink)!important;opacity:.85!important;pointer-events:none!important}
-.ana-post-content dl.codebox.spoiler>dt:hover{background:color-mix(in srgb,var(--accent-ink) 5%,transparent)!important}
-.ana-post-content dl.codebox.spoiler>dt:focus-visible{outline:2px solid var(--accent-ink);outline-offset:-3px}
-.ana-post-content dl.codebox.spoiler>dd{
-  margin:0;padding:0!important;border:0!important;background:transparent!important;
-  box-shadow:none!important;
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt::after,
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt.spoiler_title::after{content:"visibility_off"!important;position:absolute!important;inset:auto!important;right:13px!important;top:50%!important;display:block!important;visibility:visible!important;width:auto!important;height:auto!important;transform:translateY(-50%)!important;font:400 19px/1 "Material Symbols Outlined"!important;letter-spacing:normal!important;color:var(--accent-ink)!important;opacity:.85!important;pointer-events:none!important;background:none!important;border:0!important}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt :is(span,strong,b,a)::before,
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt :is(span,strong,b,a)::after{content:none!important;display:none!important}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt:hover{background:color-mix(in srgb,var(--accent-ink) 5%,transparent)!important}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt:focus-visible{outline:2px solid var(--accent-ink);outline-offset:-3px}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dd{
+  margin:0!important;padding:0!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;min-height:0!important;
 }
-.ana-post-content dl.codebox.spoiler :is(.spoiler_content,.spoiler-content){
-  margin:0;padding:16px 20px;border:0!important;border-top:0!important;
-  background:transparent;color:var(--text-main);font:inherit;line-height:1.7;text-align:left;
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dd>:is(.spoiler_content,.spoiler-content){
+  box-sizing:border-box;margin:0!important;padding:0 16px!important;border:0!important;
+  background:transparent!important;color:var(--text-main);font:inherit;line-height:1.7;text-align:left;overflow-wrap:anywhere;
 }
-.ana-post-content dl.codebox.spoiler :is(.spoiler_content,.spoiler-content) p:last-child{margin-bottom:0}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dd>:is(.spoiler_content,.spoiler-content):not(.spoiler_closed):not([hidden]){padding:12px 16px 16px!important;border-top:1px solid var(--line)!important}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dd>:is(.spoiler_content,.spoiler-content).spoiler_closed{margin:0!important;padding:0!important;border:0!important}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dd>:is(.spoiler_content,.spoiler-content) p:last-child{margin-bottom:0}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler:has(>dd>.spoiler_content:not(.spoiler_closed):not([hidden]))>dt::before{content:"⌄"!important}
+body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler:has(>dd>.spoiler_content:not(.spoiler_closed):not([hidden]))>dt::after{content:"visibility"!important}
 
-/* Solo ajustes de escala móvil; no duplicar la paleta para modo oscuro. */
-@media(max-width:600px){
-  .ana-post-content :is(blockquote,.quote,dl.codebox.quote){padding:14px 16px}
-  .ana-post-content dl.codebox:not(.quote):not(.spoiler)>dd{padding:12px 14px}
-  .ana-post-content dl.codebox.spoiler>dt{padding:12px 12px 12px 36px}
-  .ana-post-content dl.codebox.spoiler>dt::before{left:12px}
-  .ana-post-content dl.codebox.spoiler :is(.spoiler_content,.spoiler-content){padding:13px 15px}
+/* Hide: respetar el acceso que concede Foroactivo. Sin cambiar display ni visibility. */
+.ana-post-content dl.codebox:is(.hide,.hidecode){
+  margin:1.4em 0;max-width:100%;padding:0;box-sizing:border-box;background:var(--bg-panel-alt,var(--bg-panel));border:1px solid var(--line);border-left:3px solid var(--accent-warm);border-radius:2px;box-shadow:none;color:var(--text-main);
 }
+.ana-post-content dl.codebox:is(.hide,.hidecode)>dt{margin:0;padding:9px 14px;background:var(--bg-soft);border:0;border-bottom:1px solid var(--line);color:var(--accent-warm);font:600 12px/1.5 var(--font-title)}
+.ana-post-content dl.codebox:is(.hide,.hidecode)>dd{margin:0;padding:12px 15px;border:0;background:none;color:var(--text-main);font:inherit}
+.ana-post-content .hidecode:not(dl){max-width:100%;box-sizing:border-box;color:var(--text-main);font:inherit;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .ana-post-content :is(blockquote,.quote,dl.codebox.quote){padding:14px 14px 14px 36px}
+  .ana-post-content :is(blockquote,.quote,dl.codebox.quote)::before{left:10px;font-size:27px}
+  .ana-post-content dl.codebox:not(.quote):not(.spoiler):not(.hide):not(.hidecode) :is(code,pre){padding:11px 12px}
+  body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt{padding:9px 36px 9px 30px!important}
+  body :is(.ana-post-content,.postbody .content) dl.codebox.spoiler>dt::before{left:10px!important}
+}
+
 .ana-topic-end {
   position: relative;
   margin: 28px 0;

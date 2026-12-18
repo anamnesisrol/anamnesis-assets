@@ -648,26 +648,18 @@
 .atb-rules .atb-closing{margin-top:22px;padding:18px 22px;background:linear-gradient(to right,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/25px 25px,linear-gradient(to bottom,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/25px 25px,var(--accent-sage);border:1px solid var(--line);color:#fffdf8;font:400 19px/1.5 var(--font-note);text-align:center}
 @container(max-width:420px){.atb-rule-block{padding-left:39px}.atb-rule-block::before{width:29px;height:32px;font-size:20px}.atb-rule-title{font-size:14px}.atb-rule-text,.atb-rule-warning{font-size:13px;text-align:left}}
 /* - - - - - - - - - - T A B L I L L A S   /   R E G I S T R O S - - - - - - - - - - */
-.atb-register .atb-frame { grid-template-columns: 34px minmax(0,1fr); }
-.atb-register .atb-side { border-right: 2px solid var(--line-strong); background: linear-gradient(180deg,rgba(255,255,255,.16),transparent 52%),var(--bg-panel-alt); }
-.atb-register .atb-main { padding: 36px; container-type: inline-size; }
-.atb-register .atb-callout { margin-bottom: 20px; }
-/* - - - - - - - - - - T A B L I L L A S   /   R E G I S T R O S   -   C A B E C E R A - - - - - - - - - - */
-.atb-register .atb-head {
-  grid-template-columns: 62px 1px minmax(0,1fr);
-  gap: 18px;
-  min-height: 110px;
-  margin: 0 0 22px;
-  padding: 6px 0 16px;
-}
-.atb-register .atb-head::before {
-  width: 76px;
-  height: 76px;
-  background: var(--ana-img-sello) center / contain no-repeat;
-  opacity: .42;
-}
-.atb-register .atb-head::after { height: 76px; }
-.atb-register .atb-title { font-size: clamp(24px,3vw,37px); letter-spacing: .13em; }
+.atb-register{font-weight:400}
+.atb-register .atb-frame{grid-template-columns:minmax(0,1fr);background:var(--bg-panel);box-shadow:4px 4px 0 var(--line),var(--shadow-soft)}
+.atb-register .atb-frame::before{display:none}
+.atb-register .atb-side{display:none}
+.atb-register .atb-main{min-width:0;padding:30px 34px;container-type:inline-size;background:var(--bg-panel)}
+.atb-register .atb-main .atb-head{display:block;position:relative;isolation:isolate;min-height:104px;margin:0 0 23px;padding:24px 26px;background:linear-gradient(to right,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/25px 25px,linear-gradient(to bottom,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/25px 25px,var(--accent-sage);border:1px solid var(--line);box-shadow:4px 4px 0 var(--line),var(--shadow-soft);text-align:left}
+.atb-register .atb-main .atb-head::before{content:"";display:block;position:absolute;inset:7px;width:auto;height:auto;margin:0;background:none;border:1px solid rgba(255,255,255,.24);opacity:1;pointer-events:none}
+.atb-register .atb-main .atb-head::after{display:none}
+.atb-register .atb-main .atb-head .atb-kicker{display:block;font:500 10px/1.5 var(--font-base);letter-spacing:.17em;color:#fffdf8;text-transform:uppercase;margin:0;text-align:left}
+.atb-register .atb-main .atb-head .atb-title{font:400 clamp(23px,4.5cqi,30px)/1.2 var(--font-title);letter-spacing:.07em;color:#fffdf8;text-transform:uppercase;margin:6px 0 0;text-align:left;overflow-wrap:anywhere}
+.atb-register .atb-callout{margin:0 0 24px;padding:15px 18px;background:color-mix(in srgb,var(--accent-warm) 10%,var(--bg-panel));border:1px dotted var(--line-strong);border-left:3px solid var(--accent-rose);font:400 13px/1.75 var(--font-base);color:var(--text-main);text-align:left}
+.atb-register .atb-callout :is(b,strong){font-weight:600}
 /* - - - - - - - - - - T A B L I L L A S   /   R E G I S T R O S   -   B L O Q U E S - - - - - - - - - - */
 .atb-fc-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .atb-fc-group {
@@ -746,28 +738,31 @@
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-/* - - - - - - - - - - T A B L I L L A S   /   R E G I S T R O S   -   R E S P O N S I V E - - - - - - - - - - */
-@media (max-width:760px) {
- .atb-register .atb-frame { grid-template-columns:6px minmax(0,1fr); }
- .atb-register .atb-main { padding:22px 14px; }
+/* Registro compacto: misma estructura de datos, contenedores editoriales. */
+.atb-register .atb-fc-list{display:block;min-width:0;font-size:0;line-height:0}
+.atb-register .atb-fc-group{display:block;position:relative;min-width:0;min-height:0;background:var(--bg-main);border:1px solid var(--line);box-shadow:2px 2px 0 var(--line-soft);overflow:hidden}
+.atb-register .atb-fc-group+.atb-fc-group{margin-top:16px}
+.atb-register .atb-fc-group::after{display:none}
+.atb-register .atb-fc-letter{display:flex;align-items:center;justify-content:flex-start;min-height:0;padding:12px 16px;border-left:3px solid var(--accent-rose);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--accent-warm) 11%,var(--bg-panel));color:var(--accent-warm);font:400 15px/1.4 var(--font-title);letter-spacing:.12em;text-align:left}
+.atb-register .atb-fc-box{display:block;min-width:0;max-height:none;overflow:visible;background:var(--bg-main);padding:4px 14px}
+.atb-register .atb-fc-item{grid-template-columns:8px minmax(0,1fr) minmax(0,1fr);gap:8px;padding:9px 5px;line-height:1.4;border:0;border-bottom:1px solid var(--line-soft);background:transparent}
+.atb-register .atb-fc-item:last-child{border-bottom:0}
+.atb-register .atb-fc-arrow{display:none}
+.atb-register .atb-fc-name{grid-column:2;grid-row:1}
+.atb-register .atb-fc-user{grid-column:3;grid-row:1}
+.atb-register :is(.atb-fc-name,.atb-fc-user){text-align:left;word-break:normal;overflow-wrap:anywhere;hyphens:none}
+.atb-register :is(.atb-fc-list,.atb-fc-group,.atb-fc-box)>br{display:none}
+@container(max-width:420px){
+ .atb-register .atb-main .atb-head{padding:18px 16px;min-height:0}
+ .atb-register .atb-main .atb-head .atb-title{font-size:22px}
+ .atb-register .atb-fc-letter{font-size:13px;padding:10px 12px}
+ .atb-register .atb-fc-box{padding:3px 9px}
 }
-/* Registro compacto: PB y personaje comparten fila mientras haya espacio. */
-.atb-register :is(.atb-head,.atb-title,.atb-kicker,.atb-intro,.atb-callout) { text-align:left; }
-.atb-register .atb-fc-list { gap:10px; }
-.atb-register .atb-fc-group { grid-template-columns:minmax(0,1fr); min-height:0; }
-.atb-register .atb-fc-group::after { display:none; }
-.atb-register .atb-fc-letter { justify-content:flex-start; min-height:0; padding:8px 12px; font-size:12px; background:var(--accent-sage); }
-.atb-register .atb-fc-box { max-height:none; overflow:visible; }
-.atb-register .atb-fc-item { grid-template-columns:8px minmax(0,1fr) minmax(0,1fr); gap:8px; padding:7px 12px; line-height:1.4; border:0; border-bottom:1px solid var(--line-soft); }
-.atb-register .atb-fc-item:last-child { border-bottom:0; }
-.atb-register .atb-fc-arrow { display:none; }
-.atb-register .atb-fc-name { grid-column:2; grid-row:1; }
-.atb-register .atb-fc-user { grid-column:3; grid-row:1; }
-.atb-register :is(.atb-fc-name,.atb-fc-user) { text-align:left; word-break:normal; overflow-wrap:anywhere; hyphens:none; }
-@container (max-width:260px) {
- .atb-register .atb-fc-item { grid-template-columns:8px minmax(0,1fr); gap:2px 7px; padding:6px 10px; }
- .atb-register .atb-fc-user { grid-column:2; grid-row:2; }
+@container(max-width:260px){
+ .atb-register .atb-fc-item{grid-template-columns:8px minmax(0,1fr);gap:2px 7px;padding:8px 3px}
+ .atb-register .atb-fc-user{grid-column:2;grid-row:2}
 }
+@media(max-width:620px){.atb-register .atb-main{padding:18px 14px}}
 /* - - - - - - - - - - T A B L I L L A S   /   N O T A   D E   S T A F F - - - - - - - - - - */
 .atb-note-body{position:relative;margin:0 0 16px;color:var(--text-main);font:400 14px/1.85 var(--font-base);text-align:justify}
 .atb-note-list{display:grid;gap:7px;margin:16px 0 20px}
@@ -6658,25 +6653,25 @@ body:not(.theme-dark) .am-phone-shell::before{
    El adorno pasa arriba para que no reste ancho al título.
    La especificidad cubre las variantes sin alterar escritorio. */
 @media (max-width: 600px) {
-  .atb:not(.atb-community) .atb-main .atb-head {
+  .atb:not(.atb-community,.atb-register) .atb-main .atb-head {
     display: block;
     min-height: 0;
     text-align: left;
   }
-  .atb:not(.atb-community) .atb-main .atb-head::before {
+  .atb:not(.atb-community,.atb-register) .atb-main .atb-head::before {
     width: 42px;
     height: 52px;
     margin-bottom: 12px;
   }
-  .atb:not(.atb-community) .atb-main .atb-head::after {
+  .atb:not(.atb-community,.atb-register) .atb-main .atb-head::after {
     display: none;
   }
-  .atb:not(.atb-community) .atb-head .atb-kicker {
+  .atb:not(.atb-community,.atb-register) .atb-head .atb-kicker {
     margin: 0 0 12px;
     font-size: 19px;
     line-height: 1.3;
   }
-  .atb:not(.atb-community) .atb-head .atb-title {
+  .atb:not(.atb-community,.atb-register) .atb-head .atb-title {
     min-width: 0;
     font-size: 22px;
     line-height: 1.2;
@@ -6696,30 +6691,21 @@ body:not(.theme-dark) .am-phone-shell::before{
 
 
 
-/* Ignorar saltos del editor entre grupos y entradas del registro. */
-.atb-register :is(.atb-fc-list,.atb-fc-group,.atb-fc-box) {
-  display:block;
-  font-size:0;
-  line-height:0;
-}
-.atb-register .atb-fc-group + .atb-fc-group { margin-top:10px; }
-.atb-register :is(.atb-fc-list,.atb-fc-group,.atb-fc-box) > br { display:none; }
-
 /* Encabezados administrativos: escala según el espacio del mensaje. */
 @container (max-width:420px) {
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head { display:block; }
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head::before { width:42px; height:52px; margin-bottom:10px; }
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head::after { display:none; }
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-kicker { margin-bottom:6px; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head { display:block; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head::before { width:42px; height:52px; margin-bottom:10px; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head::after { display:none; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head .atb-kicker { margin-bottom:6px; }
 }
 .atb .atb-main, .fxa-accepted .fxa-main { container-type:inline-size; }
-.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head {
+.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head {
   min-height:0;
   row-gap:6px;
   margin-bottom:20px;
   text-align:left;
 }
-.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-title {
+.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head .atb-title {
   min-width:0;
   font-size:28px;
   font-size:clamp(20px,4.5cqi,28px);
@@ -6731,7 +6717,7 @@ body:not(.theme-dark) .am-phone-shell::before{
   overflow-wrap:anywhere;
   word-break:normal;
 }
-.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-kicker {
+.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head .atb-kicker {
   font-size:21px;
   line-height:1.25;
   text-align:left;
@@ -6739,8 +6725,8 @@ body:not(.theme-dark) .am-phone-shell::before{
   margin-bottom:0;
 }
 @media (max-width:600px) {
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-title { font-size:20px; letter-spacing:.045em; }
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-kicker { font-size:18px; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head .atb-title { font-size:20px; letter-spacing:.045em; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community,.atb-register) .atb-main .atb-head .atb-kicker { font-size:18px; }
 }
 
 /* Fondos personalizados de pantalla y chat. */
@@ -6821,7 +6807,7 @@ body.theme-dark .atb-groups .atb-side{background:var(--bg-panel-alt)!important;}
 body.theme-dark .atb-groups .atb-group-card::before{background:var(--atb-group-color)!important;}
 body.theme-dark .atb-rules .atb-side{background:var(--bg-panel-alt)!important;}
 body.theme-dark .atb-register .atb-side{background:var(--bg-panel-alt)!important;}
-body.theme-dark .atb-fc-letter{background:var(--bg-panel)!important;}
+body.theme-dark .atb-fc-letter:not(.atb-register .atb-fc-letter){background:var(--bg-panel)!important;}
 body.theme-dark .atb-staff-note .atb-side{background:var(--bg-panel-alt)!important;}
 body.theme-dark .atb-tutorial .atb-side{background:var(--bg-panel-alt)!important;}
 

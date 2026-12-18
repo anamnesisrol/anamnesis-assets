@@ -1547,7 +1547,7 @@ body.theme-dark .ana-topic-hero-inner {
   }
 }
 .ana-post-content {
-  padding: 5% 10%;
+  padding: 5% max(0px, calc(10% - 6px));
   color: var(--text-main);
   font-size: 1.14em !important;
   line-height: 1.5 !important;

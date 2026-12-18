@@ -239,6 +239,40 @@
   .atb-num { font-size: 25px; }
 }
 /* - - - - - - - - - - T A B L I L L A S   /   G U Í A   D E   R U T A - - - - - - - - - - */
+/* ANAMNESIS · Comunidad, guía administrativa */
+.atb-community,.atb-community *{box-sizing:border-box}
+.atb-community{width:100%;max-width:1040px;margin:30px auto;font:400 14px/1.78 var(--font-base);color:var(--text-main)}
+.atb-community .atb-frame{display:grid;grid-template-columns:minmax(0,1fr);position:relative;overflow:hidden;background:var(--bg-panel);border:1px solid var(--line);box-shadow:4px 4px 0 var(--line),var(--shadow-soft)}
+.atb-community .atb-frame::before{display:none}
+.atb-community .atb-side{display:none}
+.atb-community .atb-main{min-width:0;padding:30px 34px;container-type:inline-size;background:var(--bg-panel)}
+.atb-community .atb-main .atb-head{display:block;position:relative;isolation:isolate;min-height:104px;margin:0 0 23px;padding:24px 26px;background:linear-gradient(to right,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/25px 25px,linear-gradient(to bottom,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/25px 25px,var(--accent-sage);border:1px solid var(--line);box-shadow:4px 4px 0 var(--line),var(--shadow-soft);text-align:left}
+.atb-community .atb-main .atb-head::before{content:"";display:block;position:absolute;inset:7px;width:auto;height:auto;margin:0;border:1px solid rgba(255,255,255,.24);background:none;opacity:1;pointer-events:none}
+.atb-community .atb-main .atb-head::after{display:none}
+.atb-community .atb-main .atb-head .atb-kicker{display:block;font:500 10px/1.5 var(--font-base);letter-spacing:.17em;color:#fffdf8;text-transform:uppercase;margin:0;text-align:left}
+.atb-community .atb-main .atb-head .atb-title{font:400 clamp(23px,4.5cqi,30px)/1.2 var(--font-title);letter-spacing:.07em;color:#fffdf8;text-transform:uppercase;margin:6px 0 0;text-align:left;overflow-wrap:anywhere}
+.atb-community .atb-intro,.atb-community .atb-text{font:400 14px/1.82 var(--font-base);text-align:justify;color:var(--text-main);margin:0 0 14px}
+.atb-community .atb-callout{margin:20px 0;padding:15px 18px;background:color-mix(in srgb,var(--accent-warm) 10%,var(--bg-panel));border:1px dotted var(--line-strong);border-left:3px solid var(--accent-rose);font:400 13px/1.75 var(--font-base);color:var(--text-main)}
+.atb-community a{color:var(--accent-ink);font-weight:600}
+.atb-community a:hover{color:var(--accent-warm)}
+.atb-community .atb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.atb-community .atb-card{min-width:0;height:auto;display:flex;position:relative;padding:19px;background:var(--bg-main);border:1px solid var(--line);box-shadow:2px 2px 0 var(--line-soft);overflow:visible}
+.atb-community .atb-card::after{display:none}
+.atb-community .atb-card-body{min-width:0;display:flex;flex:1;flex-direction:column;max-height:none;overflow:visible;padding:0}
+.atb-community .atb-card-head{display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.atb-community .atb-num{flex:0 0 43px;width:43px;height:40px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent-rose) 21%,var(--bg-panel));border:1px solid color-mix(in srgb,var(--accent-rose) 55%,var(--line));font:400 24px/1 var(--font-note);color:var(--text-main);transform:rotate(-3deg)}
+.atb-community .atb-subtitle{display:block;min-width:0;color:var(--accent-warm);font:400 15px/1.45 var(--font-title);letter-spacing:.035em;text-transform:uppercase;overflow-wrap:anywhere}
+.atb-community .atb-note{margin-top:auto;padding:12px 14px;background:color-mix(in srgb,var(--accent-warm) 8%,var(--bg-panel));border:1px dotted var(--line-strong);border-left:2px solid var(--accent-warm);color:var(--text-main);font:400 13px/1.65 var(--font-base)}
+.atb-community-box{margin:24px 0;background:var(--bg-panel);border:1px solid var(--line);box-shadow:2px 2px 0 var(--line-soft)}
+.atb-community-box-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--accent-warm) 10%,var(--bg-panel));color:var(--accent-warm);font:400 16px/1.4 var(--font-title);letter-spacing:.06em;text-transform:uppercase}
+.atb-community-box-head .material-symbols-outlined{font:400 25px/1 "Material Symbols Outlined",sans-serif;color:var(--accent-rose)}
+.atb-community-box-body{padding:18px 20px;font:400 14px/1.82 var(--font-base);text-align:justify}
+.atb-community-box-body>div+div{margin-top:14px}
+.atb-community .atb-closing{padding:18px 22px;margin-top:22px;background:linear-gradient(to right,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/25px 25px,linear-gradient(to bottom,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/25px 25px,var(--accent-sage);border:1px solid var(--line);color:#fffdf8;font:400 19px/1.5 var(--font-note);text-align:center}
+@container(max-width:620px){.atb-community .atb-grid{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:420px){.atb-community .atb-main .atb-head{padding:18px 16px;min-height:0}.atb-community .atb-main .atb-head .atb-title{font-size:22px}.atb-community .atb-intro,.atb-community .atb-text,.atb-community-box-body{font-size:13px;text-align:left}.atb-community .atb-card{padding:15px}.atb-community .atb-subtitle{font-size:14px}.atb-community .atb-closing{font-size:17px}}
+@media(max-width:620px){.atb-community .atb-main{padding:18px 14px}}
+
 /* ANAMNESIS · Administrativas cartográficas */
 :is(.atb-rules,.atb-route,.atb-staff-note){font-weight:400}
 :is(.atb-rules,.atb-route,.atb-staff-note) .atb-frame{grid-template-columns:minmax(0,1fr);box-shadow:4px 4px 0 var(--line),var(--shadow-soft)}
@@ -6624,25 +6658,25 @@ body:not(.theme-dark) .am-phone-shell::before{
    El adorno pasa arriba para que no reste ancho al título.
    La especificidad cubre las variantes sin alterar escritorio. */
 @media (max-width: 600px) {
-  .atb .atb-main .atb-head {
+  .atb:not(.atb-community) .atb-main .atb-head {
     display: block;
     min-height: 0;
     text-align: left;
   }
-  .atb .atb-main .atb-head::before {
+  .atb:not(.atb-community) .atb-main .atb-head::before {
     width: 42px;
     height: 52px;
     margin-bottom: 12px;
   }
-  .atb .atb-main .atb-head::after {
+  .atb:not(.atb-community) .atb-main .atb-head::after {
     display: none;
   }
-  .atb .atb-head .atb-kicker {
+  .atb:not(.atb-community) .atb-head .atb-kicker {
     margin: 0 0 12px;
     font-size: 19px;
     line-height: 1.3;
   }
-  .atb .atb-head .atb-title {
+  .atb:not(.atb-community) .atb-head .atb-title {
     min-width: 0;
     font-size: 22px;
     line-height: 1.2;
@@ -6673,19 +6707,19 @@ body:not(.theme-dark) .am-phone-shell::before{
 
 /* Encabezados administrativos: escala según el espacio del mensaje. */
 @container (max-width:420px) {
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head { display:block; }
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head::before { width:42px; height:52px; margin-bottom:10px; }
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head::after { display:none; }
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head .atb-kicker { margin-bottom:6px; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head { display:block; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head::before { width:42px; height:52px; margin-bottom:10px; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head::after { display:none; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-kicker { margin-bottom:6px; }
 }
 .atb .atb-main, .fxa-accepted .fxa-main { container-type:inline-size; }
-.atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head {
+.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head {
   min-height:0;
   row-gap:6px;
   margin-bottom:20px;
   text-align:left;
 }
-.atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head .atb-title {
+.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-title {
   min-width:0;
   font-size:28px;
   font-size:clamp(20px,4.5cqi,28px);
@@ -6697,7 +6731,7 @@ body:not(.theme-dark) .am-phone-shell::before{
   overflow-wrap:anywhere;
   word-break:normal;
 }
-.atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head .atb-kicker {
+.atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-kicker {
   font-size:21px;
   line-height:1.25;
   text-align:left;
@@ -6705,8 +6739,8 @@ body:not(.theme-dark) .am-phone-shell::before{
   margin-bottom:0;
 }
 @media (max-width:600px) {
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head .atb-title { font-size:20px; letter-spacing:.045em; }
-  .atb:not(.atb-rules,.atb-route,.atb-staff-note) .atb-main .atb-head .atb-kicker { font-size:18px; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-title { font-size:20px; letter-spacing:.045em; }
+  .atb:not(.atb-rules,.atb-route,.atb-staff-note,.atb-community) .atb-main .atb-head .atb-kicker { font-size:18px; }
 }
 
 /* Fondos personalizados de pantalla y chat. */

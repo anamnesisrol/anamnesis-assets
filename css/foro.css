@@ -711,8 +711,10 @@ body.theme-dark .subforo-layout.escena-img::after {
   font-size: 1.05em;
   line-height: 1.95;
 }
+.ana-viewtopic .ana-post-content .ana-post-message {
+  max-width: min(100%, 772px);
+}
 .ana-post-message {
-  max-width: 760px;
   margin: 0 auto;
   padding: 0;
   color: var(--text-main);
@@ -1546,8 +1548,10 @@ body.theme-dark .ana-topic-hero-inner {
     white-space: normal;
   }
 }
-.ana-post-content {
+.ana-viewtopic .ana-post-content {
   padding: 5% max(0px, calc(10% - 6px));
+}
+.ana-post-content {
   color: var(--text-main);
   font-size: 1.14em !important;
   line-height: 1.5 !important;

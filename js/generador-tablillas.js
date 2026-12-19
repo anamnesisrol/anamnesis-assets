@@ -2851,22 +2851,28 @@
     );
   }
 
-  function copyOutput() {
+  async function copyOutput() {
     if (!output) return;
 
-    output.focus();
-    output.select();
-
-    try {
-      document.execCommand('copy');
-      window.alert(
-        'Código copiado.'
-      );
-    } catch (error) {
-      window.alert(
-        'Selecciona el código y cópialo manualmente.'
-      );
+    var copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(output.value);
+        copied = true;
+      } catch (error) {}
     }
+
+    if (!copied) {
+      output.focus();
+      output.select();
+      try {
+        copied = document.execCommand('copy') === true;
+      } catch (error) {}
+    }
+
+    window.alert(copied
+      ? 'Código copiado.'
+      : 'Selecciona el código y cópialo manualmente.');
   }
 
   function handleClick(event) {

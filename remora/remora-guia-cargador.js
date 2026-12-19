@@ -14,7 +14,8 @@
   }
 
   function resolveGuideTabId(hash, validIds) {
-    var requested = decodeURIComponent(String(hash || '').replace(/^#/, ''));
+    var requested = String(hash || '').replace(/^#/, '');
+    try { requested = decodeURIComponent(requested); } catch (error) { requested = ''; }
     return validIds.indexOf(requested) !== -1 ? requested : (validIds[0] || 'descubre');
   }
 

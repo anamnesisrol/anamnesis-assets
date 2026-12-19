@@ -2539,6 +2539,10 @@ body .ana-forum-category .ana-cat-banner .ana-cat-script{position:relative!impor
 body .ana-forum-category .ana-cat-banner :is(.ana-cat-script,.ana-cat-script h2,.ana-cat-script a){font-size:23px!important;letter-spacing:.10em!important}
 body .ana-forum-category .ana-cat-banner .ana-cat-subtitle{position:relative!important;inset:auto;font-size:16px!important}
 }
+/* TINTA DE PERSONAJES · MODO OSCURO */
+body.theme-dark :is(#ana-stats .ana-stats-users,.ana-forum-last-author,.ana-latest-stories,.ana-tl) a:is([href^="/u"],[href*="/profile?mode=viewprofile"]){text-shadow:1px 1px 0 var(--bg-body)}
+body.theme-dark .ana-viewtopic .ana-post :is(.ana-post-subject,.ana-post-signature strong){text-shadow:1px 1px 0 var(--bg-body)}
+body.theme-dark .ana-viewtopic .ana-post-message > :is(b,strong),body.theme-dark .ana-viewtopic .ana-post-message > p:not([class]):not([style]) :is(b,strong):not(:where(.am-phone *, .atb *, .ams-scene *, .asp-spotify *, .am-starter-mini *, .expd *, .fxa-accepted *, .stn-note *, .scr-chrono *, .sbu-baul *, .sbt-plot *, .sbp-search *, .stb-post *, .stp-post *, .smr-search *, .snr-fragment *)){text-shadow:1px 1px 0 var(--bg-body)}
 /* PAGINACIÓN COMÚN · ANAMNESIS */
 :is(.pagination,.membercards-pages){--ana-page-size:32px;display:block;float:none;clear:both;max-width:100%;margin:20px 0 0;padding:0;border:0;background:transparent;color:var(--text-soft);font-family:var(--font-base);font-size:0;line-height:1;text-align:center}
 :is(.pagination,.membercards-pages) span{display:inline;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;box-shadow:none}

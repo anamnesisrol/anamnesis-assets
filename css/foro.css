@@ -2482,6 +2482,28 @@ body .ana-viewtopic .ana-post .ana-post-signature strong{font-size:24px;line-hei
 body .ana-viewtopic .ana-post-message :is(.ams-player,.asp-spotify-player){display:block;min-width:0;width:100%;max-width:100%;height:auto!important;min-height:0!important}
 body .ana-viewtopic .ana-post-message :is(.ams-player,.asp-spotify-player) iframe,body .ana-viewtopic .ana-post-message iframe[src*="open.spotify.com/embed/"]{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:152px!important;margin:0 auto!important;transform:none!important}
 }
+/* RESPUESTA RÁPIDA Y CONTROLES · TELÉFONOS */
+@media(max-width:560px){
+body .ana-viewtopic .ana-topic-end{margin:20px 0;padding:8px}
+body .ana-viewtopic .ana-topic-end-watch{margin:4px 4px 12px}
+body .ana-viewtopic .ana-topic-end-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+body .ana-viewtopic .ana-topic-end-main{grid-row:1;min-width:0;padding:10px}
+body .ana-viewtopic .ana-topic-end-side{grid-row:2;min-width:0;gap:10px}
+body .ana-viewtopic .ana-topic-end-card{min-height:0;padding:12px}
+body .ana-viewtopic .ana-topic-end-card-head{margin-bottom:8px;padding-bottom:8px}
+body .ana-viewtopic .ana-topic-end-tools .ana-topic-end-card-body{min-height:0;padding-bottom:8px}
+body .ana-viewtopic .ana-topic-end-tools::before{left:auto;right:8px;bottom:4px;width:70px;height:74px;transform:rotate(-12deg);opacity:.20}
+body .ana-viewtopic .ana-topic-end-side .ana-topic-side-tools{margin-top:0}
+body .ana-viewtopic .ana-quick-reply-head{margin-bottom:10px;padding-bottom:9px}
+body .ana-viewtopic .ana-quick-reply-inner .sceditor-toolbar{box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;padding:5px!important}
+body .ana-viewtopic .ana-quick-reply-inner .sceditor-group{display:inline-flex;flex-wrap:wrap;max-width:100%;float:none;margin:1px!important;padding:0 2px 0 0!important}
+body .ana-viewtopic .ana-quick-reply-inner .sceditor-button{flex:0 0 28px;width:28px!important;height:28px!important}
+body .ana-viewtopic .ana-quick-reply-inner :is(iframe,textarea){box-sizing:border-box;min-height:300px!important;padding:12px!important}
+body .ana-viewtopic .ana-quick-reply-inner :is(.ana-qr-actions,.submit-buttons){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+body .ana-viewtopic .ana-quick-reply-inner :is(div,p,fieldset,td):has(>input[type="submit"][name="preview"]):has(>input[type="submit"][name="post"]){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+body .ana-viewtopic .ana-quick-reply-inner input[type="submit"]{box-sizing:border-box;width:auto!important;min-width:min(100%,132px)!important;max-width:100%;min-height:42px;margin:3px!important;padding:0 10px 0 28px!important;background-position:9px center!important;background-size:14px!important;font-size:10px}
+body .ana-viewtopic .ana-post .ana-field-mensajes :is(span,strong){margin:0;line-height:1.4}
+}
 /* PAGINACIÓN COMÚN · ANAMNESIS */
 :is(.pagination,.membercards-pages){--ana-page-size:32px;display:block;float:none;clear:both;max-width:100%;margin:20px 0 0;padding:0;border:0;background:transparent;color:var(--text-soft);font-family:var(--font-base);font-size:0;line-height:1;text-align:center}
 :is(.pagination,.membercards-pages) span{display:inline;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;box-shadow:none}

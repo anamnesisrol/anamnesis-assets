@@ -4,6 +4,8 @@
   const URL = "https://raw.githubusercontent.com/anamnesisrol/foro-generador-tramas/main/situaciones.json";
   // Fotografías seleccionadas por la administración de ANAMNESIS.
   const placePhotos = {
+  "The Open Door": "https://images.unsplash.com/photo-1526243741027-444d633d7365?auto=format&fit=crop&w=1000&q=82",
+  "El Astillero": "https://images.squarespace-cdn.com/content/v1/5ba2569e9d5abb9a87319e93/1769900754693-C45UFWQRBZITSLA9CTAS/unsplash-image--ofOCf-jen4.jpg",
   "Acuario de Rémora": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1200&q=82",
   "Aeropuerto Internacional de Rémora": "https://images.unsplash.com/photo-1781989302296-805b5a8a2f2e?auto=format&fit=crop&w=1200&q=82",
   "Arcilla & Sal": "https://images.pexels.com/photos/14770810/pexels-photo-14770810.jpeg?auto=compress&cs=tinysrgb&w=1400",

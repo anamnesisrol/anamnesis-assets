@@ -60,6 +60,8 @@ div.award{width:80px !important; height:80px !important;}.prf-awards-grid,#prf-a
 .prf-friends-info button {cursor:pointer;}
 /* Modo oscuro: superficies planas, sin velo luminoso ni tinte ciruela añadido. */
 body.theme-dark .prf-hero {background:var(--bg-panel);}
+body.theme-dark .prf-wrap .prf-name{text-shadow:1px 1px 0 var(--bg-body);}
+body.theme-dark .prf-wrap #prf-awards-target .award_img,body.theme-dark .prf-wrap #prf-awards-target>img{filter:brightness(1.08);}
 body.theme-dark .prf-archive {background:var(--bg-panel-alt);}
 body.theme-dark .prf-content,body.theme-dark .prf-side-card,body.theme-dark .prf-awards-section {background:var(--bg-panel);}
 body.theme-dark .prf-sheet-placeholder {background:var(--bg-panel-alt);}
@@ -253,12 +255,13 @@ body.theme-dark .prf-archive{background:color-mix(in srgb,var(--accent-rose) 21%
 @media(max-width:700px){.prf-main-v27 .prf-bottom-row{grid-template-columns:minmax(0,1fr);}.prf-main-v27 .prf-bottom-row>.prf-correspondence,.prf-main-v27 .prf-bottom-row>.prf-awards-section{min-height:250px;}}
 
 /* V2.13 · Reparaciones visuales tras recuperar el JavaScript */
-body.theme-dark .prf-archive{background:#B1A48F!important;border-color:#9D8D79;color:#302B2B;}
+body.theme-dark .prf-archive{--prf-archive-ink:var(--bg-body);--prf-archive-accent:color-mix(in srgb,var(--bg-body) 75%,var(--accent-sage));background:#B1A48F!important;border-color:#9D8D79;color:var(--prf-archive-ink);}
 
-body.theme-dark .prf-archive-title{color:#3D2831!important;}
-body.theme-dark .prf-archive-link{color:#3D3031!important;border-bottom-color:rgba(65,51,48,.22)!important;}
+body.theme-dark .prf-archive-title{color:var(--prf-archive-ink)!important;}
+body.theme-dark .prf-archive-link{color:var(--prf-archive-ink)!important;border-bottom-color:rgba(65,51,48,.22)!important;}
+body.theme-dark .prf-archive-link:hover{color:var(--prf-archive-ink)!important;text-decoration:underline;text-underline-offset:3px;}
 body.theme-dark .prf-archive-link .material-symbols-outlined,
-body.theme-dark .prf-archive-link::after{color:#68414B!important;}
+body.theme-dark .prf-archive-link::after{color:var(--prf-archive-accent)!important;}
 body.theme-dark .prf-archive::before{background:#DBCFB9!important;border-color:#C7B89F!important;}
 .prf-main-v27 .prf-top-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:16px;}
 .prf-main-v27 .prf-top-row>.prf-biography,
@@ -821,6 +824,7 @@ body.theme-dark .prf-main-v27 #prf-character-sheet .prf-rpg-piece{
 .prf-main-v27 #prf-character-sheet .prf-rpg-piece--curiosities .prf-rpg-piece-title {
   color:var(--accent-sage)!important; /* vino */
 }
+body.theme-dark .prf-main-v27 #prf-character-sheet :is(.prf-rpg-piece--current,.prf-rpg-piece--places,.prf-rpg-piece--curiosities) .prf-rpg-piece-title{color:color-mix(in srgb,var(--accent-sage) 45%,var(--title-color))!important;}
 .prf-main-v27 #prf-character-sheet .prf-rpg-piece--interests .prf-rpg-piece-title,
 .prf-main-v27 #prf-character-sheet .prf-rpg-piece--particularities .prf-rpg-piece-title,
 .prf-main-v27 #prf-character-sheet .prf-rpg-piece--secret .prf-rpg-piece-title {

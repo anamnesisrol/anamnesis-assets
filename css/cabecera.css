@@ -174,24 +174,25 @@ body.theme-dark .theme-dark-label,body:not(.theme-dark) .theme-light-label{displ
 @media (max-width:760px){.ana-topbar-slot.is-ready{height:46px}.ana-topbar.is-integrated{--ana-tb-current:46px}.ana-topbar-inner{width:100%;grid-template-columns:auto minmax(0,1fr) auto auto auto auto;padding:0 14px}.ana-tb-brand{font-size:12px;letter-spacing:.14em}.ana-tb-brand::before{display:none}.ana-tb-user{padding-left:7px}.ana-tb-avatar-btn::after{display:none}.ana-notif-panel{right:-44px;width:min(310px,calc(100vw - 70px))}.ana-notif-panel::before{right:53px}}
 /* CABECERA Y PORTADA · MÓVIL */
 @media(max-width:760px){
-.ana-masthead{grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:90px;padding:16px 20px;text-align:left}
-.ana-masthead::before{inset:8px}
-.ana-brand{min-width:0;gap:4px}
-.ana-logo-text{width:auto;font-size:clamp(21px,4.4vw,32px);letter-spacing:.12em}
-.ana-tagline{font-size:clamp(8px,1.5vw,10px);letter-spacing:.12em;line-height:1.45}
-.ana-masthead-deco{justify-content:flex-end}
-.ana-masthead-deco::before{width:clamp(68px,19vw,112px);height:56px}
-.ana-hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";min-height:0}
-.ana-hero::before{inset:8px}
-.ana-hero::after{display:none}
-.ana-hero .ana-hero-image{grid-area:photo;position:relative;inset:auto;min-height:0;height:clamp(145px,42vw,260px)}
-.ana-hero .ana-hero-image img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:right center;transform:none}
-.ana-hero .ana-hero-copy{grid-area:copy;box-sizing:border-box;width:100%;min-height:0;padding:20px 22px 24px;align-items:center;justify-content:center;gap:8px;background:var(--bg-main);text-align:center}
-.ana-hero .ana-hero-heading{margin:0;padding:0;text-align:center}
-.ana-hero .ana-hero-kicker{position:static;display:block;font-size:15px;line-height:1.25}
-.ana-hero .ana-script-title{font-size:clamp(56px,11vw,76px);line-height:.98}
-.ana-hero .ana-hero-copy p{width:min(100%,330px);max-width:100%;margin:0 auto;font-size:13px;line-height:1.5;text-align:left}
-.ana-hero .ana-hero-button{margin:0 auto;min-height:38px;font-size:11px}
+#page-header.ana-page-header,#page-header .ana-header,#page-header .ana-masthead,#page-header .ana-hero{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+#page-header .ana-masthead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;padding:18px 16px;text-align:center}
+#page-header .ana-masthead::before{inset:8px}
+#page-header .ana-brand{box-sizing:border-box;width:100%;max-width:100%;min-width:0;align-items:center;gap:5px}
+#page-header .ana-logo-text{width:auto;max-width:100%;font-size:clamp(24px,7vw,34px);letter-spacing:.12em;text-align:center}
+#page-header .ana-tagline{font-size:clamp(8px,2.2vw,10px);letter-spacing:.12em;line-height:1.45;text-align:center;white-space:normal}
+#page-header .ana-masthead-deco{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}
+#page-header .ana-masthead-deco::before{width:clamp(86px,26vw,120px);height:58px;margin:0 auto}
+#page-header .ana-hero{display:flex;flex-direction:column;min-height:0}
+#page-header .ana-hero::before{inset:8px}
+#page-header .ana-hero::after{display:none}
+#page-header .ana-hero-image{box-sizing:border-box;position:relative;inset:auto;order:1;width:100%;max-width:100%;min-width:0;min-height:0;height:clamp(145px,40vw,240px);flex:none;overflow:hidden}
+#page-header .ana-hero-image img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;min-width:0;min-height:0;object-fit:cover;object-position:right center;transform:none}
+#page-header .ana-hero-copy{order:2;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:100%;min-width:0;min-height:0;padding:20px 16px 22px;background:var(--bg-main);text-align:center}
+#page-header .ana-hero-heading{width:100%;max-width:100%;margin:0;padding:0;text-align:center}
+#page-header .ana-hero-kicker{position:static;display:block;font-size:15px;line-height:1.2;white-space:normal}
+#page-header .ana-hero .ana-script-title{display:block;font-size:clamp(48px,14vw,74px);line-height:1.05}
+#page-header .ana-hero-copy p{box-sizing:border-box;width:100%;max-width:280px;margin:0 auto;padding:0 0 0 12px;font-size:13px;line-height:1.5;text-align:left}
+#page-header .ana-hero-button{box-sizing:border-box;max-width:100%;margin:0 auto;align-self:center;min-height:38px;font-size:11px}
 }
 
 @media(max-width:550px){.ana-topbar-inner{gap:4px;padding:0 9px}.ana-tb-brand{font-size:11px;letter-spacing:.06em}.ana-tb-search{position:static}.ana-tb-search:hover input,.ana-tb-search:focus-within input{position:absolute;z-index:100000;right:12px;top:100%;width:min(235px,calc(100% - 24px))!important;height:34px;border:1px solid var(--line)!important;background:var(--bg-panel)!important;padding:0 10px!important}.ana-topbar .ana-tb-search button{width:29px}.ana-tb-user{padding-left:5px}}

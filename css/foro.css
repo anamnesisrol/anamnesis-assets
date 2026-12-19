@@ -2504,6 +2504,41 @@ body .ana-viewtopic .ana-quick-reply-inner :is(div,p,fieldset,td):has(>input[typ
 body .ana-viewtopic .ana-quick-reply-inner input[type="submit"]{box-sizing:border-box;width:auto!important;min-width:min(100%,132px)!important;max-width:100%;min-height:42px;margin:3px!important;padding:0 10px 0 28px!important;background-position:9px center!important;background-size:14px!important;font-size:10px}
 body .ana-viewtopic .ana-post .ana-field-mensajes :is(span,strong){margin:0;line-height:1.4}
 }
+/* PUBLICACIONES Y CONTROLES · TABLETAS */
+@media(min-width:561px) and (max-width:900px){
+body .ana-viewtopic .ana-post .ana-post-side{padding:24px 20px}
+body .ana-viewtopic .ana-post .ana-author-card{grid-template-columns:minmax(0,170px) minmax(0,300px);justify-content:center;justify-items:stretch;align-items:center;gap:24px}
+body .ana-viewtopic .ana-post .ana-author-avatar{width:100%;max-width:170px;height:auto;aspect-ratio:3/4;padding:7px;margin:0 auto}
+body .ana-viewtopic .ana-post .ana-author-avatar::after{width:72px;height:72px;left:-14px;bottom:-15px}
+body .ana-viewtopic .ana-post .ana-author-archive{width:100%;max-width:100%;min-height:0;margin:0;padding:18px 16px 14px}
+body .ana-viewtopic .ana-post .ana-author-archive::before{width:120px;height:66px;top:-35px;right:12px}
+body .ana-viewtopic .ana-post .ana-author-archive::after{width:88px;height:120px}
+body .ana-viewtopic .ana-post .ana-author-archive-title{margin-bottom:8px;padding-bottom:8px}
+body .ana-viewtopic .ana-post .ana-archive-item{min-height:30px}
+body .ana-viewtopic .ana-post .ana-post-foot{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 20px;min-height:0;isolation:isolate}
+body .ana-viewtopic .ana-post .ana-postmark{position:absolute;right:12px;bottom:8px;width:95px;height:55px;opacity:.22;z-index:-1;pointer-events:none}
+body .ana-viewtopic .ana-post .ana-post-data{grid-column:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:0}
+body .ana-viewtopic .ana-post .ana-post-field{padding:8px 12px;border:0;border-right:1px solid var(--line-soft)}
+body .ana-viewtopic .ana-post .ana-post-field:last-child{border-right:0}
+body .ana-viewtopic .ana-post .ana-post-signer{grid-column:1;display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;justify-self:stretch;width:100%;gap:14px;padding:10px 8px 4px;border-top:1px solid var(--line-soft)}
+body .ana-viewtopic .ana-post .ana-post-miniimage{grid-column:1;grid-row:1;width:56px;height:56px}
+body .ana-viewtopic .ana-post .ana-post-signature{grid-column:2;grid-row:1;min-width:0;text-align:left}
+body .ana-viewtopic .ana-post .ana-post-signature strong{white-space:normal;overflow-wrap:anywhere}
+body .ana-viewtopic .ana-topic-end-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+body .ana-viewtopic .ana-topic-end-main{grid-row:1;min-width:0}
+body .ana-viewtopic .ana-topic-end-side{grid-row:2;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+body .ana-viewtopic .ana-topic-end-card{min-height:0;padding:16px}
+body .ana-viewtopic .ana-topic-end-tools .ana-topic-end-card-body{min-height:0;padding-bottom:10px}
+body .ana-viewtopic .ana-topic-end-tools::before{left:auto;right:10px;bottom:5px;width:85px;height:85px;transform:rotate(-12deg);opacity:.20}
+body .ana-viewtopic .ana-quick-reply-inner :is(iframe,textarea){padding:16px!important}
+}
+@media(min-width:741px) and (max-width:900px){
+body .ana-forum-category .ana-cat-banner{padding-top:28px;gap:12px}
+body .ana-forum-category .ana-cat-banner .ana-cat-copy{display:grid;gap:5px}
+body .ana-forum-category .ana-cat-banner .ana-cat-script{position:relative!important;inset:auto;transform:none}
+body .ana-forum-category .ana-cat-banner :is(.ana-cat-script,.ana-cat-script h2,.ana-cat-script a){font-size:23px!important;letter-spacing:.10em!important}
+body .ana-forum-category .ana-cat-banner .ana-cat-subtitle{position:relative!important;inset:auto;font-size:16px!important}
+}
 /* PAGINACIÓN COMÚN · ANAMNESIS */
 :is(.pagination,.membercards-pages){--ana-page-size:32px;display:block;float:none;clear:both;max-width:100%;margin:20px 0 0;padding:0;border:0;background:transparent;color:var(--text-soft);font-family:var(--font-base);font-size:0;line-height:1;text-align:center}
 :is(.pagination,.membercards-pages) span{display:inline;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;box-shadow:none}

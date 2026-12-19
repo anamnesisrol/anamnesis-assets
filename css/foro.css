@@ -2536,127 +2536,15 @@ body.theme-dark .sceditor-toolbar .am-codes-menu{background:var(--bg-panel);colo
 
 
 /* ANAMNESIS | Protección tipográfica de la prosa narrativa (2026-12-19)
-   Lista positiva de subforos de rol, AU y Winter Hunt; f19 (microespacios)
-   y zonas administrativas no incluidos. Solo formato inline sin clases:
-   los componentes oficiales, iconos y firmas mantienen sus estilos. */
-.ana-viewtopic:has(.ana-topic-breadcrumbs .ana-topic-nav-desc a:is(
-    [href*="/f6-"],[href$="/f6"],
-    [href*="/f7-"],[href$="/f7"],
-    [href*="/f8-"],[href$="/f8"],
-    [href*="/f11-"],[href$="/f11"],
-    [href*="/f22-"],[href$="/f22"],
-    [href*="/f28-"],[href$="/f28"],
-    [href*="/f29-"],[href$="/f29"],
-    [href*="/f30-"],[href$="/f30"],
-    [href*="/f31-"],[href$="/f31"],
-    [href*="/f32-"],[href$="/f32"],
-    [href*="/f33-"],[href$="/f33"],
-    [href*="/f34-"],[href$="/f34"],
-    [href*="/f35-"],[href$="/f35"],
-    [href*="/f36-"],[href$="/f36"],
-    [href*="/f37-"],[href$="/f37"],
-    [href*="/f38-"],[href$="/f38"],
-    [href*="/f39-"],[href$="/f39"],
-    [href*="/f40-"],[href$="/f40"],
-    [href*="/f41-"],[href$="/f41"],
-    [href*="/f42-"],[href$="/f42"],
-    [href*="/f43-"],[href$="/f43"],
-    [href*="/f44-"],[href$="/f44"],
-    [href*="/f45-"],[href$="/f45"],
-    [href*="/f46-"],[href$="/f46"],
-    [href*="/f47-"],[href$="/f47"],
-    [href*="/f48-"],[href$="/f48"],
-    [href*="/f49-"],[href$="/f49"],
-    [href*="/f50-"],[href$="/f50"],
-    [href*="/f51-"],[href$="/f51"],
-    [href*="/f52-"],[href$="/f52"],
-    [href*="/f53-"],[href$="/f53"],
-    [href*="/f54-"],[href$="/f54"],
-    [href*="/f55-"],[href$="/f55"],
-    [href*="/f56-"],[href$="/f56"],
-    [href*="/f57-"],[href$="/f57"],
-    [href*="/f59-"],[href$="/f59"]
-)) .ana-post-message :is(span,font,b,strong,i,em,u,s,strike,a,p,div,small,big,sub,sup):is(font[face], [style*="font-family" i], [style*="font:" i], [style*="font :" i]):not([class]:not([class=""])):not(:where(.ana-post-message [class]:not([class=""]) *, .ana-post-message :is(pre,code,blockquote,dl,table,svg,math) *)) {
+   Aplicable a todos los temas salvo microespacios (f19).
+   Solo cambios tipográficos inline en texto sin clases propias.
+   Las tablillas oficiales y sus descendientes, iconos y firmas se conservan. */
+.ana-viewtopic:not(:has(.ana-topic-breadcrumbs .ana-topic-nav-desc a:is([href*="/f19-"],[href$="/f19"],[href*="/f19?"],[href*="/f19#"]))) .ana-post-message :is(span,font,b,strong,i,em,u,s,strike,a,p,div,small,big,sub,sup,section,center):is(font[face],[style*="font-family" i],[style*="font:" i],[style*="font :" i]):not([class]:not([class=""])):not(:where(.ana-post-message [class]:not([class=""]) *, .ana-post-message :is(pre,code,blockquote,dl,table,svg,math) *)) {
   font-family: inherit !important;
 }
-.ana-viewtopic:has(.ana-topic-breadcrumbs .ana-topic-nav-desc a:is(
-    [href*="/f6-"],[href$="/f6"],
-    [href*="/f7-"],[href$="/f7"],
-    [href*="/f8-"],[href$="/f8"],
-    [href*="/f11-"],[href$="/f11"],
-    [href*="/f22-"],[href$="/f22"],
-    [href*="/f28-"],[href$="/f28"],
-    [href*="/f29-"],[href$="/f29"],
-    [href*="/f30-"],[href$="/f30"],
-    [href*="/f31-"],[href$="/f31"],
-    [href*="/f32-"],[href$="/f32"],
-    [href*="/f33-"],[href$="/f33"],
-    [href*="/f34-"],[href$="/f34"],
-    [href*="/f35-"],[href$="/f35"],
-    [href*="/f36-"],[href$="/f36"],
-    [href*="/f37-"],[href$="/f37"],
-    [href*="/f38-"],[href$="/f38"],
-    [href*="/f39-"],[href$="/f39"],
-    [href*="/f40-"],[href$="/f40"],
-    [href*="/f41-"],[href$="/f41"],
-    [href*="/f42-"],[href$="/f42"],
-    [href*="/f43-"],[href$="/f43"],
-    [href*="/f44-"],[href$="/f44"],
-    [href*="/f45-"],[href$="/f45"],
-    [href*="/f46-"],[href$="/f46"],
-    [href*="/f47-"],[href$="/f47"],
-    [href*="/f48-"],[href$="/f48"],
-    [href*="/f49-"],[href$="/f49"],
-    [href*="/f50-"],[href$="/f50"],
-    [href*="/f51-"],[href$="/f51"],
-    [href*="/f52-"],[href$="/f52"],
-    [href*="/f53-"],[href$="/f53"],
-    [href*="/f54-"],[href$="/f54"],
-    [href*="/f55-"],[href$="/f55"],
-    [href*="/f56-"],[href$="/f56"],
-    [href*="/f57-"],[href$="/f57"],
-    [href*="/f59-"],[href$="/f59"]
-)) .ana-post-message :is(span,font,b,strong,i,em,u,s,strike,a,p,div,small,big,sub,sup):is(font[size], [style*="font-size" i], [style*="font:" i], [style*="font :" i]):not([class]:not([class=""])):not(:where(.ana-post-message [class]:not([class=""]) *, .ana-post-message :is(pre,code,blockquote,dl,table,svg,math) *)) {
+.ana-viewtopic:not(:has(.ana-topic-breadcrumbs .ana-topic-nav-desc a:is([href*="/f19-"],[href$="/f19"],[href*="/f19?"],[href*="/f19#"]))) .ana-post-message :is(span,font,b,strong,i,em,u,s,strike,a,p,div,small,big,sub,sup,section,center):is(font[size],[style*="font-size" i],[style*="font:" i],[style*="font :" i]):not([class]:not([class=""])):not(:where(.ana-post-message [class]:not([class=""]) *, .ana-post-message :is(pre,code,blockquote,dl,table,svg,math) *)) {
   font-size: inherit !important;
 }
-/* Prevención en respuesta rápida; no oculta herramientas de otros editores. */
-.ana-viewtopic:has(.ana-topic-breadcrumbs .ana-topic-nav-desc a:is(
-    [href*="/f6-"],[href$="/f6"],
-    [href*="/f7-"],[href$="/f7"],
-    [href*="/f8-"],[href$="/f8"],
-    [href*="/f11-"],[href$="/f11"],
-    [href*="/f22-"],[href$="/f22"],
-    [href*="/f28-"],[href$="/f28"],
-    [href*="/f29-"],[href$="/f29"],
-    [href*="/f30-"],[href$="/f30"],
-    [href*="/f31-"],[href$="/f31"],
-    [href*="/f32-"],[href$="/f32"],
-    [href*="/f33-"],[href$="/f33"],
-    [href*="/f34-"],[href$="/f34"],
-    [href*="/f35-"],[href$="/f35"],
-    [href*="/f36-"],[href$="/f36"],
-    [href*="/f37-"],[href$="/f37"],
-    [href*="/f38-"],[href$="/f38"],
-    [href*="/f39-"],[href$="/f39"],
-    [href*="/f40-"],[href$="/f40"],
-    [href*="/f41-"],[href$="/f41"],
-    [href*="/f42-"],[href$="/f42"],
-    [href*="/f43-"],[href$="/f43"],
-    [href*="/f44-"],[href$="/f44"],
-    [href*="/f45-"],[href$="/f45"],
-    [href*="/f46-"],[href$="/f46"],
-    [href*="/f47-"],[href$="/f47"],
-    [href*="/f48-"],[href$="/f48"],
-    [href*="/f49-"],[href$="/f49"],
-    [href*="/f50-"],[href$="/f50"],
-    [href*="/f51-"],[href$="/f51"],
-    [href*="/f52-"],[href$="/f52"],
-    [href*="/f53-"],[href$="/f53"],
-    [href*="/f54-"],[href$="/f54"],
-    [href*="/f55-"],[href$="/f55"],
-    [href*="/f56-"],[href$="/f56"],
-    [href*="/f57-"],[href$="/f57"],
-    [href*="/f59-"],[href$="/f59"]
-)) .ana-quick-reply-inner .sceditor-toolbar :is(.sceditor-button-font,.sceditor-button-size) {
+.ana-viewtopic:not(:has(.ana-topic-breadcrumbs .ana-topic-nav-desc a:is([href*="/f19-"],[href$="/f19"],[href*="/f19?"],[href*="/f19#"]))) .ana-quick-reply-inner .sceditor-toolbar :is(.sceditor-button-font,.sceditor-button-size) {
   display: none !important;
 }

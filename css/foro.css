@@ -2429,6 +2429,17 @@ body.theme-dark .am-phone.am-phone-maxi {
 .ana-post-grid{grid-template-columns:minmax(0,1fr)}
 .ana-post-main.postbody{float:none}
 }
+/* MÁRGENES COMPACTOS · TELÉFONOS */
+@media(max-width:540px){
+#wrap #page-body{padding:18px 8px!important}
+#page-body #ana-tablon-anchor,#page-body #tablon-anamnesis{box-sizing:border-box;width:100%;min-width:0}
+#page-body #tablon-anamnesis .ana-start-frame{padding:10px}
+#page-body #tablon-anamnesis .ana-start-frame-inner{padding:4px}
+#page-body .ana-forum-category{padding:10px}
+#page-body .ana-forum-category::before{inset:5px}
+#page-body #ana-stats{padding:10px}
+#page-body #ana-stats::before{inset:5px}
+}
 /* SUBFOROS FOTOGRÁFICOS · MÓVIL */
 @media(max-width:760px){
 .ana-forum-category .ana-forum-card:has(.escena-img){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(160px,1fr) auto;min-height:248px;padding:10px}

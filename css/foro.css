@@ -2548,3 +2548,48 @@ body.theme-dark .sceditor-toolbar .am-codes-menu{background:var(--bg-panel);colo
 .ana-viewtopic:not(:has(.ana-topic-breadcrumbs .ana-topic-nav-desc a:is([href*="/f19-"],[href$="/f19"],[href*="/f19?"],[href*="/f19#"]))) .ana-quick-reply-inner .sceditor-toolbar :is(.sceditor-button-font,.sceditor-button-size) {
   display: none !important;
 }
+
+/* ANAMNESIS · Avisos del sistema / postal compacta
+   message_body, confirm_body y error_body. Sin reglas globales. */
+:is(.ana-system-time,.decision-time){width:calc(100% - 48px);max-width:670px;margin:0 auto 6px;color:var(--text-soft);font:600 10px/1.6 var(--font-base);letter-spacing:.04em;text-align:right}
+.ana-system-postal,.ana-system-postal *{box-sizing:border-box}
+.ana-system-postal{position:relative;isolation:isolate;width:calc(100% - 48px);max-width:670px;min-width:0;margin:18px auto 28px;padding:20px 35px 20px 29px;background:repeating-linear-gradient(155deg,var(--accent-sage) 0 9px,var(--bg-panel-alt) 9px 18px,var(--accent-rose) 18px 27px,var(--bg-panel-alt) 27px 36px) left top/8px 100% no-repeat,var(--bg-panel);border:1px solid var(--line);box-shadow:4px 4px 0 var(--line),5px 5px 7px var(--line-soft);color:var(--text-main);font-family:var(--font-base)}
+.ana-system-postal::before{content:"";position:absolute;inset:10px;border:1px solid var(--line-soft);pointer-events:none;z-index:-1}
+.ana-system-postal::after{content:"";position:absolute;top:16px;right:16px;width:105px;height:58px;background:var(--ana-img-matasellos) center/contain no-repeat;opacity:.70;pointer-events:none;z-index:-1}
+body.theme-dark .ana-system-postal::after{filter:brightness(1.5)}
+.ana-system-postal .ana-postal-head{position:relative;display:flex;align-items:center;gap:13px;min-width:0;max-width:calc(100% - 112px);padding:0 0 12px;margin:0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--title-color)}
+.ana-system-postal .ana-postal-mark{display:flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;height:23px;margin:0;padding:0;border:0;background:transparent;color:var(--accent-ink)!important;-webkit-text-fill-color:var(--accent-ink)!important;font-size:23px;line-height:1}
+.ana-system-postal .ana-postal-mark .material-symbols-outlined{font-size:23px;line-height:1;color:inherit}
+.ana-system-postal .ana-postal-heading{min-width:0}
+.ana-system-postal .ana-postal-kicker{display:block;margin:0 0 6px;color:var(--accent-rose);font:800 9px/1.2 var(--font-base);letter-spacing:.17em;text-transform:uppercase}
+.ana-system-postal .ana-postal-heading h1{margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:var(--title-color)!important;-webkit-text-fill-color:var(--title-color)!important;font:500 22px/1.2 var(--font-tablilla-title,Urbanist,sans-serif)!important;letter-spacing:.1em;text-transform:uppercase;overflow-wrap:anywhere;text-align:left}
+.ana-system-postal .ana-postal-content{position:relative;min-width:0;margin:14px 0 0;padding:0;background:transparent;color:var(--text-main)}
+.ana-system-postal .ana-postal-text{min-width:0;color:var(--text-main);font:500 14px/1.7 var(--font-base);overflow-wrap:anywhere}
+.ana-system-postal .ana-postal-text p{margin:0 0 10px}
+.ana-system-postal .ana-postal-text p:last-child{margin-bottom:0}
+.ana-system-postal .ana-postal-text img{max-width:100%;height:auto}
+.ana-system-postal .ana-postal-text a{color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ana-system-postal .ana-postal-text a:hover{text-decoration-thickness:2px}
+.ana-system-postal .ana-postal-form{min-width:0;margin:0;padding:0}
+.ana-system-postal .decision-extra{margin:14px 0 0;color:var(--text-soft);font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.ana-system-postal .decision-extra:empty{display:none}
+.ana-system-postal .decision-extra :is(input,select,textarea){max-width:100%;accent-color:var(--accent-ink)}
+.ana-system-postal .decision-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-width:0;margin:18px 0 0;padding:0;border:0}
+.ana-system-postal .ana-postal-action,.ana-system-postal .decision-buttons input[type=submit]{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;max-width:100%;padding:8px 12px!important;background:color-mix(in srgb,var(--accent-sage) 13%,var(--bg-panel))!important;border:1px solid color-mix(in srgb,var(--accent-sage) 48%,var(--line))!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important;font:700 11px/1.4 var(--font-base)!important;letter-spacing:normal!important;text-transform:none!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere;cursor:pointer;transition:background-color var(--transition-fast,.22s ease),border-color var(--transition-fast,.22s ease)}
+.ana-system-postal .ana-postal-action{margin:2px 8px 2px 0;vertical-align:middle}
+.ana-system-postal .ana-postal-action::after{content:"arrow_forward";font:400 14px/1 "Material Symbols Outlined";font-feature-settings:"liga";flex:none}
+.ana-system-postal .ana-postal-action-secondary,.ana-system-postal .decision-buttons input[name=cancel]{background:var(--bg-panel)!important;border-color:var(--line-strong)!important}
+.ana-system-postal .ana-postal-action:hover,.ana-system-postal .decision-buttons input[type=submit]:hover{background:color-mix(in srgb,var(--accent-sage) 25%,var(--bg-panel))!important;border-color:var(--accent-sage)!important}
+.ana-system-postal :is(a,input,button,textarea,select):focus-visible{outline:2px solid var(--accent-warm);outline-offset:3px}
+.ana-system-postal .ana-postal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:18px 0 0}
+.ana-system-postal .ana-postal-actions .ana-postal-action{margin:0}
+@media(max-width:560px){
+  :is(.ana-system-time,.decision-time),.ana-system-postal{width:calc(100% - 24px)}
+  .ana-system-postal{padding:21px 19px 21px 24px}
+  .ana-system-postal::after{width:58px;height:34px;top:14px;right:12px;opacity:.45}
+  .ana-system-postal .ana-postal-head{max-width:calc(100% - 48px);gap:9px}
+  .ana-system-postal .ana-postal-heading h1{font-size:18px!important;letter-spacing:.06em}
+  .ana-system-postal .ana-postal-text{font-size:13px}
+}
+@media(max-width:340px){.ana-system-postal::after{display:none}.ana-system-postal .ana-postal-head{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.ana-system-postal :is(.ana-postal-action,input[type=submit]){transition:none}}

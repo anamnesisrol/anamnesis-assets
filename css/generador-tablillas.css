@@ -813,3 +813,13 @@ body.theme-dark .tgen-preview{background:color-mix(in srgb,var(--accent-sage) 10
 .tgen-modal :is(.tgen-field>span,.tgen-repeat-title){color:var(--tg-warm-text)}
 .tgen-modal .tgen-field :is(input,textarea,select):focus{border-color:var(--accent-warm)}
 :is(.tgen,.tgen-modal,.tgen-full-preview) :is(.tgen-generate,.tgen-preview-open,.tgen-action,.tgen-close,.tgen-full-close,.tgen-repeat-add,.tgen-repeat-remove):focus-visible{outline:2px solid var(--accent-warm);outline-offset:2px}
+
+/* ANAMNESIS · Acciones del catálogo: enlace editorial y botón cálido.
+   La página H2 tiene CSS interno con #anaTabGenerator; se respeta su estructura. */
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions a.tgen-preview-open{background:transparent!important;border:0!important;color:var(--accent-ink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;text-decoration:none!important;filter:none!important}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions a.tgen-preview-open::before{color:currentColor!important;-webkit-text-fill-color:currentColor!important}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions a.tgen-preview-open:hover{background:transparent!important;color:var(--title-color)!important;text-decoration:underline!important;text-underline-offset:4px}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions button.tgen-generate{background:color-mix(in srgb,var(--accent-warm) 25%,var(--bg-panel))!important;border:1px solid var(--accent-warm)!important;color:var(--text-main)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;filter:none!important}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions button.tgen-generate::before{color:currentColor!important;-webkit-text-fill-color:currentColor!important}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions button.tgen-generate:not(:disabled):hover{background:color-mix(in srgb,var(--accent-warm) 38%,var(--bg-panel))!important;border-color:var(--accent-warm)!important}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions :is(a.tgen-preview-open,button.tgen-generate):focus-visible{outline:2px solid var(--accent-warm)!important;outline-offset:3px}

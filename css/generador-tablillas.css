@@ -795,3 +795,21 @@
 body.theme-dark .tgen-hero{background:repeating-linear-gradient(0deg,transparent 0 34px,color-mix(in srgb,var(--line) 26%,transparent) 35px), var(--bg-panel)!important;}
 body.theme-dark .tgen-section{background:var(--bg-panel)!important;}
 body.theme-dark .tgen-preview{background:color-mix(in srgb,var(--accent-sage) 10%,var(--bg-panel) 90%)!important;}
+
+/* ANAMNESIS · Acentos editoriales del catálogo y sus formularios.
+   No altera las tablillas generadas ni sus previsualizaciones internas. */
+:is(.tgen,.tgen-modal,.tgen-full-preview){--tg-warm-text:color-mix(in srgb,var(--accent-warm) 70%,var(--text-main));--tg-warm-tint:color-mix(in srgb,var(--accent-warm) 12%,var(--bg-panel));--tg-warm-active:color-mix(in srgb,var(--accent-warm) 25%,var(--bg-panel));--tg-warm-line:color-mix(in srgb,var(--accent-warm) 55%,var(--line))}
+.tgen .tgen-kicker,.tgen .tgen-alert-title,.tgen .tgen-card-kicker,.tgen .tgen-footer-note{color:var(--tg-warm-text)}
+.tgen .tgen-alert,.tgen-modal .tgen-form-intro{background:var(--tg-warm-tint);border-color:var(--tg-warm-line)}
+.tgen .tgen-alert::before{background:var(--accent-warm)}
+.tgen .tgen-hero-tape{background:color-mix(in srgb,var(--accent-warm) 26%,var(--bg-soft));border-color:var(--tg-warm-line)}
+.tgen .tgen-section-head{border-bottom-color:var(--tg-warm-line)}
+.tgen .tgen-card-use strong{color:var(--tg-warm-text)}
+.tgen .tgen-variant-row a:hover{background:var(--tg-warm-active);border-color:var(--accent-warm);color:var(--text-main)!important}
+.tgen .tgen-generate,.tgen-modal .tgen-action:not(.tgen-action-alt){background:var(--tg-warm-active)!important;border-color:var(--accent-warm)!important;color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important}
+.tgen .tgen-generate:hover,.tgen-modal .tgen-action:not(.tgen-action-alt):hover{background:color-mix(in srgb,var(--accent-warm) 38%,var(--bg-panel))!important;border-color:var(--accent-warm)!important;filter:none}
+.tgen .tgen-preview-open,.tgen-modal .tgen-action-alt,.tgen-modal .tgen-close,.tgen-full-preview .tgen-full-close,.tgen-modal .tgen-repeat-add,.tgen-modal .tgen-repeat-remove{background:color-mix(in srgb,var(--accent-rose) 15%,var(--bg-panel))!important;border-color:var(--accent-rose)!important;color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important}
+.tgen .tgen-preview-open:hover,.tgen-modal .tgen-action-alt:hover,.tgen-modal .tgen-close:hover,.tgen-full-preview .tgen-full-close:hover,.tgen-modal .tgen-repeat-add:hover,.tgen-modal .tgen-repeat-remove:hover{background:var(--tg-warm-active)!important;border-color:var(--accent-warm)!important;filter:none}
+.tgen-modal :is(.tgen-field>span,.tgen-repeat-title){color:var(--tg-warm-text)}
+.tgen-modal .tgen-field :is(input,textarea,select):focus{border-color:var(--accent-warm)}
+:is(.tgen,.tgen-modal,.tgen-full-preview) :is(.tgen-generate,.tgen-preview-open,.tgen-action,.tgen-close,.tgen-full-close,.tgen-repeat-add,.tgen-repeat-remove):focus-visible{outline:2px solid var(--accent-warm);outline-offset:2px}

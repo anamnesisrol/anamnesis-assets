@@ -2615,3 +2615,6 @@ body .exp-gen .exp-gen-note>.material-symbols-outlined{color:var(--exp-warm-text
 body .exp-gen .exp-gen-btn{background:var(--exp-warm-active)!important;border-color:var(--gen-gold)!important;color:var(--gen-text)!important;-webkit-text-fill-color:var(--gen-text)!important}
 body .exp-gen .exp-gen-btn:hover{background:color-mix(in srgb,var(--gen-gold) 38%,var(--gen-bg-panel))!important;border-color:var(--gen-gold)!important}
 body .exp-gen .exp-gen-btn:focus-visible{outline-color:var(--gen-gold)}
+
+/* ANAMNESIS · Cabecera cartográfica de Discover, ambos modos */
+.dsc-discover .dsc-hero,body.theme-dark .dsc-discover .dsc-hero{background-image:linear-gradient(to right,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.09) 1px,transparent 1px)!important;background-size:25px 25px!important;background-repeat:repeat!important}

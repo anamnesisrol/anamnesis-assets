@@ -2593,3 +2593,25 @@ body.theme-dark .ana-system-postal::after{filter:brightness(1.5)}
 }
 @media(max-width:340px){.ana-system-postal::after{display:none}.ana-system-postal .ana-postal-head{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.ana-system-postal :is(.ana-postal-action,input[type=submit]){transition:none}}
+
+/* ANAMNESIS · Generador de expedientes: equilibrio de acentos estacionales.
+   El formulario H1 conserva su CSS interno; estas reglas solo afectan .exp-gen. */
+body .exp-gen{--exp-warm-text:color-mix(in srgb,var(--gen-gold) 70%,var(--gen-text));--exp-warm-tint:color-mix(in srgb,var(--gen-gold) 12%,var(--gen-bg-panel));--exp-warm-active:color-mix(in srgb,var(--gen-gold) 25%,var(--gen-bg-panel));--exp-warm-line:color-mix(in srgb,var(--gen-gold) 55%,var(--gen-line))}
+body .exp-gen .exp-gen-intro{background:var(--exp-warm-tint);border-color:var(--exp-warm-line)}
+body .exp-gen .exp-gen-intro .material-symbols-outlined{color:var(--exp-warm-text)}
+body .exp-gen .exp-gen-section:nth-of-type(even){background:var(--gen-panel-alt)}
+body .exp-gen .exp-gen-section-head{border-bottom-color:var(--exp-warm-line)}
+body .exp-gen .exp-gen-section-num{background:var(--exp-warm-active);color:var(--exp-warm-text);border:1px solid var(--exp-warm-line)}
+body .exp-gen .exp-gen-section-icon{color:var(--exp-warm-text)}
+body .exp-gen .exp-gen-field>label>.material-symbols-outlined,body .exp-gen .exp-gen-field>.exp-gen-field-label>.material-symbols-outlined{color:var(--exp-warm-text)}
+body .exp-gen :is(input:not([type="checkbox"]),textarea,select):focus-visible{outline-color:var(--gen-gold);border-color:var(--gen-gold)}
+body .exp-gen .exp-gen-interest-option:hover{background:var(--exp-warm-tint);border-color:var(--gen-gold)}
+body .exp-gen .exp-gen-interest-option:has(input:checked){background:var(--exp-warm-active);border-color:var(--gen-gold);color:var(--gen-title)}
+body .exp-gen .exp-gen-interest-option:has(input:checked) :is(.material-symbols-outlined){color:var(--exp-warm-text)}
+body .exp-gen .exp-gen-interest-option:has(input:checked)::after{color:var(--exp-warm-text)}
+body .exp-gen .exp-gen-interest-option:has(input:focus-visible){outline-color:var(--gen-gold)}
+body .exp-gen .exp-gen-note{background:var(--exp-warm-tint);border-left-color:var(--gen-gold)}
+body .exp-gen .exp-gen-note>.material-symbols-outlined{color:var(--exp-warm-text)}
+body .exp-gen .exp-gen-btn{background:var(--exp-warm-active)!important;border-color:var(--gen-gold)!important;color:var(--gen-text)!important;-webkit-text-fill-color:var(--gen-text)!important}
+body .exp-gen .exp-gen-btn:hover{background:color-mix(in srgb,var(--gen-gold) 38%,var(--gen-bg-panel))!important;border-color:var(--gen-gold)!important}
+body .exp-gen .exp-gen-btn:focus-visible{outline-color:var(--gen-gold)}

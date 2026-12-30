@@ -154,13 +154,13 @@ body.theme-dark .theme-dark-label,body:not(.theme-dark) .theme-light-label{displ
 .ana-hero-kicker{position:absolute;top:0;left:27%;color:var(--title-color);font-family:var(--font-title);font-size:clamp(18px,1.9vw,28px);font-weight:500;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .ana-hero .ana-script-title{display:block;margin:0;color:var(--accent-warm);font-family:var(--font-script);font-size:clamp(70px,7.5vw,105px);font-weight:400;line-height:1.15;letter-spacing:0;text-transform:none}
 .ana-hero-copy p{max-width:330px;margin:0 0 0 24px;padding:2px 0 2px 13px;border-left:1px solid var(--accent-warm);color:var(--text-main);font-family:var(--font-base);font-size:15px;font-weight:500;line-height:1.55;text-align:left}
-.ana-hero-button{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:max-content;min-height:42px;margin:0 0 22px 40px;padding:5px 0 7px;background:transparent;border:0;border-bottom:1px solid var(--accent-sage);color:var(--accent-sage);font-family:var(--font-base);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:color var(--transition-fast)}
-.ana-hero-button .material-symbols-outlined:first-child{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--accent-sage);border-radius:50%;color:var(--accent-sage);font-size:23px;transition:transform .25s ease}
+.ana-hero-button{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:max-content;min-height:42px;margin:0 0 22px 40px;padding:5px 0 7px;background:transparent;border:0!important;color:var(--accent-sage);font-family:var(--font-base);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:color var(--transition-fast)}
+.ana-hero-button .material-symbols-outlined:first-child{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--accent-warm);border-radius:50%;color:var(--accent-warm);font-size:23px;transition:transform .25s ease,background-color .25s ease}
 .ana-hero-button .material-symbols-outlined:last-child{margin-left:7px;font-size:18px}
-.ana-hero-button:is(:hover,:active){color:var(--accent-sage)!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important;border-bottom-color:var(--accent-sage)!important;text-decoration:none!important}
+.ana-hero-button:is(:hover,:active){color:var(--accent-sage)!important;background:transparent!important;box-shadow:none!important;border:0!important;text-decoration:none!important}
 .ana-hero-button:is(:hover,:active):not(:focus-visible){outline:none!important}
-.ana-hero-button:is(:hover,:active,:focus-visible) .material-symbols-outlined:first-child{transform:rotate(40deg)}
-@media(prefers-reduced-motion:reduce){.ana-hero-button .material-symbols-outlined:first-child{transition:none}}
+.ana-hero-button:is(:hover,:active,:focus-visible) .material-symbols-outlined:first-child{transform:rotate(40deg);background-color:color-mix(in srgb,var(--accent-warm) 15%,transparent)}
+@media(prefers-reduced-motion:reduce){.ana-hero-button .material-symbols-outlined:first-child{transition:none}.ana-hero-button:is(:hover,:active,:focus-visible) .material-symbols-outlined:first-child{transform:none}}
 .ana-ticker{margin:0;background:var(--bg-panel);border-top:1px solid var(--line)}
 .ana-ticker .module{margin:0;border:0;background:transparent}
 .ana-ticker .inner{padding:10px var(--forum-padding)}

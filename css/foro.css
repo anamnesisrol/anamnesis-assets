@@ -2274,6 +2274,23 @@ body.theme-dark .ana-topic-end-tools::before {
   padding:7px 12px!important;
   flex:none!important;
 }
+/* ANAMNESIS · Tablón: accesos a generadores en el azul de la paleta. */
+#tablon-anamnesis .ana-template-links .ana-template-card{
+  background:color-mix(in srgb,var(--accent-ink) 25%,var(--bg-panel))!important;
+  border-color:var(--accent-ink)!important;
+  color:var(--text-main)!important;
+}
+#tablon-anamnesis .ana-template-links .ana-template-card:hover{
+  background:color-mix(in srgb,var(--accent-ink) 38%,var(--bg-panel))!important;
+  border-color:var(--accent-ink)!important;
+}
+#tablon-anamnesis .ana-template-links .ana-template-card:focus-visible{
+  outline:2px solid var(--accent-ink)!important;
+  outline-offset:2px;
+}
+#tablon-anamnesis .ana-template-links .ana-template-card > .material-symbols-outlined{
+  color:var(--accent-ink)!important;
+}
 #tablon-anamnesis .ana-template-card > .material-symbols-outlined{
   flex:0 0 18px!important;
   font-size:18px!important;

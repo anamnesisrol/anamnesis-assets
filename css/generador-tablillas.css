@@ -798,28 +798,28 @@ body.theme-dark .tgen-preview{background:color-mix(in srgb,var(--accent-sage) 10
 
 /* ANAMNESIS · Acentos editoriales del catálogo y sus formularios.
    No altera las tablillas generadas ni sus previsualizaciones internas. */
-:is(.tgen,.tgen-modal,.tgen-full-preview){--tg-warm-text:color-mix(in srgb,var(--accent-warm) 70%,var(--text-main));--tg-warm-tint:color-mix(in srgb,var(--accent-warm) 12%,var(--bg-panel));--tg-warm-active:color-mix(in srgb,var(--accent-warm) 25%,var(--bg-panel));--tg-warm-line:color-mix(in srgb,var(--accent-warm) 55%,var(--line))}
+:is(.tgen,.tgen-modal,.tgen-full-preview){--tg-warm-text:color-mix(in srgb,var(--accent-warm) 70%,var(--text-main));--tg-warm-tint:color-mix(in srgb,var(--accent-warm) 12%,var(--bg-panel));--tg-button-active:color-mix(in srgb,var(--accent-ink) 25%,var(--bg-panel));--tg-warm-line:color-mix(in srgb,var(--accent-warm) 55%,var(--line))}
 .tgen .tgen-kicker,.tgen .tgen-alert-title,.tgen .tgen-card-kicker,.tgen .tgen-footer-note{color:var(--tg-warm-text)}
 .tgen .tgen-alert,.tgen-modal .tgen-form-intro{background:var(--tg-warm-tint);border-color:var(--tg-warm-line)}
 .tgen .tgen-alert::before{background:var(--accent-warm)}
 .tgen .tgen-hero-tape{background:color-mix(in srgb,var(--accent-warm) 26%,var(--bg-soft));border-color:var(--tg-warm-line)}
 .tgen .tgen-section-head{border-bottom-color:var(--tg-warm-line)}
 .tgen .tgen-card-use strong{color:var(--tg-warm-text)}
-.tgen .tgen-variant-row a:hover{background:var(--tg-warm-active);border-color:var(--accent-warm);color:var(--text-main)!important}
-.tgen .tgen-generate,.tgen-modal .tgen-action:not(.tgen-action-alt){background:var(--tg-warm-active)!important;border-color:var(--accent-warm)!important;color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important}
-.tgen .tgen-generate:hover,.tgen-modal .tgen-action:not(.tgen-action-alt):hover{background:color-mix(in srgb,var(--accent-warm) 38%,var(--bg-panel))!important;border-color:var(--accent-warm)!important;filter:none}
+.tgen .tgen-variant-row a:hover{background:var(--tg-button-active);border-color:var(--accent-ink);color:var(--text-main)!important}
+.tgen .tgen-generate,.tgen-modal .tgen-action:not(.tgen-action-alt){background:var(--tg-button-active)!important;border-color:var(--accent-ink)!important;color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important}
+.tgen .tgen-generate:hover,.tgen-modal .tgen-action:not(.tgen-action-alt):hover{background:color-mix(in srgb,var(--accent-ink) 38%,var(--bg-panel))!important;border-color:var(--accent-ink)!important;filter:none}
 .tgen .tgen-preview-open,.tgen-modal .tgen-action-alt,.tgen-modal .tgen-close,.tgen-full-preview .tgen-full-close,.tgen-modal .tgen-repeat-add,.tgen-modal .tgen-repeat-remove{background:color-mix(in srgb,var(--accent-rose) 15%,var(--bg-panel))!important;border-color:var(--accent-rose)!important;color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important}
-.tgen .tgen-preview-open:hover,.tgen-modal .tgen-action-alt:hover,.tgen-modal .tgen-close:hover,.tgen-full-preview .tgen-full-close:hover,.tgen-modal .tgen-repeat-add:hover,.tgen-modal .tgen-repeat-remove:hover{background:var(--tg-warm-active)!important;border-color:var(--accent-warm)!important;filter:none}
+.tgen .tgen-preview-open:hover,.tgen-modal .tgen-action-alt:hover,.tgen-modal .tgen-close:hover,.tgen-full-preview .tgen-full-close:hover,.tgen-modal .tgen-repeat-add:hover,.tgen-modal .tgen-repeat-remove:hover{background:var(--tg-button-active)!important;border-color:var(--accent-ink)!important;filter:none}
 .tgen-modal :is(.tgen-field>span,.tgen-repeat-title){color:var(--tg-warm-text)}
 .tgen-modal .tgen-field :is(input,textarea,select):focus{border-color:var(--accent-warm)}
-:is(.tgen,.tgen-modal,.tgen-full-preview) :is(.tgen-generate,.tgen-preview-open,.tgen-action,.tgen-close,.tgen-full-close,.tgen-repeat-add,.tgen-repeat-remove):focus-visible{outline:2px solid var(--accent-warm);outline-offset:2px}
+:is(.tgen,.tgen-modal,.tgen-full-preview) :is(.tgen-generate,.tgen-preview-open,.tgen-action,.tgen-close,.tgen-full-close,.tgen-repeat-add,.tgen-repeat-remove):focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
 
-/* ANAMNESIS · Acciones del catálogo: enlace editorial y botón cálido.
+/* ANAMNESIS · Acciones del catálogo: enlace editorial y botón azul.
    La página H2 tiene CSS interno con #anaTabGenerator; se respeta su estructura. */
 #anaTabGenerator.tgen-catalog-page .tgen-preview-actions a.tgen-preview-open{background:transparent!important;border:0!important;color:var(--accent-ink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;text-decoration:none!important;filter:none!important}
 #anaTabGenerator.tgen-catalog-page .tgen-preview-actions a.tgen-preview-open::before{color:currentColor!important;-webkit-text-fill-color:currentColor!important}
 #anaTabGenerator.tgen-catalog-page .tgen-preview-actions a.tgen-preview-open:hover{background:transparent!important;color:var(--title-color)!important;text-decoration:underline!important;text-underline-offset:4px}
-#anaTabGenerator.tgen-catalog-page .tgen-preview-actions button.tgen-generate{background:color-mix(in srgb,var(--accent-warm) 25%,var(--bg-panel))!important;border:1px solid var(--accent-warm)!important;color:var(--text-main)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;filter:none!important}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions button.tgen-generate{background:color-mix(in srgb,var(--accent-ink) 25%,var(--bg-panel))!important;border:1px solid var(--accent-ink)!important;color:var(--text-main)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;filter:none!important}
 #anaTabGenerator.tgen-catalog-page .tgen-preview-actions button.tgen-generate::before{color:currentColor!important;-webkit-text-fill-color:currentColor!important}
-#anaTabGenerator.tgen-catalog-page .tgen-preview-actions button.tgen-generate:not(:disabled):hover{background:color-mix(in srgb,var(--accent-warm) 38%,var(--bg-panel))!important;border-color:var(--accent-warm)!important}
-#anaTabGenerator.tgen-catalog-page .tgen-preview-actions :is(a.tgen-preview-open,button.tgen-generate):focus-visible{outline:2px solid var(--accent-warm)!important;outline-offset:3px}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions button.tgen-generate:not(:disabled):hover{background:color-mix(in srgb,var(--accent-ink) 38%,var(--bg-panel))!important;border-color:var(--accent-ink)!important}
+#anaTabGenerator.tgen-catalog-page .tgen-preview-actions :is(a.tgen-preview-open,button.tgen-generate):focus-visible{outline:2px solid var(--accent-ink)!important;outline-offset:3px}
